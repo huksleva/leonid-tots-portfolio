@@ -18,7 +18,7 @@ const SCREENS: ScreenData[] = [
       "",
       "  role:     Software Developer",
       "  focus:    Python · FastAPI · PostgreSQL",
-      "  studying: Software Development",
+      "  studying: Informatics & Computer Engineering",
       "  status:   open to junior positions",
     ],
   },
@@ -58,12 +58,12 @@ const SCREENS: ScreenData[] = [
     command: "cat readme.md",
     output: [
       "Herzen University, St. Petersburg",
-      "Applied Informatics — year 3",
+      "Informatics & Computer Engineering — year 3",
       "",
       "self-study:",
       "  TypeScript · React · Next.js",
       "  algorithms · system design",
-      "  english: B2",
+      "  english: B1",
     ],
   },
   {
