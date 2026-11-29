@@ -11,14 +11,17 @@ export type ExternalLink = {
 
 export type ProjectId = keyof PortfolioTexts["projects"];
 
+export type ProjectMedia =
+  | { type: "image"; src: string; position?: string }
+  | { type: "video"; src: string; poster: string };
+
 export type Project = {
   id: ProjectId;
   name: string;
   tags: string[];
   links: ExternalLink[];
   featured?: boolean;
-  media?: string;
-  imagePosition?: string;
+  media?: ProjectMedia;
 };
 
 export type OlympiadId = keyof PortfolioTexts["olympiads"];
@@ -41,43 +44,42 @@ export const projects: Project[] = [
       { kind: "github", href: "https://github.com/NerdySnake6/Tramplin-ai-career-platform" },
     ],
     featured: true,
-    media: "/projects/tramplin.gif",
+    media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
   },
   {
     id: "epidemic",
     name: "Epidemic Spread Simulation",
     tags: ["Python", "NumPy", "Matplotlib"],
     links: [{ kind: "github", href: "https://github.com/huksleva/Coursework_computer_simulation" }],
-    media: "/projects/epidemic.gif",
+    media: { type: "video", src: "/projects/epidemic.mp4", poster: "/projects/epidemic.webp" },
   },
   {
     id: "solarSystem",
     name: "Solar System Visualization",
     tags: ["Python", "turtle", "pywin32"],
     links: [{ kind: "github", href: "https://github.com/huksleva/SolarSystemPyTurtle" }],
-    media: "/projects/solar_system.gif",
+    media: { type: "video", src: "/projects/solar_system.mp4", poster: "/projects/solar_system.webp" },
   },
   {
     id: "mp3",
     name: "MP3 Metadata Editor",
     tags: ["C", "CMake", "ID3v2"],
     links: [{ kind: "github", href: "https://github.com/huksleva/C_mp3" }],
-    media: "/projects/mp3.svg",
+    media: { type: "image", src: "/projects/mp3.svg" },
   },
   {
     id: "compMath",
     name: "Computational Mathematics",
     tags: ["C#", ".NET"],
     links: [{ kind: "github", href: "https://github.com/huksleva/Computationalmathematics" }],
-    media: "/projects/integrals.png",
-    imagePosition: "left center",
+    media: { type: "image", src: "/projects/integrals.png", position: "left center" },
   },
   {
     id: "fractals",
     name: "Fractal Simulator",
     tags: ["Python"],
     links: [{ kind: "github", href: "https://github.com/huksleva/Fractals" }],
-    media: "/projects/fractals.png",
+    media: { type: "image", src: "/projects/fractals.webp" },
   },
 ];
 
@@ -97,3 +99,9 @@ export const olympiads: Olympiad[] = [
     prize: true,
   },
 ];
+
+/** Small files the modal shows first: images and video posters. */
+export const previewUrls: string[] = projects.flatMap(({ media }) => {
+  if (!media) return [];
+  return media.type === "video" ? [media.poster] : [media.src];
+});

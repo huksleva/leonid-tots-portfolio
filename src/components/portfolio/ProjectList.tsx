@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { projects, type Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
+import { usePreloadPreviews } from "@/hooks/usePreloadPreviews";
 import Card from "./Card";
 import ExternalLinks from "./ExternalLinks";
 import FeaturedBadge from "./FeaturedBadge";
@@ -15,6 +16,8 @@ export default function ProjectList() {
   const p = tr.portfolio;
   const [selected, setSelected] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
+
+  usePreloadPreviews();
 
   return (
     <>

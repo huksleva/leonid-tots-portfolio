@@ -37,8 +37,9 @@ No UI libraries. No animation libraries. Everything is built from scratch.
 - "Projects / Competitions / Work experience" tabs following the ARIA tabs pattern: `role="tablist"`, `aria-selected`, roving `tabIndex`, ←/→ arrows, Home/End
 - Data (projects, competitions) is separated from components — `src/data/portfolio.ts`; bilingual texts live in `translations.ts`
 - Competition certificates are stored in `public/certificates/`
-- Modal with image/GIF preview, skeleton pulse loader while media loads
-- Per-project `imagePosition` field for custom `object-position` (e.g. align left for wide screenshots)
+- Modal preview: animations are MP4 instead of GIF (3–17× smaller), a first-frame poster shows instantly
+- Posters and images are cached while the page is idle (`requestIdleCallback`), so the modal opens without waiting
+- `media.position` field on images for custom `object-position` (e.g. align left for wide screenshots)
 - Body scroll locked when modal is open — `position: fixed` technique for iOS Safari compatibility
 - Per-project links: GitHub, live site, press coverage
 - Keyboard accessible (Escape to close, Enter/Space to open); focus moves into the modal and returns to the card on close
@@ -94,7 +95,8 @@ src/
 │   │   └── Contact.tsx         # Contact cards
 │   ├── portfolio/              # Tab contents and shared pieces
 │   │   ├── ProjectList.tsx     # Project cards + modal trigger
-│   │   ├── ProjectModal.tsx    # Modal with media skeleton loader
+│   │   ├── ProjectModal.tsx    # Project modal
+│   │   ├── ProjectMedia.tsx    # Video with poster or image
 │   │   ├── OlympiadList.tsx    # Competition and hackathon cards
 │   │   ├── ExperiencePanel.tsx # Work experience tab
 │   │   ├── Card.tsx            # Card shell (glow, shimmer, keyboard)
@@ -103,6 +105,8 @@ src/
 │   │   └── FeaturedBadge.tsx
 │   └── lab/
 │       └── Terminal.tsx        # 6-screen snap-scroll terminal with typing animation
+├── hooks/
+│   └── usePreloadPreviews.ts   # Background preloading of project previews
 ├── data/
 │   └── portfolio.ts            # Projects and competitions: links, tags, media
 ├── contexts/
@@ -121,10 +125,10 @@ public/
 ├── cv/                         # PDF resumes (RU / EN)
 ├── certificates/               # Competition certificates
 └── projects/
-    ├── tramplin.gif            # AI career platform preview
-    ├── epidemic.gif            # Disease spread simulation preview
-    ├── solar_system.gif        # Solar system visualization preview
-    ├── fractals.png            # Fractal simulator preview
+    ├── tramplin.mp4 / .webp    # AI career platform video preview + poster
+    ├── epidemic.mp4 / .webp    # Disease spread simulation video preview + poster
+    ├── solar_system.mp4 / .webp # Solar system visualization video preview + poster
+    ├── fractals.webp           # Fractal simulator preview
     ├── integrals.png           # Computational mathematics preview
     └── mp3.svg                 # MP3 metadata editor preview (vector)
 ```
@@ -154,11 +158,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 **Body scroll lock** — when the project modal opens, `document.body.style.position = "fixed"` + `top: -${scrollY}px` is applied. Plain `overflow: hidden` is not enough on iOS Safari — `position: fixed` is the only reliable method. The saved `scrollY` is restored on close to prevent the page jumping to the top.
 
-**Modal image position** — each project in the `projects` array accepts an optional `imagePosition` string (e.g. `"left center"`). It is passed to `<Image style={{ objectPosition }}>` so wide screenshots can be cropped from the correct edge instead of always centering.
+**Modal image position** — an image can set an optional `media.position` string (e.g. `"left center"`). It is passed to `<Image style={{ objectPosition }}>` so wide screenshots can be cropped from the correct edge instead of always centering.
 
 **Terminal /lab** — `IntersectionObserver` with `threshold: 0.6` triggers a `setInterval` typewriter per screen. Output lines appear with staggered `animation-delay`. The scroll container uses `scroll-snap-type: y mandatory` so each section snaps into view. Six screens total: `whoami`, `cat stack.json`, `git log`, `cat contact`, `cat readme.md`, `uptime`.
 
-**GIF/image skeleton loader** — `useState<boolean>` tracks whether the `<Image>` has fired `onLoad`. Before load: an `animate-pulse` div overlays the container. After load: the image transitions from `opacity-0` to `opacity-100` over 300 ms.
+**Modal media** — `media` is a discriminated union: `{ type: "image" }` or `{ type: "video", poster }`, so TypeScript won't allow a video without a poster. Videos are `<video autoPlay loop muted playsInline>` (behaves like a GIF), MP4 with `+faststart` so playback starts before the full download. Images show an `animate-pulse` placeholder until `onLoad`.
 
 **404 page** — `not-found.tsx` is a client component that renders a fake interactive terminal. Supports a set of commands (`help`, `ls`, `pwd`, `whoami`, `git blame`, `man lost`, etc.) with `↑ / ↓` command history. `cd /` and `exit` redirect to the homepage after 700 ms. A CSS glitch animation fires on the "404" heading every ~5 seconds.
 

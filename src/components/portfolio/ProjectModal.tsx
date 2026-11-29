@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import type { Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
 import ExternalLinks from "./ExternalLinks";
 import FeaturedBadge from "./FeaturedBadge";
+import ProjectMedia from "./ProjectMedia";
 import TagList from "./TagList";
 
 type Props = {
@@ -34,7 +34,6 @@ function useBodyScrollLock() {
 export default function ProjectModal({ project, onClose }: Props) {
   const { tr } = useLang();
   const p = tr.portfolio;
-  const [imgLoaded, setImgLoaded] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = `project-modal-${project.id}`;
 
@@ -69,20 +68,7 @@ export default function ProjectModal({ project, onClose }: Props) {
       >
         <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-800">
           {project.media ? (
-            <>
-              {!imgLoaded && (
-                <div className="absolute inset-0 animate-pulse bg-zinc-200 dark:bg-zinc-700" />
-              )}
-              <Image
-                src={project.media}
-                alt={project.name}
-                fill
-                sizes="(max-width: 640px) 100vw, 512px"
-                onLoad={() => setImgLoaded(true)}
-                style={{ objectPosition: project.imagePosition ?? "center" }}
-                className={`object-cover transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
-              />
-            </>
+            <ProjectMedia media={project.media} alt={project.name} />
           ) : (
             <div className="flex h-full items-center justify-center">
               <p className="font-mono text-xs text-zinc-400">{p.noPreview}</p>
