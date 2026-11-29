@@ -1,3 +1,4 @@
+import MiddleClickScroll from "@/components/MiddleClickScroll";
 import Navbar from "@/components/Navbar";
 
 export default function PortfolioLayout({
@@ -8,6 +9,7 @@ export default function PortfolioLayout({
   return (
     <>
       <Navbar />
+      <MiddleClickScroll />
       <div id="main-content" className="pt-16">{children}</div>
     </>
   );
