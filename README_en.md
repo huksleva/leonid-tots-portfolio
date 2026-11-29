@@ -136,6 +136,7 @@ public/
     ├── fractals.webp           # Fractal simulator preview
     ├── weather.webp            # Weather by Country HTML report screenshot
     ├── aqa.webp                # Screenshot from the Uchi.ru widget tests
+    ├── tg-bot.webp             # Telegram bot welcome image
     ├── integrals.png           # Computational mathematics preview
     └── mp3.svg                 # MP3 metadata editor preview (vector)
 ```
