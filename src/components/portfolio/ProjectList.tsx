@@ -34,7 +34,7 @@ export default function ProjectList() {
                 </div>
                 <ExternalLinks links={project.links} className="relative z-10 shrink-0" />
               </div>
-              <p className="mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {p.projects[project.id]}
               </p>
               <TagList tags={project.tags} />

@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
-import ExperiencePanel from "@/components/portfolio/ExperiencePanel";
+import ExperienceList from "@/components/portfolio/ExperienceList";
 import OlympiadList from "@/components/portfolio/OlympiadList";
 import ProjectList from "@/components/portfolio/ProjectList";
 import { useLang } from "@/contexts/LanguageContext";
@@ -10,7 +10,7 @@ import { useLang } from "@/contexts/LanguageContext";
 const TABS = [
   { id: "projects", Panel: ProjectList },
   { id: "olympiads", Panel: OlympiadList },
-  { id: "experience", Panel: ExperiencePanel },
+  { id: "experience", Panel: ExperienceList },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];

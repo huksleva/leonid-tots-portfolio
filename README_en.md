@@ -1,6 +1,6 @@
 # leonid-tots-portfolio
 
-Personal portfolio of Leonid Tots — Software Developer.
+Personal portfolio of Leonid Tots — C++ Developer.
 
 **Live:** https://leonidtots.dev
 
@@ -30,12 +30,13 @@ No UI libraries. No animation libraries. Everything is built from scratch.
 
 **Internationalisation**
 - EN / RU language switcher (React Context, no routing, no extra bundle)
-- Language-aware CV button — opens the PDF resume in the current language from `public/cv/`
+- Language-aware CV button — opens the PDF resume in the current language from `public/cv/` (sources in `docs/cv/`)
 - Language is stored in `localStorage` and read via `useSyncExternalStore` — no hydration mismatch; the `<html lang>` attribute updates on switch
 
 **Portfolio section**
 - "Projects / Competitions / Work experience" tabs following the ARIA tabs pattern: `role="tablist"`, `aria-selected`, roving `tabIndex`, ←/→ arrows, Home/End
-- Data (projects, competitions) is separated from components — `src/data/portfolio.ts`; bilingual texts live in `translations.ts`
+- Data (projects, competitions, experience, skills) is separated from components — `src/data/`; bilingual texts live in `translations.ts`
+- AI tool experience is formatted per language rules via `Intl.PluralRules` ("1.5 yrs" / «1,5 года»)
 - Competition certificates are stored in `public/certificates/`
 - Modal preview: animations are MP4 instead of GIF (3–17× smaller), a first-frame poster shows instantly
 - Posters and images are cached while the page is idle (`requestIdleCallback`), so the modal opens without waiting
@@ -87,6 +88,7 @@ src/
 ├── components/
 │   ├── Navbar.tsx              # Fixed nav with IntersectionObserver active section
 │   ├── AnimateOnScroll.tsx     # Reusable fadeUp wrapper
+│   ├── MiddleClickScroll.tsx   # Middle-click autoscroll with custom cursors
 │   ├── sections/
 │   │   ├── Hero.tsx            # Name, role, CTA buttons, language-aware CV
 │   │   ├── About.tsx
@@ -97,8 +99,9 @@ src/
 │   │   ├── ProjectList.tsx     # Project cards + modal trigger
 │   │   ├── ProjectModal.tsx    # Project modal
 │   │   ├── ProjectMedia.tsx    # Video with poster or image
-│   │   ├── OlympiadList.tsx    # Competition and hackathon cards
-│   │   ├── ExperiencePanel.tsx # Work experience tab
+│   │   ├── OlympiadList.tsx    # Competitions tab
+│   │   ├── ExperienceList.tsx  # Work experience tab
+│   │   ├── EntryCard.tsx       # Competition / job card
 │   │   ├── Card.tsx            # Card shell (glow, shimmer, keyboard)
 │   │   ├── ExternalLinks.tsx   # External link buttons with translated labels
 │   │   ├── TagList.tsx
@@ -108,11 +111,13 @@ src/
 ├── hooks/
 │   └── usePreloadPreviews.ts   # Background preloading of project previews
 ├── data/
-│   └── portfolio.ts            # Projects and competitions: links, tags, media
+│   ├── portfolio.ts            # Projects, competitions, experience: links, tags, media
+│   └── skills.ts               # Skill groups, AI tool experience
 ├── contexts/
 │   ├── LanguageContext.tsx     # lang, toggle, tr()
 │   └── ThemeContext.tsx
 └── lib/
+    ├── duration.ts             # Experience length formatting ("1.5 yrs" / «1,5 года»)
     └── translations.ts         # All UI strings for EN and RU
 ```
 
@@ -129,6 +134,8 @@ public/
     ├── epidemic.mp4 / .webp    # Disease spread simulation video preview + poster
     ├── solar_system.mp4 / .webp # Solar system visualization video preview + poster
     ├── fractals.webp           # Fractal simulator preview
+    ├── weather.webp            # Weather by Country HTML report screenshot
+    ├── aqa.webp                # Screenshot from the Uchi.ru widget tests
     ├── integrals.png           # Computational mathematics preview
     └── mp3.svg                 # MP3 metadata editor preview (vector)
 ```

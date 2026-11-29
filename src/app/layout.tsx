@@ -13,9 +13,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leonidtots.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Тоц Леонид — Портфолио разработчика ПО | Leonid Tots",
+  title: "Тоц Леонид — C++-разработчик, портфолио | Leonid Tots",
   description:
-    "Портфолио Тоц Леонида — разработчика ПО. Проекты на Python, FastAPI, PostgreSQL. Открыт к предложениям о работе и стажировке.",
+    "Портфолио Тоц Леонида — C++-разработчика. Проекты на C, C++, C# и Python. Ищу стажировку C++-разработчика.",
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }],
   },
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     "Тоц Леонид",
     "Леонид Тоц",
     "Leonid Tots",
+    "C++-разработчик",
+    "стажировка C++-разработчика",
     "разработчик ПО",
     "портфолио разработчика",
-    "Python разработчик",
     "junior разработчик",
-    "разработчик Python",
-    "FastAPI",
-    "PostgreSQL",
+    "C++ developer",
+    "C++ internship",
     "software developer",
     "portfolio",
   ],
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Тоц Леонид — Портфолио разработчика ПО | Leonid Tots",
+    title: "Тоц Леонид — C++-разработчик, портфолио | Leonid Tots",
     description:
-      "Портфолио Тоц Леонида — разработчика ПО. Проекты на Python, FastAPI, PostgreSQL. Открыт к предложениям.",
+      "Портфолио Тоц Леонида — C++-разработчика. Проекты на C, C++, C# и Python. Ищу стажировку.",
     type: "website",
     locale: "ru_RU",
     alternateLocale: "en_US",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Тоц Леонид — Портфолио разработчика ПО",
+    title: "Тоц Леонид — C++-разработчик, портфолио",
     description:
-      "Портфолио Тоц Леонида — разработчика ПО. Python, FastAPI, PostgreSQL.",
+      "Портфолио Тоц Леонида — C++-разработчика. C, C++, C#, Python.",
   },
 };
 
@@ -61,15 +61,15 @@ const jsonLd = {
   "@type": "Person",
   name: "Леонид Тоц",
   alternateName: ["Leonid Tots", "Тоц Леонид"],
-  jobTitle: "Разработчик ПО",
-  description: "Разработчик ПО. Проекты на Python, FastAPI, PostgreSQL.",
+  jobTitle: "C++-разработчик",
+  description: "C++-разработчик. Проекты на C, C++, C# и Python.",
   url: siteUrl,
   email: "leonid005xc@gmail.com",
   sameAs: [
     "https://github.com/huksleva",
     "https://t.me/pots135",
   ],
-  knowsAbout: ["Python", "FastAPI", "PostgreSQL", "REST API", "Docker", "Git"],
+  knowsAbout: ["C++", "C", "C#", "Python", "CMake", "Win32 API", "FastAPI", "PostgreSQL", "Docker", "Git"],
   nationality: "Russian",
   inLanguage: "ru",
 };

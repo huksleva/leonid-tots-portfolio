@@ -33,53 +33,93 @@ export type Olympiad = {
   prize?: boolean;
 };
 
+export type ExperienceId = keyof PortfolioTexts["experience"];
+
+export type Experience = {
+  id: ExperienceId;
+  tags: string[];
+  links: ExternalLink[];
+};
+
+const github = (repo: string): ExternalLink => ({
+  kind: "github",
+  href: `https://github.com/${repo}`,
+});
+
+const TRAMPLIN_NEWS: ExternalLink = {
+  kind: "news",
+  href: "https://www.herzen.spb.ru/about/struct-uni/inst/i-it/news/65210/",
+};
+
 // Display order: the most significant project first.
 export const projects: Project[] = [
   {
     id: "tramplin",
     name: "Tramplin — AI Career Platform",
-    tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker", "CI/CD", "JavaScript", "Vite"],
-    links: [
-      { kind: "site", href: "https://tramplin.site/" },
-      { kind: "news", href: "https://www.herzen.spb.ru/about/struct-uni/inst/i-it/news/65210/" },
-      { kind: "github", href: "https://github.com/NerdySnake6/Tramplin-ai-career-platform" },
-    ],
+    tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "JWT", "Docker", "nginx", "GitHub Actions"],
+    links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
     featured: true,
     media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
+  },
+  {
+    id: "mp3",
+    name: "mp3tag — ID3v2 Tag Editor",
+    tags: ["C11", "CMake", "ctest", "GitHub Actions"],
+    links: [github("huksleva/C_mp3")],
+    media: { type: "image", src: "/projects/mp3.svg" },
+  },
+  {
+    id: "wukong",
+    name: "Wukong Benchmark Automation",
+    tags: ["C#", ".NET 8", "Win32 API", "P/Invoke", "Tesseract OCR", "GitHub Actions"],
+    links: [github("huksleva/wukong-benchmark-automation")],
+  },
+  {
+    id: "linearAlgebra",
+    name: "Numerical Linear Algebra",
+    tags: ["C++", "STL", "CMake"],
+    links: [github("huksleva/computer_simulation")],
+  },
+  {
+    id: "weather",
+    name: "Weather by Country",
+    tags: ["Python", "Docker Compose", "HTML", "JavaScript", "GitHub Actions"],
+    links: [github("huksleva/weather-by-country")],
+    media: { type: "image", src: "/projects/weather.webp", position: "top center" },
+  },
+  {
+    id: "aqa",
+    name: "AQA Intern Challenge",
+    tags: ["TypeScript", "Playwright", "Node.js", "Docker Compose", "GitHub Actions"],
+    links: [github("huksleva/aqa-intern-challenge")],
+    media: { type: "image", src: "/projects/aqa.webp" },
+  },
+  {
+    id: "compMath",
+    name: "Computational Mathematics",
+    tags: ["C#", ".NET", "WinForms"],
+    links: [github("huksleva/Computationalmathematics")],
+    media: { type: "image", src: "/projects/integrals.png", position: "left center" },
   },
   {
     id: "epidemic",
     name: "Epidemic Spread Simulation",
     tags: ["Python", "NumPy", "Matplotlib"],
-    links: [{ kind: "github", href: "https://github.com/huksleva/Coursework_computer_simulation" }],
+    links: [github("huksleva/Coursework_computer_simulation")],
     media: { type: "video", src: "/projects/epidemic.mp4", poster: "/projects/epidemic.webp" },
   },
   {
     id: "solarSystem",
     name: "Solar System Visualization",
-    tags: ["Python", "turtle", "pywin32"],
-    links: [{ kind: "github", href: "https://github.com/huksleva/SolarSystemPyTurtle" }],
+    tags: ["Python", "turtle", "tkinter"],
+    links: [github("huksleva/SolarSystemPyTurtle")],
     media: { type: "video", src: "/projects/solar_system.mp4", poster: "/projects/solar_system.webp" },
-  },
-  {
-    id: "mp3",
-    name: "MP3 Metadata Editor",
-    tags: ["C", "CMake", "ID3v2"],
-    links: [{ kind: "github", href: "https://github.com/huksleva/C_mp3" }],
-    media: { type: "image", src: "/projects/mp3.svg" },
-  },
-  {
-    id: "compMath",
-    name: "Computational Mathematics",
-    tags: ["C#", ".NET"],
-    links: [{ kind: "github", href: "https://github.com/huksleva/Computationalmathematics" }],
-    media: { type: "image", src: "/projects/integrals.png", position: "left center" },
   },
   {
     id: "fractals",
     name: "Fractal Simulator",
-    tags: ["Python"],
-    links: [{ kind: "github", href: "https://github.com/huksleva/Fractals" }],
+    tags: ["Python", "NumPy", "Matplotlib"],
+    links: [github("huksleva/Fractals")],
     media: { type: "image", src: "/projects/fractals.webp" },
   },
 ];
@@ -89,16 +129,36 @@ export const olympiads: Olympiad[] = [
   {
     id: "ifElse2026",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
-    links: [
-      { kind: "news", href: "https://www.herzen.spb.ru/about/struct-uni/inst/i-it/news/65210/" },
-      { kind: "github", href: "https://github.com/NerdySnake6/Tramplin-ai-career-platform" },
-    ],
+    links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
     prize: true,
   },
   {
     id: "ctfCup2026",
     tags: ["CTF", "InfoSec"],
     links: [{ kind: "certificate", href: "/certificates/ctf-cup-2026.pdf" }],
+  },
+  {
+    id: "itPlanet2026",
+    tags: [],
+    links: [],
+  },
+  {
+    id: "neuroContentCup",
+    tags: ["AI"],
+    links: [],
+  },
+  {
+    id: "yaProfessional",
+    tags: [],
+    links: [],
+  },
+];
+
+export const experience: Experience[] = [
+  {
+    id: "freelance",
+    tags: [],
+    links: [],
   },
 ];
 
