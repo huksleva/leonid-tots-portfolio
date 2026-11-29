@@ -21,7 +21,7 @@ export const t = {
     about: {
       title: "About",
       p1: "I'm a student of Informatics and Computer Engineering at Herzen University. My main languages are C and C++: I parse binary formats, implement numerical methods, and work with memory by hand.",
-      p2: "I also write C# (.NET, Win32 API) and Python (FastAPI, PostgreSQL). A fullstack platform I built together with a classmate took 2nd place at the IF...ELSE 2026 hackathon. I take part in olympiads and CTF competitions and use AI tools in development.",
+      p2: "I also write C# (.NET, Win32 API) and Python (FastAPI, PostgreSQL). A fullstack platform I built together with a classmate took 2nd place in the final of IT-Planet 2026 (IF...ELSE hackathon). I take part in olympiads and CTF competitions and use AI tools in development.",
       p3: "Every project here is something I built and understand.",
       labelLocation: "Location",
       labelSpecialty: "Specialty",
@@ -68,8 +68,9 @@ export const t = {
       close: "Close",
       badge: "Hackathon · 2nd place",
       projects: {
-        tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL (SQLAlchemy, Alembic) with 4 roles and JWT; LLM features via an OpenAI-compatible API with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI with tests in GitHub Actions. Built by a team of 2 at the IF...ELSE 2026 hackathon — 2nd place.",
+        tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL (SQLAlchemy, Alembic) with 4 roles and JWT; LLM features via an OpenAI-compatible API with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI with tests in GitHub Actions. Built by a team of 2 at the IF...ELSE hackathon in the IT-Planet 2026 final — 2nd place.",
         mp3: "ID3v2 tag editor for MP3 files in C11. Parses the binary ID3v2 format: tag header and frames, encoding and decoding of synchsafe sizes, frame lookup and value replacement with file rewriting. CLI (--show / --get / --set), public interface separated from the implementation, CMake build, unit tests via ctest, build and tests in GitHub Actions.",
+        tgBot: "Personal Telegram bot: today's classes from the Herzen University timetable, public transport routes in Saint Petersburg with live forecasts (refined by tram GPS, schedule-based estimate as a fallback), and timed notifications — when to leave for university and when to head home. TypeScript on Cloudflare Workers with a D1 (SQLite) database and a per-minute cron; a relay on Yandex Cloud Functions (Node.js) reaches the transport site, which is only available from Russian addresses. Python scripts update GTFS data; the relay is deployed via GitHub Actions.",
         wukong: "Runs a Steam benchmark with CPU and GPU profiles, controls the window via the Win32 API (P/Invoke, SendInput), recognizes results (Windows OCR + Tesseract), writes an HTML/JSON report and restores settings byte-for-byte. Layered architecture: core, platform-independent engine with window and OCR interfaces, Windows layer; 2 test projects, CI and a single-file EXE build in GitHub Actions.",
         weather: "Python CLI with no third-party dependencies (standard library only): fetches current weather for a list of cities via wttr.in, calculates per-country statistics, and generates a self-contained interactive HTML report with search, filters, and sorting that works offline. Runs via Docker Compose; tests in GitHub Actions.",
         linearAlgebra: "University project by a team of 3. Solving systems of linear equations with Gaussian elimination with partial pivoting, triangular (LU) decomposition and the rotation method; Lagrange interpolation; digit-by-digit (CORDIC-like) function evaluation.",
@@ -80,23 +81,17 @@ export const t = {
         fractals: "Python program that generates and visualizes Julia sets — fractals defined by the iteration z = z² + c on the complex plane. Uses NumPy for vectorized computation and Matplotlib for rendering. Image size, plane range, iteration count, and constant c are all configurable.",
       },
       olympiads: {
-        ifElse2026: {
-          name: "IF...ELSE 2026 Hackathon",
-          meta: "Herzen University · 2026 · team of 2",
+        itPlanet2026: {
+          name: "IT-Planet 2026 · IF...ELSE Hackathon",
+          meta: "International olympiad final · 2026 · team of 2",
           result: "2nd place",
-          desc: "Student hackathon. Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: FastAPI, PostgreSQL, Docker, CI (GitHub Actions), and the frontend.",
+          desc: "The IF...ELSE hackathon in the final of the IT-Planet 2026 international olympiad. Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: FastAPI, PostgreSQL, Docker, CI (GitHub Actions), and the frontend.",
         },
         ctfCup2026: {
           name: "Russian CTF Cup 2026",
           meta: "Qualifying round · Oct 31 – Nov 1, 2026 · online",
           result: "196th place",
           desc: "Qualifying round of the 10th All-Russian information security competition. 196th place overall with team “darling in kcas”. CTF format: hands-on tasks in web security, cryptography, reverse engineering, and forensics.",
-        },
-        itPlanet2026: {
-          name: "IT-Planet 2026",
-          meta: "International olympiad · 2026",
-          result: "Participant",
-          desc: "International olympiad in information technology.",
         },
         neuroContentCup: {
           name: "First Neurocontent Cup",
@@ -144,7 +139,7 @@ export const t = {
     about: {
       title: "Обо мне",
       p1: "Учусь в РГПУ им. Герцена по направлению «Информатика и вычислительная техника». Основные языки — C и C++: разбираю бинарные форматы, реализую численные методы, работаю с памятью вручную.",
-      p2: "Также пишу на C# (.NET, Win32 API) и Python (FastAPI, PostgreSQL). Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место на хакатоне IF...ELSE 2026. Участвую в олимпиадах и CTF, использую AI-инструменты в разработке.",
+      p2: "Также пишу на C# (.NET, Win32 API) и Python (FastAPI, PostgreSQL). Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место в финале IT-Планеты 2026 (хакатон IF...ELSE). Участвую в олимпиадах и CTF, использую AI-инструменты в разработке.",
       p3: "Каждый проект здесь я написал и понимаю.",
       labelLocation: "Местоположение",
       labelSpecialty: "Специальность",
@@ -191,8 +186,9 @@ export const t = {
       close: "Закрыть",
       badge: "Хакатон · 2-е место",
       projects: {
-        tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL (SQLAlchemy, Alembic) с 4 ролями и JWT; LLM-функции через OpenAI-совместимый API с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI с тестами в GitHub Actions. Сделано командой из 2 человек на хакатоне IF...ELSE 2026 — 2-е место.",
+        tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL (SQLAlchemy, Alembic) с 4 ролями и JWT; LLM-функции через OpenAI-совместимый API с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI с тестами в GitHub Actions. Сделано командой из 2 человек на хакатоне IF...ELSE в финале IT-Планеты 2026 — 2-е место.",
         mp3: "Редактор ID3v2-тегов MP3 на C11. Разбор бинарного формата ID3v2: заголовок тега и фреймы, кодирование и декодирование synchsafe-размеров, поиск фрейма и замена его значения с перезаписью файла. CLI (--show / --get / --set), разделение на публичный интерфейс и реализацию, сборка на CMake, модульные тесты через ctest, сборка и тесты в GitHub Actions.",
+        tgBot: "Личный Telegram-бот: пары на сегодня с сайта расписания РГПУ им. Герцена, маршруты общественного транспорта Петербурга с живыми прогнозами (уточняются по GPS трамваев, при их отсутствии — оценка по расписанию) и уведомления по времени: когда выходить в вуз и когда пора домой. TypeScript на Cloudflare Workers с базой D1 (SQLite) и cron раз в минуту; посредник в Яндекс.Облаке (Cloud Functions, Node.js) обращается к сайту транспорта, доступному только с российских адресов. Справочники GTFS обновляются скриптами на Python, посредник деплоится через GitHub Actions.",
         wukong: "Запускает бенчмарк из Steam с CPU- и GPU-профилями, управляет окном через Win32 API (P/Invoke, SendInput), распознаёт результаты (Windows OCR + Tesseract), пишет отчёт в HTML/JSON и побайтово восстанавливает настройки. Архитектура из слоёв: ядро, платформонезависимый движок с интерфейсами окна и OCR, Windows-слой; 2 тестовых проекта, CI и сборка в один EXE-файл в GitHub Actions.",
         weather: "CLI на Python без сторонних зависимостей (только стандартная библиотека): получает текущую погоду для списка городов через wttr.in, считает статистику по странам и создаёт автономный интерактивный HTML-отчёт (один файл) с поиском, фильтрами и сортировкой, который работает офлайн. Запуск через Docker Compose, тесты в GitHub Actions.",
         linearAlgebra: "Учебный проект, команда из 3 человек. Решение СЛАУ методом Гаусса с выбором главного элемента, методом треугольного разложения (LU) и методом вращений; интерполяция Лагранжа; поразрядный (CORDIC-подобный) метод вычисления функций.",
@@ -203,23 +199,17 @@ export const t = {
         fractals: "Программа на Python для генерации и визуализации множеств Жюлиа — фракталов, определяемых итерационным процессом z = z² + c на комплексной плоскости. Использует NumPy для векторизованных вычислений и Matplotlib для рендеринга. Размер изображения, диапазон плоскости, число итераций и константа c настраиваемы.",
       },
       olympiads: {
-        ifElse2026: {
-          name: "Хакатон IF...ELSE 2026",
-          meta: "РГПУ им. А. И. Герцена · 2026 · команда из 2 человек",
+        itPlanet2026: {
+          name: "IT-Планета 2026 · хакатон IF...ELSE",
+          meta: "Финал международной олимпиады · 2026 · команда из 2 человек",
           result: "2-е место",
-          desc: "Студенческий хакатон. Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: FastAPI, PostgreSQL, Docker, CI (GitHub Actions) и фронтенд.",
+          desc: "Хакатон IF...ELSE в финале международной олимпиады IT-Планета 2026. Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: FastAPI, PostgreSQL, Docker, CI (GitHub Actions) и фронтенд.",
         },
         ctfCup2026: {
           name: "Кубок CTF России 2026",
           meta: "Отборочный этап · 31 октября – 1 ноября 2026 · онлайн",
           result: "196-е место",
           desc: "Отборочный этап X Всероссийских соревнований в области информационной безопасности. 196-е место в общем зачёте в составе команды «darling in kcas». Формат CTF: практические задачи по веб-безопасности, криптографии, реверс-инжинирингу и форензике.",
-        },
-        itPlanet2026: {
-          name: "IT-Планета 2026",
-          meta: "Международная олимпиада · 2026",
-          result: "Участник",
-          desc: "Международная олимпиада в сфере информационных технологий.",
         },
         neuroContentCup: {
           name: "Первый кубок нейроконтента",

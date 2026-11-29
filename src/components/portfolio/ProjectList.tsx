@@ -22,8 +22,8 @@ export default function ProjectList() {
   return (
     <>
       <div className="space-y-6">
-        {projects.map((project, i) => (
-          <AnimateOnScroll key={project.id} delay={i * 120}>
+        {projects.map((project) => (
+          <AnimateOnScroll key={project.id}>
             <Card onSelect={() => setSelected(project)}>
               <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

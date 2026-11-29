@@ -77,6 +77,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Qwen", months: 18 },
       { name: "Gemini", months: 12 },
       { name: "Cursor", months: 2 },
+      { name: "GitHub Copilot" },
     ],
   },
 ];

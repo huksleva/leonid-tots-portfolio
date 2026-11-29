@@ -53,7 +53,7 @@ export default function AnimateOnScroll({
           : {
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.6s ease, transform 0.6s ease",
+              transition: "opacity 0.4s ease, transform 0.4s ease",
               transitionDelay: `${delay}ms`,
             }
       }

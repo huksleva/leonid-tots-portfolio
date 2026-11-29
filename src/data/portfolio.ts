@@ -75,6 +75,12 @@ export const projects: Project[] = [
     links: [github("huksleva/wukong-benchmark-automation")],
   },
   {
+    id: "tgBot",
+    name: "Telegram Bot",
+    tags: ["TypeScript", "Cloudflare Workers", "D1 (SQLite)", "Node.js", "Python", "GitHub Actions"],
+    links: [github("huksleva/tg_bot")],
+  },
+  {
     id: "linearAlgebra",
     name: "Numerical Linear Algebra",
     tags: ["C++", "STL", "CMake"],
@@ -127,7 +133,7 @@ export const projects: Project[] = [
 // Display order: the most significant result first.
 export const olympiads: Olympiad[] = [
   {
-    id: "ifElse2026",
+    id: "itPlanet2026",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
     links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
     prize: true,
@@ -136,11 +142,6 @@ export const olympiads: Olympiad[] = [
     id: "ctfCup2026",
     tags: ["CTF", "InfoSec"],
     links: [{ kind: "certificate", href: "/certificates/ctf-cup-2026.pdf" }],
-  },
-  {
-    id: "itPlanet2026",
-    tags: [],
-    links: [],
   },
   {
     id: "neuroContentCup",

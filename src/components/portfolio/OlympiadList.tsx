@@ -11,10 +11,10 @@ export default function OlympiadList() {
 
   return (
     <div className="space-y-6">
-      {olympiads.map(({ id, tags, links, prize }, i) => {
+      {olympiads.map(({ id, tags, links, prize }) => {
         const text = texts[id];
         return (
-          <AnimateOnScroll key={id} delay={i * 120}>
+          <AnimateOnScroll key={id}>
             <EntryCard
               name={text.name}
               meta={text.meta}

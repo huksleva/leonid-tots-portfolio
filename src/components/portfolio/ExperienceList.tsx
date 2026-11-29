@@ -11,10 +11,10 @@ export default function ExperienceList() {
 
   return (
     <div className="space-y-6">
-      {experience.map(({ id, tags, links }, i) => {
+      {experience.map(({ id, tags, links }) => {
         const text = texts[id];
         return (
-          <AnimateOnScroll key={id} delay={i * 120}>
+          <AnimateOnScroll key={id}>
             <EntryCard name={text.name} meta={text.meta} desc={text.desc} tags={tags} links={links} />
           </AnimateOnScroll>
         );
