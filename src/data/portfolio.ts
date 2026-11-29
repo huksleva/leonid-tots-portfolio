@@ -33,6 +33,7 @@ export type Olympiad = {
   prize?: boolean;
 };
 
+// Display order: the most significant project first.
 export const projects: Project[] = [
   {
     id: "tramplin",
@@ -83,12 +84,8 @@ export const projects: Project[] = [
   },
 ];
 
+// Display order: the most significant result first.
 export const olympiads: Olympiad[] = [
-  {
-    id: "ctfCup2026",
-    tags: ["CTF", "InfoSec"],
-    links: [{ kind: "certificate", href: "/certificates/ctf-cup-2026.pdf" }],
-  },
   {
     id: "ifElse2026",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
@@ -97,6 +94,11 @@ export const olympiads: Olympiad[] = [
       { kind: "github", href: "https://github.com/NerdySnake6/Tramplin-ai-career-platform" },
     ],
     prize: true,
+  },
+  {
+    id: "ctfCup2026",
+    tags: ["CTF", "InfoSec"],
+    links: [{ kind: "certificate", href: "/certificates/ctf-cup-2026.pdf" }],
   },
 ];
 
