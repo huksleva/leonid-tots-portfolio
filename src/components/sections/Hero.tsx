@@ -2,8 +2,6 @@
 
 import { useLang } from "@/contexts/LanguageContext";
 
-// Пути к локальным PDF-файлам (basePath добавится автоматически при сборке)
-
 const CV_URLS: Record<"en" | "ru", string> = {
   en: "/cv/leonid-tots-en.pdf",
   ru: "/cv/leonid-tots-ru.pdf",
@@ -46,7 +44,7 @@ export default function Hero() {
         style={{ animation: "fadeUp 0.6s ease 0.6s both" }}
       >
         <a
-          href="#projects"
+          href="#portfolio"
           className="w-48 rounded-lg bg-zinc-900 px-5 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white sm:w-auto"
         >
           {tr.hero.cta}

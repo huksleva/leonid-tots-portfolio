@@ -1,7 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
-import Projects from "@/components/sections/Projects";
+import Portfolio from "@/components/sections/Portfolio";
 import Contact from "@/components/sections/Contact";
 import Link from "next/link";
 
@@ -12,7 +12,7 @@ export default function Home() {
         <Hero />
         <About />
         <Skills />
-        <Projects />
+        <Portfolio />
         <Contact />
       </main>
       <footer className="border-t border-zinc-100 px-6 py-8 dark:border-zinc-900">

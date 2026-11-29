@@ -30,39 +30,41 @@
 
 **Интернационализация**
 - Переключатель языка EN / RU (React Context, без роутинга, без лишнего бандла)
-- Кнопка CV с учётом языка — ведёт на соответствующую страницу Reactive Resume (всегда актуально, не нужно перезаливать PDF)
+- Кнопка CV с учётом языка — открывает PDF-резюме на нужном языке из `public/cv/`
+- Язык хранится в `localStorage` и читается через `useSyncExternalStore` — без ошибок гидратации; атрибут `lang` у `<html>` обновляется при переключении
 
-**Секция проектов**
+**Секция «Портфолио»**
+- Вкладки «Проекты / Олимпиады / Опыт работы» по ARIA-паттерну tabs: `role="tablist"`, `aria-selected`, roving `tabIndex`, переключение стрелками ←/→, Home/End
+- Данные (проекты, олимпиады) отделены от компонентов — `src/data/portfolio.ts`, тексты на двух языках — в `translations.ts`
+- Сертификаты олимпиад хранятся в `public/certificates/`
 - Модальное окно с превью изображения/GIF и skeleton-лоадером с пульсацией на время загрузки медиа
 - Поле `imagePosition` у каждого проекта для кастомного `object-position` (например, выравнивание влево для широких скриншотов)
 - Блокировка скролла body при открытой модалке — техника `position: fixed` для совместимости с iOS Safari
 - Ссылки у каждого проекта: GitHub, живой сайт, упоминания в прессе
-- Доступность с клавиатуры (Escape — закрыть, Enter/Space — открыть)
+- Доступность с клавиатуры (Escape — закрыть, Enter/Space — открыть), фокус переносится в модалку и возвращается на карточку после закрытия
 - Мобильная вёрстка: заголовок и бейдж располагаются над кнопками на узких экранах
 
 **Тема**
 - Светлая / тёмная с сохранением в `localStorage` и нулевым миганием при загрузке
-- `<Script strategy="beforeInteractive">` применяет сохранённый класс до первой отрисовки
+- Inline-скрипт в `<head>` применяет сохранённый класс до первой отрисовки
 - `suppressHydrationWarning` на `<html>` предотвращает несовпадение при гидратации React
 
 **Контакты**
-- Контактная форма с серверной отправкой писем через Resend
-- Honeypot-поле для защиты от спама
-- Валидация на клиенте и на сервере (обязательные поля, ограничение длины, regex для email)
+- Карточки со ссылками: Email, Telegram, GitHub
 
 **SEO / Мета**
 - Заголовок и описание в первую очередь на русском (`lang="ru"`)
-- Автогенерация OG-изображения 1200×630 и фавиконки через `ImageResponse`
+- OG-изображение и фавиконка — статические файлы в `public/`
 - Структурированные данные JSON-LD (схема Person)
 - Canonical URL, robots meta, Open Graph, Twitter card
-- `sitemap.ts` — индексируется только главная страница; `/lab` — noindex, `/cover-letter` скрыта
-- `@vercel/speed-insights` для мониторинга производительности на реальных пользователях
+- `public/sitemap.xml` и `robots.txt` — индексируется только главная страница; `/lab` — noindex, `/cover-letter` закрыта в robots
 - Lighthouse (mobile): **93 / 100 / 100 / 100** (Performance / Accessibility / Best Practices / SEO)
 
 **Доступность**
 - Ссылка «перейти к содержимому» (skip-to-content)
 - `aria-label` на всех кнопках-иконках
-- `aria-modal` / `role="dialog"` на модалке проектов
+- `aria-modal` / `role="dialog"` / `aria-labelledby` на модалке проектов
+- Вкладки портфолио управляются с клавиатуры
 - Контраст цветов ≥ 4.5:1 в обеих темах
 
 ---
@@ -74,18 +76,12 @@ src/
 ├── app/
 │   ├── (portfolio)/            # Страницы с Navbar (route group)
 │   │   ├── layout.tsx          # Navbar + обёртка main-content
-│   │   ├── page.tsx            # Hero, About, Skills, Projects, Contact, Footer
+│   │   ├── page.tsx            # Hero, About, Skills, Portfolio, Contact, Footer
 │   │   └── cover-letter/
 │   │       └── page.tsx        # Скрытая страница сопроводительного письма (EN/RU)
-│   ├── api/
-│   │   └── contact/
-│   │       └── route.ts        # POST-хендлер — валидирует ввод, отправляет письмо через Resend
 │   ├── lab/
 │   │   └── page.tsx            # /lab — терминальный экспириенс (noindex)
 │   ├── not-found.tsx           # Интерактивная терминальная страница 404
-│   ├── opengraph-image.tsx     # Автогенерация OG-изображения через ImageResponse
-│   ├── icon.tsx                # Автогенерация фавиконки через ImageResponse
-│   ├── sitemap.ts              # Sitemap — только главная страница
 │   ├── layout.tsx              # Корневой layout: шрифты, скрипт темы, SEO, провайдеры
 │   └── globals.css             # Tailwind, keyframes, курсор, glow, shimmer
 ├── components/
@@ -95,10 +91,21 @@ src/
 │   │   ├── Hero.tsx            # Имя, роль, CTA-кнопки, языко-зависимое CV
 │   │   ├── About.tsx
 │   │   ├── Skills.tsx
-│   │   ├── Projects.tsx        # Карточки + модалка со skeleton-лоадером медиа
-│   │   └── Contact.tsx         # Контактные карточки + форма email
+│   │   ├── Portfolio.tsx       # Секция с вкладками: проекты / олимпиады / опыт
+│   │   └── Contact.tsx         # Контактные карточки
+│   ├── portfolio/              # Содержимое вкладок и общие элементы
+│   │   ├── ProjectList.tsx     # Карточки проектов + открытие модалки
+│   │   ├── ProjectModal.tsx    # Модалка со skeleton-лоадером медиа
+│   │   ├── OlympiadList.tsx    # Карточки олимпиад и хакатонов
+│   │   ├── ExperiencePanel.tsx # Вкладка «Опыт работы»
+│   │   ├── Card.tsx            # Оболочка карточки (glow, shimmer, клавиатура)
+│   │   ├── ExternalLinks.tsx   # Кнопки внешних ссылок с переводом подписей
+│   │   ├── TagList.tsx
+│   │   └── FeaturedBadge.tsx
 │   └── lab/
 │       └── Terminal.tsx        # Snap-скролл терминал из 6 экранов с анимацией печати
+├── data/
+│   └── portfolio.ts            # Проекты и олимпиады: ссылки, теги, медиа
 ├── contexts/
 │   ├── LanguageContext.tsx     # lang, toggle, tr()
 │   └── ThemeContext.tsx
@@ -112,6 +119,8 @@ src/
 
 ```
 public/
+├── cv/                         # PDF-резюме (RU / EN)
+├── certificates/               # Сертификаты олимпиад
 └── projects/
     ├── tramplin.gif            # Превью AI-платформы для карьеры
     ├── epidemic.gif            # Превью симуляции распространения болезни
@@ -136,7 +145,7 @@ npm run dev
 
 ## Технические заметки
 
-**Тема без мигания** — `<Script strategy="beforeInteractive">` синхронно выполняет однострочник в `<head>` до гидратации React. Он читает `localStorage` и при необходимости добавляет `class="dark"` на `<html>`. `suppressHydrationWarning` предотвращает конфликт гидратации React на узле `<html>`.
+**Тема без мигания** — inline-`<script>` в `<head>` синхронно выполняет однострочник в `<head>` до гидратации React. Он читает `localStorage` и при необходимости добавляет `class="dark"` на `<html>`. `suppressHydrationWarning` предотвращает конфликт гидратации React на узле `<html>`.
 
 **Route groups** — группа `(portfolio)` добавляет `Navbar` только к маршрутам главной страницы. `/lab` находится вне группы и рендерится без какого-либо обрамления.
 
@@ -152,10 +161,6 @@ npm run dev
 
 **Skeleton-лоадер GIF/изображений** — `useState<boolean>` отслеживает, сработал ли `onLoad` у `<Image>`. До загрузки контейнер перекрывает div с `animate-pulse`. После загрузки изображение переходит из `opacity-0` в `opacity-100` за 300 мс.
 
-**OG-изображение и фавиконка** — генерируются на этапе сборки через `ImageResponse` Next.js в `opengraph-image.tsx` и `icon.tsx`. Статические файлы изображений не нужны.
-
 **Страница 404** — `not-found.tsx` — клиентский компонент, отрисовывающий фейковый интерактивный терминал. Поддерживает набор команд (`help`, `ls`, `pwd`, `whoami`, `git blame`, `man lost` и др.) с историей команд по `↑ / ↓`. `cd /` и `exit` перенаправляют на главную через 700 мс. CSS glitch-анимация срабатывает на заголовке «404» примерно каждые 5 секунд.
-
-**Контактная форма** — `POST /api/contact` валидирует имя, email и сообщение на сервере, затем отправляет через Resend. Включено скрытое honeypot-поле `name="website"`; любая отправка с заполненным полем молча отбрасывается. Клиент Resend инициализируется внутри хендлера (а не на уровне модуля), чтобы избежать ошибок сборки при отсутствии `RESEND_API_KEY`.
 
 **Производительность** — `browserslist` в `package.json` нацелен на Chrome/Edge 92+, Firefox 90+, Safari 15.4+. Это указывает Next.js/SWC не генерировать полифиллы для `Array.prototype.at`, `.flat`, `.flatMap`, `Object.fromEntries`, экономя ~14 КиБ лишнего JavaScript.

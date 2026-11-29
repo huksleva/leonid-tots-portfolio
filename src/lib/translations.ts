@@ -5,7 +5,7 @@ export const t = {
     nav: {
       about: "About",
       skills: "Skills",
-      projects: "Projects",
+      portfolio: "Portfolio",
       contact: "Contact",
     },
     hero: {
@@ -44,16 +44,50 @@ export const t = {
       frontend: "Frontend",
       infrastructure: "Infrastructure & Tools",
     },
-    projects: {
-      title: "Projects",
+    portfolio: {
+      title: "Portfolio",
+      tabsLabel: "Portfolio sections",
+      tabs: {
+        projects: "Projects",
+        olympiads: "Competitions",
+        experience: "Work experience",
+      },
+      links: {
+        github: "GitHub",
+        site: "Website",
+        news: "In the news",
+        certificate: "Certificate",
+      },
+      close: "Close",
       badge: "Hackathon · 2nd place",
       noPreview: "Preview not yet added",
-      d1: "Career platform for students and employers with role-based access, AI-assisted job descriptions and cover letters, two-tier moderation, and interactive opportunity mapping via Yandex Maps API. Built as a team at IF...ELSE 2026 hackathon — 2nd place.",
-      d2: "A cellular automaton model of infectious disease spread across a 2D grid population. Supports multiple virus profiles (COVID-19, Flu, Measles), real-time statistics visualization, interactive controls, and manual outbreak placement.",
-      d3: "Physics-based simulation of planetary orbits using real NASA data. Adapts to screen resolution, includes speed controls, pause/resume, and orbital path toggling. Built with Python's built-in turtle graphics library.",
-      d4: "Console utility in C for reading and editing ID3v2 metadata in MP3 files. Supports listing all tag frames, reading a specific frame by ID (e.g. TIT2 for title), and replacing frame values. Parses the binary ID3v2 format directly. Covered by unit tests via ctest.",
-      d5: "WinForms desktop application in C# implementing classical numerical methods across four domains: numerical integration (rectangles, trapezoid, Simpson with Runge error control), ODE solving (Euler, Runge-Kutta 4th order, modified Euler), nonlinear equation root-finding (Newton, bisection, chord), and function approximation (Maclaurin series, Chebyshev polynomials).",
-      d6: "Python program that generates and visualizes Julia sets — fractals defined by the iteration z = z² + c on the complex plane. Uses NumPy for vectorized computation and Matplotlib for rendering. Image size, plane range, iteration count, and constant c are all configurable.",
+      projects: {
+        tramplin: "Career platform for students and employers with role-based access, AI-assisted job descriptions and cover letters, two-tier moderation, and interactive opportunity mapping via Yandex Maps API. Built as a team at IF...ELSE 2026 hackathon — 2nd place.",
+        epidemic: "A cellular automaton model of infectious disease spread across a 2D grid population. Supports multiple virus profiles (COVID-19, Flu, Measles), real-time statistics visualization, interactive controls, and manual outbreak placement.",
+        solarSystem: "Physics-based simulation of planetary orbits using real NASA data. Adapts to screen resolution, includes speed controls, pause/resume, and orbital path toggling. Built with Python's built-in turtle graphics library.",
+        mp3: "Console utility in C for reading and editing ID3v2 metadata in MP3 files. Supports listing all tag frames, reading a specific frame by ID (e.g. TIT2 for title), and replacing frame values. Parses the binary ID3v2 format directly. Covered by unit tests via ctest.",
+        compMath: "WinForms desktop application in C# implementing classical numerical methods across four domains: numerical integration (rectangles, trapezoid, Simpson with Runge error control), ODE solving (Euler, Runge-Kutta 4th order, modified Euler), nonlinear equation root-finding (Newton, bisection, chord), and function approximation (Maclaurin series, Chebyshev polynomials).",
+        fractals: "Python program that generates and visualizes Julia sets — fractals defined by the iteration z = z² + c on the complex plane. Uses NumPy for vectorized computation and Matplotlib for rendering. Image size, plane range, iteration count, and constant c are all configurable.",
+      },
+      olympiads: {
+        ifElse2026: {
+          name: "IF...ELSE 2026 Hackathon",
+          meta: "Herzen University · 2026 · team",
+          result: "2nd place",
+          desc: "Student hackathon. Our team built Tramplin — an AI-powered career platform for students and employers. I was responsible for the backend: FastAPI, PostgreSQL, SQLAlchemy, Docker, and CI/CD.",
+        },
+        ctfCup2026: {
+          name: "Russian CTF Cup 2026",
+          meta: "Qualifying round · Oct 31 – Nov 1, 2026 · online",
+          result: "Participant",
+          desc: "Qualifying round of the 10th All-Russian information security competition. CTF format: hands-on tasks in web security, cryptography, reverse engineering, and forensics.",
+        },
+      },
+      experience: {
+        emptyTitle: "No commercial experience yet",
+        emptyText: "I'm looking for my first job or internship as a junior developer. Meanwhile, I build projects and take part in competitions — see the other tabs.",
+        emptyCta: "Get in touch",
+      },
     },
     contact: {
       title: "Contact",
@@ -74,7 +108,7 @@ export const t = {
     nav: {
       about: "Обо мне",
       skills: "Навыки",
-      projects: "Проекты",
+      portfolio: "Портфолио",
       contact: "Контакт",
     },
     hero: {
@@ -113,16 +147,50 @@ export const t = {
       frontend: "Фронтенд",
       infrastructure: "Инфраструктура",
     },
-    projects: {
-      title: "Проекты",
+    portfolio: {
+      title: "Портфолио",
+      tabsLabel: "Разделы портфолио",
+      tabs: {
+        projects: "Проекты",
+        olympiads: "Олимпиады",
+        experience: "Опыт работы",
+      },
+      links: {
+        github: "GitHub",
+        site: "Сайт",
+        news: "В СМИ",
+        certificate: "Сертификат",
+      },
+      close: "Закрыть",
       badge: "Хакатон · 2-е место",
       noPreview: "Превью не добавлено",
-      d1: "Платформа для студентов и работодателей с ролевым доступом, AI-помощью при написании вакансий и сопроводительных писем, двухуровневой модерацией и картой возможностей через API Яндекс.Карт. Создано в команде на хакатоне IF...ELSE 2026 — 2-е место.",
-      d2: "Модель клеточного автомата для распространения инфекционных болезней на двумерной сетке. Поддерживает несколько вирусных профилей (COVID-19, грипп, корь), визуализацию статистики в реальном времени, интерактивное управление и ручное размещение вспышек.",
-      d3: "Физически обоснованная симуляция орбитального движения планет с использованием реальных данных NASA. Адаптируется к разрешению экрана, включает управление скоростью, паузу и переключение отображения орбит. Создано с использованием встроенной библиотеки Python turtle.",
-      d4: "Консольная утилита на C для чтения и редактирования метаданных ID3v2 в MP3-файлах. Поддерживает вывод всех фреймов тега, чтение конкретного фрейма по идентификатору (например, TIT2 — название трека) и замену его значения. Разбирает бинарный формат ID3v2 напрямую. Покрыта модульными тестами через ctest.",
-      d5: "Desktop-приложение на C# (WinForms) с реализацией классических методов вычислительной математики по четырём направлениям: численное интегрирование (прямоугольники, трапеции, метод Симпсона с контролем точности по Рунге), решение ОДУ (Эйлер, Рунге-Кутта 4-го порядка, модифицированный Эйлер), нелинейные уравнения (Ньютон, дихотомия, хорды) и приближённое вычисление функций (ряды Маклорена, многочлены Чебышёва).",
-      d6: "Программа на Python для генерации и визуализации множеств Жюлиа — фракталов, определяемых итерационным процессом z = z² + c на комплексной плоскости. Использует NumPy для векторизованных вычислений и Matplotlib для рендеринга. Размер изображения, диапазон плоскости, число итераций и константа c настраиваемы.",
+      projects: {
+        tramplin: "Платформа для студентов и работодателей с ролевым доступом, AI-помощью при написании вакансий и сопроводительных писем, двухуровневой модерацией и картой возможностей через API Яндекс.Карт. Создано в команде на хакатоне IF...ELSE 2026 — 2-е место.",
+        epidemic: "Модель клеточного автомата для распространения инфекционных болезней на двумерной сетке. Поддерживает несколько вирусных профилей (COVID-19, грипп, корь), визуализацию статистики в реальном времени, интерактивное управление и ручное размещение вспышек.",
+        solarSystem: "Физически обоснованная симуляция орбитального движения планет с использованием реальных данных NASA. Адаптируется к разрешению экрана, включает управление скоростью, паузу и переключение отображения орбит. Создано с использованием встроенной библиотеки Python turtle.",
+        mp3: "Консольная утилита на C для чтения и редактирования метаданных ID3v2 в MP3-файлах. Поддерживает вывод всех фреймов тега, чтение конкретного фрейма по идентификатору (например, TIT2 — название трека) и замену его значения. Разбирает бинарный формат ID3v2 напрямую. Покрыта модульными тестами через ctest.",
+        compMath: "Desktop-приложение на C# (WinForms) с реализацией классических методов вычислительной математики по четырём направлениям: численное интегрирование (прямоугольники, трапеции, метод Симпсона с контролем точности по Рунге), решение ОДУ (Эйлер, Рунге-Кутта 4-го порядка, модифицированный Эйлер), нелинейные уравнения (Ньютон, дихотомия, хорды) и приближённое вычисление функций (ряды Маклорена, многочлены Чебышёва).",
+        fractals: "Программа на Python для генерации и визуализации множеств Жюлиа — фракталов, определяемых итерационным процессом z = z² + c на комплексной плоскости. Использует NumPy для векторизованных вычислений и Matplotlib для рендеринга. Размер изображения, диапазон плоскости, число итераций и константа c настраиваемы.",
+      },
+      olympiads: {
+        ifElse2026: {
+          name: "Хакатон IF...ELSE 2026",
+          meta: "РГПУ им. А. И. Герцена · 2026 · командный",
+          result: "2-е место",
+          desc: "Студенческий хакатон. Наша команда создала Tramplin — AI-платформу карьерного развития для студентов и работодателей. Я отвечал за backend: FastAPI, PostgreSQL, SQLAlchemy, Docker, CI/CD.",
+        },
+        ctfCup2026: {
+          name: "Кубок CTF России 2026",
+          meta: "Отборочный этап · 31 октября – 1 ноября 2026 · онлайн",
+          result: "Участник",
+          desc: "Отборочный этап X Всероссийских соревнований в области информационной безопасности. Формат CTF: практические задачи по веб-безопасности, криптографии, реверс-инжинирингу и форензике.",
+        },
+      },
+      experience: {
+        emptyTitle: "Коммерческого опыта пока нет",
+        emptyText: "Ищу первую работу или стажировку на позицию Junior-разработчика. Пока делаю проекты и участвую в соревнованиях — они в соседних вкладках.",
+        emptyCta: "Связаться",
+      },
     },
     contact: {
       title: "Контакт",

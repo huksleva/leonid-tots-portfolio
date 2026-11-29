@@ -80,33 +80,23 @@ const SCREENS: ScreenData[] = [
 ];
 
 function useTyping(text: string, active: boolean, speed = 40): [string, boolean] {
-  const [displayed, setDisplayed] = useState("");
-  const [done, setDone] = useState(false);
+  const [typed, setTyped] = useState(0);
 
   useEffect(() => {
-    if (!active) {
-      setDisplayed("");
-      setDone(false);
-      return;
-    }
+    if (!active) return;
 
     let i = 0;
-    setDisplayed("");
-    setDone(false);
-
     const id = setInterval(() => {
       i++;
-      setDisplayed(text.slice(0, i));
-      if (i >= text.length) {
-        clearInterval(id);
-        setDone(true);
-      }
+      setTyped(i);
+      if (i >= text.length) clearInterval(id);
     }, speed);
 
     return () => clearInterval(id);
   }, [active, speed, text]);
 
-  return [displayed, done];
+  if (!active) return ["", false];
+  return [text.slice(0, typed), typed >= text.length];
 }
 
 function TerminalScreen({ data, index }: { data: ScreenData; index: number }) {

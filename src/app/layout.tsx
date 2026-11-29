@@ -9,8 +9,7 @@ import { GeistMono } from "geist/font/mono";
 const geistSans = GeistSans;
 const geistMono = GeistMono;
 
-// 👇 ИЗМЕНИЛИ: fallback теперь указывает на актуальный GitHub Pages
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://huksleva.github.io/leonid-tots-portfolio";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leonidtots.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,15 +17,8 @@ export const metadata: Metadata = {
   description:
     "Портфолио Тоц Леонида — разработчика ПО. Проекты на Python, FastAPI, PostgreSQL. Открыт к предложениям о работе и стажировке.",
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' }, // ← Без basePath!
-    ],
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
   },
-  // 👇 РАСКОММЕНТИРУЙ И ВСТАВЬ СЮДА КОДЫ, КОГДА ПОЛУЧИШЬ ИХ В ВЕБМАСТЕРАХ (Шаг 4)
-  // other: {
-  //   'yandex-verification': 'код_из_яндекса',
-  //   'google-site-verification': 'код_из_google',
-  // },
   authors: [{ name: "Leonid Tots" }],
   keywords: [
     "Тоц Леонид",

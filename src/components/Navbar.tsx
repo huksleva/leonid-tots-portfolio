@@ -37,12 +37,12 @@ export default function Navbar() {
   const navLinks = [
     { label: tr.nav.about, href: "#about" },
     { label: tr.nav.skills, href: "#skills" },
-    { label: tr.nav.projects, href: "#projects" },
+    { label: tr.nav.portfolio, href: "#portfolio" },
     { label: tr.nav.contact, href: "#contacts" },
   ];
 
   useEffect(() => {
-    const sectionIds = ["about", "skills", "projects", "contacts"];
+    const sectionIds = ["about", "skills", "portfolio", "contacts"];
 
     const observer = new IntersectionObserver(
       (entries) => {

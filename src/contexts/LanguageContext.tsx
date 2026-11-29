@@ -1,7 +1,10 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { type Lang, t } from "@/lib/translations";
+
+const STORAGE_KEY = "lang";
+const DEFAULT_LANG: Lang = "ru";
 
 type LanguageContextValue = {
   lang: Lang;
@@ -11,30 +14,41 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // 1. Инициализируем БЕЗОПАСНЫМ значением по умолчанию.
-  // Оно ДОЛЖНО совпадать с lang="ru" в layout.tsx.
-  // Это гарантирует 100% совпадение сервера и клиента при первой отрисовке.
-  const [lang, setLang] = useState<Lang>("ru");
+const listeners = new Set<() => void>();
 
-  // 2. Флаг, чтобы знать, что мы уже в браузере
-  const [isMounted, setIsMounted] = useState(false);
-
-  // 3. Читаем localStorage ТОЛЬКО после монтирования компонента на клиенте.
-  // Это не вызовет ошибку гидратации, так как происходит после начального рендера.
-  useEffect(() => {
-    setIsMounted(true);
-    const saved = localStorage.getItem("lang");
-    if (saved === "ru" || saved === "en") {
-      setLang(saved);
-    }
-  }, []);
-
-  const toggle = () => {
-    const next: Lang = lang === "en" ? "ru" : "en";
-    setLang(next);
-    localStorage.setItem("lang", next);
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
   };
+}
+
+function getSnapshot(): Lang {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved === "en" || saved === "ru" ? saved : DEFAULT_LANG;
+}
+
+function getServerSnapshot(): Lang {
+  return DEFAULT_LANG;
+}
+
+function saveLang(next: Lang) {
+  localStorage.setItem(STORAGE_KEY, next);
+  listeners.forEach((listener) => listener());
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  // The server (static export) always renders DEFAULT_LANG; on the client React
+  // switches to the saved language right after hydration without a mismatch.
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const toggle = () => saveLang(lang === "en" ? "ru" : "en");
 
   return (
     <LanguageContext.Provider value={{ lang, toggle, tr: t[lang] }}>
