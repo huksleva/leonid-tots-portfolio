@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leonid Tots — C++ Developer</title>
+<style>
+  @page { size: A4; margin: 11mm 15mm 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.3pt; line-height: 1.28; color: #222; }
+  h1 { margin: 0; font-size: 25pt; line-height: 1.05; color: #1f3a5f; font-weight: 700; }
+  .role { margin-top: 2pt; font-size: 11pt; color: #444; }
+  .contacts { margin-top: 2pt; color: #555; font-size: 9pt; }
+  h2 { margin: 7pt 0 3pt; padding-bottom: 2pt; border-bottom: 1.2px solid #1f3a5f; color: #1f3a5f; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.2pt; }
+  p { margin: 0; }
+  .item { margin-top: 5pt; }
+  .item:first-of-type { margin-top: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .title { font-weight: 700; font-size: 10pt; color: #111; }
+  .date { color: #555; font-size: 9pt; white-space: nowrap; }
+  .sub { color: #666; font-size: 9pt; margin-top: 0.5pt; }
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 1pt 0; }
+  li::marker { color: #1f3a5f; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 1.2pt 0; vertical-align: top; }
+  td:first-child { width: 31mm; font-weight: 700; color: #111; }
+  b { color: #111; }
+</style>
+</head>
+<body>
+  <h1>Leonid Tots</h1>
+  <div class="role">C++ Developer · Internship</div>
+  <div class="contacts">Saint Petersburg, Russia · leonid005xc@gmail.com · +7 911 796-82-29 · Telegram: @pots135<br>GitHub: github.com/huksleva · Portfolio: leonidtots.dev</div>
+
+  <h2>About</h2>
+  <p>I write in C and C++, as well as C# and Python: binary format parsing, numerical methods, automation via the Win32 API. A fullstack platform I built together with a classmate took 2nd place at the IF...ELSE 2026 hackathon. I take part in olympiads and CTF competitions and use AI tools in development. Looking for a C++ developer internship at VK.</p>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="head"><span class="title">mp3tag — ID3v2 tag editor for MP3 (C11)</span><span class="date">2026</span></div>
+    <div class="sub">github.com/huksleva/C_mp3</div>
+    <ul>
+      <li>Parsing of the binary ID3v2 format: tag header and frames, encoding and decoding of synchsafe sizes, frame lookup and value replacement with file rewriting.</li>
+      <li>CLI (<i>--show / --get / --set</i>), separation into a public interface and implementation, <b>CMake</b> build, unit tests via <b>ctest</b>, build and tests in <b>GitHub Actions</b>.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span class="title">Numerical linear algebra methods (C++)</span><span class="date">2026</span></div>
+    <div class="sub">University project, team of 3 · github.com/huksleva/computer_simulation</div>
+    <ul>
+      <li>Solving systems of linear equations with Gaussian elimination with partial pivoting, triangular (LU) decomposition and the rotation method; Lagrange interpolation; digit-by-digit (CORDIC-like) function evaluation. C++, STL, CMake.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span class="title">Wukong Benchmark Automation (C#, .NET 8)</span><span class="date">2026</span></div>
+    <div class="sub">github.com/huksleva/wukong-benchmark-automation</div>
+    <ul>
+      <li>Runs a Steam benchmark with CPU and GPU profiles, controls the window via the <b>Win32 API</b> (P/Invoke, SendInput), recognizes results (Windows OCR + Tesseract), writes an HTML/JSON report and restores settings byte-for-byte.</li>
+      <li>Layered architecture: core, platform-independent engine with window and OCR interfaces, Windows layer; 2 test projects, CI and a single-file EXE build in GitHub Actions.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span class="title">Tramplin — AI career platform (Python)</span><span class="date">2026 · 2nd place, IF...ELSE hackathon</span></div>
+    <div class="sub">Team of 2, both working across the full stack · github.com/NerdySnake6/Tramplin-ai-career-platform</div>
+    <ul>
+      <li>REST API on FastAPI + PostgreSQL (SQLAlchemy, Alembic), 4 roles, JWT; LLM features via an OpenAI-compatible API with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment).</li>
+      <li>Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI with tests in GitHub Actions.</li>
+    </ul>
+  </div>
+
+  <h2>Other projects</h2>
+  <ul>
+    <li><b>Computational mathematics (C#, WinForms):</b> numerical integration, including Simpson's method with the Runge rule, Euler and Runge–Kutta methods, Newton, chord and bisection methods.</li>
+    <li><b>C labs:</b> dynamic memory, matrix operations, builds with make and CMake. <b>Automated tests (TypeScript, Playwright, Docker)</b> for a test assignment from Uchi.ru. <b>Epidemic simulation</b> on a cellular automaton (Python, NumPy).</li>
+  </ul>
+
+  <h2>Competitions and experience</h2>
+  <ul>
+    <li><b>IF...ELSE 2026 hackathon</b> — 2nd place (Tramplin project).</li>
+    <li><b>CTF Cup</b> — 196th place overall, team “darling in kcas”.</li>
+    <li><b>IT-Planet 2026</b>, <b>First Neurocontent Cup</b> — participant; <b>“I Am a Professional”</b> — taking part in the current season.</li>
+    <li><b>Freelance:</b> development orders, including Telegram bots.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <table>
+    <tr><td>C / C++</td><td>C++ (STL, OOP), C11: manual memory management, working with binary files</td></tr>
+    <tr><td>Other languages</td><td>C# (.NET 8, WinForms, P/Invoke), Python (FastAPI), JavaScript / TypeScript, SQL (PostgreSQL)</td></tr>
+    <tr><td>Algorithms</td><td>Algorithms and data structures, numerical methods</td></tr>
+    <tr><td>Tools</td><td>CMake, ctest, make, Git, GitHub Actions, Docker</td></tr>
+    <tr><td>OS</td><td>Linux (command line, building deb packages), Windows (Win32 API)</td></tr>
+    <tr><td>AI tools</td><td>Claude, ChatGPT / Codex, Gemini, Qwen, DeepSeek, GitHub Copilot</td></tr>
+    <tr><td>Languages</td><td>Russian — native, English — B1</td></tr>
+  </table>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="head"><span class="title">Herzen State Pedagogical University of Russia</span><span class="date">2024 — 2028 (expected)</span></div>
+    <p>Bachelor's degree, 09.03.01 Informatics and Computer Engineering</p>
+  </div>
+</body>
+</html>

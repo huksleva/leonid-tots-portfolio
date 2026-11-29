@@ -72,15 +72,15 @@ export const t = {
       olympiads: {
         ifElse2026: {
           name: "IF...ELSE 2026 Hackathon",
-          meta: "Herzen University · 2026 · team",
+          meta: "Herzen University · 2026 · team of 2",
           result: "2nd place",
-          desc: "Student hackathon. Our team built Tramplin — an AI-powered career platform for students and employers. I was responsible for the backend: FastAPI, PostgreSQL, SQLAlchemy, Docker, and CI/CD.",
+          desc: "Student hackathon. Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: FastAPI, PostgreSQL, Docker, CI/CD, and the frontend.",
         },
         ctfCup2026: {
           name: "Russian CTF Cup 2026",
           meta: "Qualifying round · Oct 31 – Nov 1, 2026 · online",
-          result: "Participant",
-          desc: "Qualifying round of the 10th All-Russian information security competition. CTF format: hands-on tasks in web security, cryptography, reverse engineering, and forensics.",
+          result: "196th place",
+          desc: "Qualifying round of the 10th All-Russian information security competition. 196th place overall with team “darling in kcas”. CTF format: hands-on tasks in web security, cryptography, reverse engineering, and forensics.",
         },
       },
       experience: {
@@ -175,15 +175,15 @@ export const t = {
       olympiads: {
         ifElse2026: {
           name: "Хакатон IF...ELSE 2026",
-          meta: "РГПУ им. А. И. Герцена · 2026 · командный",
+          meta: "РГПУ им. А. И. Герцена · 2026 · команда из 2 человек",
           result: "2-е место",
-          desc: "Студенческий хакатон. Наша команда создала Tramplin — AI-платформу карьерного развития для студентов и работодателей. Я отвечал за backend: FastAPI, PostgreSQL, SQLAlchemy, Docker, CI/CD.",
+          desc: "Студенческий хакатон. Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: FastAPI, PostgreSQL, Docker, CI/CD и фронтенд.",
         },
         ctfCup2026: {
           name: "Кубок CTF России 2026",
           meta: "Отборочный этап · 31 октября – 1 ноября 2026 · онлайн",
-          result: "Участник",
-          desc: "Отборочный этап X Всероссийских соревнований в области информационной безопасности. Формат CTF: практические задачи по веб-безопасности, криптографии, реверс-инжинирингу и форензике.",
+          result: "196-е место",
+          desc: "Отборочный этап X Всероссийских соревнований в области информационной безопасности. 196-е место в общем зачёте в составе команды «darling in kcas». Формат CTF: практические задачи по веб-безопасности, криптографии, реверс-инжинирингу и форензике.",
         },
       },
       experience: {
