@@ -136,7 +136,11 @@ export const olympiads: Olympiad[] = [
   {
     id: "itPlanet2026",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
-    links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
+    links: [
+      { kind: "certificate", href: "https://challenge.braim.org/certificates/3814e75d-1306-4569-88d5-f66c00b31188" },
+      TRAMPLIN_NEWS,
+      github("NerdySnake6/Tramplin-ai-career-platform"),
+    ],
     prize: true,
   },
   {

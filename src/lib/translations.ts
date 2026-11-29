@@ -85,7 +85,7 @@ export const t = {
           name: "IT-Planet 2026 · IF...ELSE Hackathon",
           meta: "International olympiad final · 2026 · team of 2",
           result: "2nd place",
-          desc: "The IF...ELSE hackathon in the final of the IT-Planet 2026 international olympiad. Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: FastAPI, PostgreSQL, Docker, CI (GitHub Actions), and the frontend.",
+          desc: "The “Applied Programming if...else” contest in the final of the IT-Planet 2026 international olympiad. Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: FastAPI, PostgreSQL, Docker, CI (GitHub Actions), and the frontend.",
         },
         ctfCup2026: {
           name: "Russian CTF Cup 2026",
@@ -203,7 +203,7 @@ export const t = {
           name: "IT-Планета 2026 · хакатон IF...ELSE",
           meta: "Финал международной олимпиады · 2026 · команда из 2 человек",
           result: "2-е место",
-          desc: "Хакатон IF...ELSE в финале международной олимпиады IT-Планета 2026. Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: FastAPI, PostgreSQL, Docker, CI (GitHub Actions) и фронтенд.",
+          desc: "Конкурс «Прикладное программирование if...else» в финале международной олимпиады IT-Планета 2026. Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: FastAPI, PostgreSQL, Docker, CI (GitHub Actions) и фронтенд.",
         },
         ctfCup2026: {
           name: "Кубок CTF России 2026",
