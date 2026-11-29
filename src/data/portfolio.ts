@@ -77,7 +77,7 @@ export const projects: Project[] = [
   {
     id: "tgBot",
     name: "Telegram Bot",
-    tags: ["TypeScript", "Cloudflare Workers", "D1 (SQLite)", "Node.js", "Python", "GitHub Actions"],
+    tags: ["TypeScript", "Cloudflare Workers", "D1 (SQLite)", "Yandex Cloud Functions", "Node.js", "Python", "GitHub Actions"],
     links: [github("huksleva/tg_bot")],
     media: { type: "image", src: "/projects/tg-bot.webp" },
   },

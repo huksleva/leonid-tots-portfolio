@@ -56,6 +56,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Git" },
       { name: "GitHub Actions" },
       { name: "Docker" },
+      { name: "Yandex Cloud" },
+      { name: "Cloudflare Workers" },
       { name: "Playwright" },
     ],
   },
