@@ -1,0 +1,21 @@
+@page { size: A4; margin: 10mm 14mm 9mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.2pt; line-height: 1.26; color: #222; }
+h1 { margin: 0; font-size: 24pt; line-height: 1.05; color: #1f3a5f; font-weight: 700; }
+.role { margin-top: 2pt; font-size: 11pt; color: #444; }
+.contacts { margin-top: 2pt; color: #555; font-size: 9pt; }
+h2 { margin: 6pt 0 3pt; padding-bottom: 2pt; border-bottom: 1.2px solid #1f3a5f; color: #1f3a5f; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.2pt; }
+p { margin: 0; }
+.item { margin-top: 5pt; }
+.item:first-of-type { margin-top: 0; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+.title { font-weight: 700; font-size: 10pt; color: #111; }
+.date { color: #555; font-size: 9pt; white-space: nowrap; }
+.sub { color: #666; font-size: 9pt; margin-top: 0.5pt; }
+ul { margin: 2pt 0 0; padding-left: 13pt; }
+li { margin: 1pt 0; }
+li::marker { color: #1f3a5f; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 1.2pt 0; vertical-align: top; }
+td:first-child { width: 31mm; font-weight: 700; color: #111; }
+b { color: #111; }

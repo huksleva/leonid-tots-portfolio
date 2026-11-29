@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Леонид Тоц — C++ разработчик</title>
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+  <h1>Леонид Тоц</h1>
+  <div class="role">C++ разработчик · стажировка</div>
+  <div class="contacts">Санкт-Петербург · leonid005xc@gmail.com · +7 911 796-82-29 · Telegram: @pots135<br>GitHub: github.com/huksleva · Портфолио: leonidtots.dev</div>
+
+  <h2>О себе</h2>
+  <p>Пишу на C и C++, также на C# и Python: разбор бинарных форматов, численные методы, автоматизация через Win32 API. Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место на хакатоне IF...ELSE 2026. Участвую в олимпиадах и CTF, использую AI-инструменты в разработке. Ищу стажировку C++ разработчика.</p>
+
+  <h2>Проекты</h2>
+  <div class="item">
+    <div class="head"><span class="title">mp3tag — редактор ID3v2-тегов MP3 (C11)</span><span class="date">2026</span></div>
+    <div class="sub">github.com/huksleva/C_mp3</div>
+    <ul>
+      <li>Разбор бинарного формата ID3v2: заголовок тега и фреймы, кодирование и декодирование synchsafe-размеров, поиск фрейма и замена его значения с перезаписью файла.</li>
+      <li>CLI (<i>--show / --get / --set</i>), разделение на публичный интерфейс и реализацию, сборка на <b>CMake</b>, модульные тесты через <b>ctest</b>, сборка и тесты в <b>GitHub Actions</b>.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span class="title">Численные методы линейной алгебры (C++)</span><span class="date">2026</span></div>
+    <div class="sub">Учебный проект, команда из 3 человек · github.com/huksleva/computer_simulation</div>
+    <ul>
+      <li>Решение СЛАУ методом Гаусса с выбором главного элемента, методом треугольного разложения (LU) и методом вращений; интерполяция Лагранжа; поразрядный (CORDIC-подобный) метод вычисления функций. C++, STL, CMake.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span class="title">Wukong Benchmark Automation (C#, .NET 8)</span><span class="date">2026</span></div>
+    <div class="sub">github.com/huksleva/wukong-benchmark-automation</div>
+    <ul>
+      <li>Запускает бенчмарк из Steam с CPU- и GPU-профилями, управляет окном через <b>Win32 API</b> (P/Invoke, SendInput), распознаёт результаты (Windows OCR + Tesseract), пишет отчёт в HTML/JSON и побайтово восстанавливает настройки.</li>
+      <li>Архитектура из слоёв: ядро, платформонезависимый движок с интерфейсами окна и OCR, Windows-слой; 2 тестовых проекта, CI и сборка single-file EXE в GitHub Actions.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><span class="title">Tramplin — AI-карьерная платформа (Python)</span><span class="date">2026 · 2-е место, хакатон IF...ELSE</span></div>
+    <div class="sub">Команда из 2 человек, оба на всём стеке · github.com/NerdySnake6/Tramplin-ai-career-platform</div>
+    <ul>
+      <li>REST API на FastAPI + PostgreSQL (SQLAlchemy, Alembic), 4 роли, JWT; LLM-функции через OpenAI-совместимый API с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска).</li>
+      <li>Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI с тестами в GitHub Actions.</li>
+    </ul>
+  </div>
+
+  <h2>Другие проекты</h2>
+  <ul>
+    <li><b>Вычислительная математика (C#, WinForms):</b> численное интегрирование, включая метод Симпсона с правилом Рунге, методы Эйлера и Рунге — Кутты, методы Ньютона, хорд и дихотомии.</li>
+    <li><b>Лабораторные на C:</b> динамическая память, операции над матрицами, сборка через make и CMake. <b>Автотесты (TypeScript, Playwright, Docker)</b> для тестового задания Учи.ру. <b>Симуляция эпидемии</b> на клеточном автомате (Python, NumPy).</li>
+  </ul>
+
+  <h2>Соревнования и опыт</h2>
+  <ul>
+    <li><b>Хакатон IF...ELSE 2026</b> — 2-е место (проект Tramplin).</li>
+    <li><b>CTF Cup</b> — 196-е место в общем зачёте, команда «darling in kcas».</li>
+    <li><b>IT-Планета 2026</b>, <b>Первый кубок нейроконтента</b> — участник; <b>«Я — профессионал»</b> — участвую в текущем сезоне.</li>
+    <li><b>Фриланс:</b> заказы на разработку, в том числе Telegram-боты.</li>
+  </ul>
+
+  <h2>Навыки</h2>
+  <table>
+    <tr><td>C / C++</td><td>C++ (STL, ООП), C11: ручное управление памятью, работа с бинарными файлами</td></tr>
+    <tr><td>Другие языки</td><td>C# (.NET 8, WinForms, P/Invoke), Python (FastAPI), JavaScript / TypeScript, SQL (PostgreSQL)</td></tr>
+    <tr><td>Алгоритмы</td><td>Алгоритмы и структуры данных, численные методы</td></tr>
+    <tr><td>Инструменты</td><td>CMake, ctest, make, Git, GitHub Actions, Docker</td></tr>
+    <tr><td>ОС</td><td>Linux (командная строка, сборка deb-пакетов), Windows (Win32 API)</td></tr>
+    <tr><td>AI-инструменты</td><td>Claude, ChatGPT / Codex, Gemini, Qwen, DeepSeek, GitHub Copilot</td></tr>
+    <tr><td>Языки</td><td>Русский — родной, английский — B1</td></tr>
+  </table>
+
+  <h2>Образование</h2>
+  <div class="item">
+    <div class="head"><span class="title">РГПУ им. А. И. Герцена</span><span class="date">2024 — 2028 (ожидаемо)</span></div>
+    <p>Бакалавриат, 09.03.01 «Информатика и вычислительная техника»</p>
+  </div>
+</body>
+</html>
