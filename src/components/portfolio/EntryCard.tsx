@@ -12,15 +12,16 @@ type Props = {
   highlight?: boolean;
   tags: string[];
   links: ExternalLink[];
+  onSelect?: () => void;
 };
 
 const PLAIN_BADGE =
   "rounded-full border border-zinc-300 px-2.5 py-0.5 text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400";
 
 /** Card for competitions and work experience: title, badge, meta line, text. */
-export default function EntryCard({ name, meta, desc, badge, highlight, tags, links }: Props) {
+export default function EntryCard({ name, meta, desc, badge, highlight, tags, links, onSelect }: Props) {
   return (
-    <Card>
+    <Card onSelect={onSelect}>
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

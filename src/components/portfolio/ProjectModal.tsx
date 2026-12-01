@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
 import ExternalLinks from "./ExternalLinks";
 import FeaturedBadge from "./FeaturedBadge";
+import Modal from "./Modal";
 import ProjectMedia from "./ProjectMedia";
 import TagList from "./TagList";
 
@@ -13,99 +13,39 @@ type Props = {
   onClose: () => void;
 };
 
-function useBodyScrollLock() {
-  useEffect(() => {
-    const scrollY = window.scrollY;
-    const { style } = document.body;
-    style.overflow = "hidden";
-    style.position = "fixed";
-    style.top = `-${scrollY}px`;
-    style.width = "100%";
-    return () => {
-      style.overflow = "";
-      style.position = "";
-      style.top = "";
-      style.width = "";
-      window.scrollTo(0, scrollY);
-    };
-  }, []);
-}
-
 export default function ProjectModal({ project, onClose }: Props) {
   const { tr } = useLang();
   const p = tr.portfolio;
-  const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = `project-modal-${project.id}`;
 
-  useBodyScrollLock();
-
-  useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      previouslyFocused?.focus();
-    };
-  }, [onClose]);
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-md"
-        style={{ animation: "fadeIn 0.2s ease both" }}
-        onClick={onClose}
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className="relative max-h-full w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl dark:bg-zinc-900"
-        style={{ animation: "fadeUp 0.25s ease both" }}
-      >
-        {project.media && (
-          <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-800">
-            <ProjectMedia media={project.media} alt={project.name} />
-          </div>
-        )}
-
-        <div className="p-6">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 id={titleId} translate="no" className="font-semibold text-zinc-900 dark:text-zinc-100">
-                {project.name}
-              </h3>
-              {project.featured && <FeaturedBadge>{p.badge}</FeaturedBadge>}
-            </div>
-            <button
-              ref={closeRef}
-              onClick={onClose}
-              aria-label={p.close}
-              className="shrink-0 rounded-md p-1 text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
-
-          <p className="mt-3 mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {p.projects[project.id]}
-          </p>
-
-          <TagList tags={project.tags} className="mb-5" />
-
-          <ExternalLinks
-            links={[...project.links].sort((a, b) => Number(b.kind === "github") - Number(a.kind === "github"))}
-            size="md"
-            className="gap-3"
-          />
+    <Modal labelledBy={titleId} onClose={onClose} className="w-full max-w-lg overflow-y-auto">
+      {project.media && (
+        <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-800">
+          <ProjectMedia media={project.media} alt={project.name} />
         </div>
+      )}
+
+      <div className="p-6">
+        <div className="flex flex-wrap items-center gap-2 pr-8">
+          <h3 id={titleId} translate="no" className="font-semibold text-zinc-900 dark:text-zinc-100">
+            {project.name}
+          </h3>
+          {project.featured && <FeaturedBadge>{p.badge}</FeaturedBadge>}
+        </div>
+
+        <p className="mt-3 mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {p.projects[project.id]}
+        </p>
+
+        <TagList tags={project.tags} className="mb-5" />
+
+        <ExternalLinks
+          links={[...project.links].sort((a, b) => Number(b.kind === "github") - Number(a.kind === "github"))}
+          size="md"
+          className="gap-3"
+        />
       </div>
-    </div>
+    </Modal>
   );
 }

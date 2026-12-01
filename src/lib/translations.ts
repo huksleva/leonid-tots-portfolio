@@ -66,6 +66,11 @@ export const t = {
         certificate: "Certificate",
       },
       close: "Close",
+      graph: {
+        label: "Graph of links between olympiads, projects and technologies",
+        hint: "Drag the nodes",
+        legend: { olympiad: "Olympiad", project: "Project", tech: "Technology" },
+      },
       badge: "Hackathon · 2nd place",
       projects: {
         tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL (SQLAlchemy, Alembic) with 4 roles and JWT; LLM features via an OpenAI-compatible API with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI with tests in GitHub Actions. Built by a team of 2 at the IF...ELSE hackathon in the IT-Planet 2026 final — 2nd place.",
@@ -184,6 +189,11 @@ export const t = {
         certificate: "Сертификат",
       },
       close: "Закрыть",
+      graph: {
+        label: "Граф связей между олимпиадами, проектами и технологиями",
+        hint: "Узлы можно перетаскивать",
+        legend: { olympiad: "Олимпиада", project: "Проект", tech: "Технология" },
+      },
       badge: "Хакатон · 2-е место",
       projects: {
         tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL (SQLAlchemy, Alembic) с 4 ролями и JWT; LLM-функции через OpenAI-совместимый API с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI с тестами в GitHub Actions. Сделано командой из 2 человек на хакатоне IF...ELSE в финале IT-Планеты 2026 — 2-е место.",
