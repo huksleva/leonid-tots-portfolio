@@ -154,8 +154,8 @@ export const olympiads: Olympiad[] = [
     links: [],
   },
   {
-    id: "yaProfessional",
-    tags: [],
+    id: "ntoInfoSec",
+    tags: ["CTF", "InfoSec"],
     links: [],
   },
 ];

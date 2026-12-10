@@ -104,11 +104,11 @@ export const t = {
           result: "Participant",
           desc: "Competition in creating content with neural networks, a special project of “Digital Breakthrough”.",
         },
-        yaProfessional: {
-          name: "“I Am a Professional”",
-          meta: "All-Russian student olympiad",
-          result: "Current season",
-          desc: "Taking part in the current season of the olympiad.",
+        ntoInfoSec: {
+          name: "NTO · Information Security",
+          meta: "National Technology Olympiad · 2026/27 season · team",
+          result: "Registered",
+          desc: "Registered with a team for the information security track of the National Technology Olympiad. Upcoming: hands-on cybersecurity tasks.",
         },
       },
       experience: {
@@ -227,11 +227,11 @@ export const t = {
           result: "Участник",
           desc: "Соревнование по созданию контента с помощью нейросетей, спецпроект «Цифрового прорыва».",
         },
-        yaProfessional: {
-          name: "«Я — профессионал»",
-          meta: "Всероссийская олимпиада студентов",
-          result: "Текущий сезон",
-          desc: "Участвую в текущем сезоне олимпиады.",
+        ntoInfoSec: {
+          name: "НТО · Информационная безопасность",
+          meta: "Национальная технологическая олимпиада · сезон 2026/27 · команда",
+          result: "Зарегистрирован",
+          desc: "Записался в команде на профиль по информационной безопасности Национальной технологической олимпиады. Впереди — практические задачи по кибербезопасности.",
         },
       },
       experience: {
