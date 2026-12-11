@@ -11,17 +11,17 @@ export const t = {
     hero: {
       greeting: "Hi, I'm",
       name: "Leonid Tots",
-      role: "C++ Developer",
+      role: "Python Backend Developer",
       description:
-        "I write in C and C++, as well as C# and Python: binary format parsing, numerical methods, Win32 API automation, and backend services. Looking for a C++ developer internship.",
+        "I build backend services in Python: REST APIs on FastAPI with PostgreSQL, Docker, and CI. I also write C, C++, and C#. Looking for a Python backend developer internship.",
       cta: "View Projects",
       ctaSecondary: "Contact Me",
       ctaCV: "CV",
     },
     about: {
       title: "About",
-      p1: "I'm a student of Informatics and Computer Engineering at Herzen University. My main languages are C and C++: I parse binary formats, implement numerical methods, and work with memory by hand.",
-      p2: "I also write C# (.NET, Win32 API) and Python (FastAPI, PostgreSQL). A fullstack platform I built together with a classmate took 2nd place in the final of IT-Planet 2026 (IF...ELSE hackathon). I take part in olympiads and CTF competitions and use AI tools in development.",
+      p1: "I'm a student of Informatics and Computer Engineering at Herzen University. My main language is Python: I build REST APIs on FastAPI with PostgreSQL (SQLAlchemy, Alembic), package services in Docker, and set up CI in GitHub Actions. I also use Python for CLI tools and simulations with NumPy and Matplotlib.",
+      p2: "I also write C and C++ (binary formats, numerical methods) and C# (.NET, Win32 API). A fullstack platform I built together with a classmate took 2nd place in the final of IT-Planet 2026 (IF...ELSE hackathon). I take part in olympiads and CTF competitions and use AI tools in development.",
       p3: "Every project here is something I built and understand.",
       labelLocation: "Location",
       labelSpecialty: "Specialty",
@@ -30,8 +30,8 @@ export const t = {
       labelLanguages: "Languages",
       valueLocation: "Saint Petersburg, Russia",
       valueSpecialty: "Informatics and Computer Engineering",
-      valueFocus: "C / C++",
-      valueStatus: "Looking for a C++ internship",
+      valueFocus: "Python backend",
+      valueStatus: "Looking for a Python backend internship",
       valueLanguages: "Russian (native), English (B1)",
     },
     skills: {
@@ -39,7 +39,7 @@ export const t = {
       comfortable: "Comfortable",
       learning: "Learning",
       groups: {
-        cpp: "C / C++",
+        python: "Python",
         languages: "Other languages",
         backend: "Backend & Web",
         tools: "Tools",
@@ -134,17 +134,17 @@ export const t = {
     hero: {
       greeting: "Привет, я",
       name: "Леонид Тоц",
-      role: "C++-разработчик",
+      role: "Python backend-разработчик",
       description:
-        "Пишу на C и C++, также на C# и Python: разбор бинарных форматов, численные методы, автоматизация через Win32 API и бэкенд. Ищу стажировку C++-разработчика.",
+        "Пишу бэкенд на Python: REST API на FastAPI с PostgreSQL, Docker и CI. Также пишу на C, C++ и C#. Ищу стажировку Python backend-разработчика.",
       cta: "Мои проекты",
       ctaSecondary: "Написать",
       ctaCV: "Резюме",
     },
     about: {
       title: "Обо мне",
-      p1: "Учусь в РГПУ им. Герцена по направлению «Информатика и вычислительная техника». Основные языки — C и C++: разбираю бинарные форматы, реализую численные методы, работаю с памятью вручную.",
-      p2: "Также пишу на C# (.NET, Win32 API) и Python (FastAPI, PostgreSQL). Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место в финале IT-Планеты 2026 (хакатон IF...ELSE). Участвую в олимпиадах и CTF, использую AI-инструменты в разработке.",
+      p1: "Учусь в РГПУ им. Герцена по направлению «Информатика и вычислительная техника». Основной язык — Python: пишу REST API на FastAPI с PostgreSQL (SQLAlchemy, Alembic), упаковываю сервисы в Docker и настраиваю CI в GitHub Actions. Также пишу на Python CLI-утилиты и симуляции с NumPy и Matplotlib.",
+      p2: "Также пишу на C и C++ (бинарные форматы, численные методы) и C# (.NET, Win32 API). Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место в финале IT-Планеты 2026 (хакатон IF...ELSE). Участвую в олимпиадах и CTF, использую AI-инструменты в разработке.",
       p3: "Каждый проект здесь я написал и понимаю.",
       labelLocation: "Местоположение",
       labelSpecialty: "Специальность",
@@ -153,8 +153,8 @@ export const t = {
       labelLanguages: "Языки",
       valueLocation: "Санкт-Петербург",
       valueSpecialty: "Информатика и вычислительная техника",
-      valueFocus: "C / C++",
-      valueStatus: "Ищу стажировку C++-разработчика",
+      valueFocus: "Python backend",
+      valueStatus: "Ищу стажировку Python backend-разработчика",
       valueLanguages: "Русский (родной), английский (B1)",
     },
     skills: {
@@ -162,7 +162,7 @@ export const t = {
       comfortable: "Уверенно",
       learning: "Изучаю",
       groups: {
-        cpp: "C / C++",
+        python: "Python",
         languages: "Другие языки",
         backend: "Бэкенд и веб",
         tools: "Инструменты",

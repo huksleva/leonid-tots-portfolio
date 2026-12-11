@@ -21,15 +21,23 @@ type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    id: "cpp",
-    skills: [{ name: "C++" }, { name: "STL" }, { name: "C11" }],
+    id: "python",
+    skills: [
+      { name: "Python" },
+      { name: "FastAPI" },
+      { name: "SQLAlchemy" },
+      { name: "Alembic" },
+      { name: "NumPy" },
+      { name: "Matplotlib" },
+    ],
   },
   {
     id: "languages",
     skills: [
+      { name: "C++" },
+      { name: "C11" },
       { name: "C#" },
       { name: ".NET 8" },
-      { name: "Python" },
       { name: "JavaScript" },
       { name: "TypeScript" },
       { name: "SQL" },
@@ -38,10 +46,10 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
     skills: [
-      { name: "FastAPI" },
       { name: "PostgreSQL" },
-      { name: "SQLAlchemy" },
-      { name: "Alembic" },
+      { name: "REST API" },
+      { name: "JWT" },
+      { name: "nginx" },
       { name: "React", learning: true },
       { name: "Next.js", learning: true },
       { name: "Tailwind CSS", learning: true },
@@ -50,12 +58,13 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "tools",
     skills: [
+      { name: "Git" },
+      { name: "Docker" },
+      { name: "Docker Compose" },
+      { name: "GitHub Actions" },
       { name: "CMake" },
       { name: "ctest" },
       { name: "make" },
-      { name: "Git" },
-      { name: "GitHub Actions" },
-      { name: "Docker" },
       { name: "Yandex Cloud" },
       { name: "Google Cloud" },
       { name: "Cloudflare Workers" },

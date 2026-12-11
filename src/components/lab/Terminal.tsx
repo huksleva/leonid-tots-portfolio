@@ -16,10 +16,10 @@ const SCREENS: ScreenData[] = [
     output: [
       "leonid-tots",
       "",
-      "  role:     C++ Developer",
-      "  focus:    C · C++ · C# · Python",
+      "  role:     Python Backend Developer",
+      "  focus:    Python · FastAPI · PostgreSQL · Docker",
       "  studying: Informatics & Computer Engineering",
-      "  status:   looking for a C++ internship",
+      "  status:   looking for a Python backend internship",
     ],
   },
   {
@@ -27,10 +27,10 @@ const SCREENS: ScreenData[] = [
     command: "cat stack.json",
     output: [
       "{",
-      '  "c_cpp":      ["c++", "stl", "c11"],',
-      '  "languages":  ["c#", "python", "typescript", "sql"],',
-      '  "backend":    ["fastapi", "postgresql", "sqlalchemy"],',
-      '  "tools":      ["cmake", "ctest", "git", "github-actions", "docker"],',
+      '  "python":     ["python", "fastapi", "sqlalchemy", "alembic", "numpy"],',
+      '  "backend":    ["postgresql", "rest-api", "jwt", "nginx"],',
+      '  "languages":  ["c++", "c11", "c#", "typescript", "sql"],',
+      '  "tools":      ["git", "docker", "github-actions", "cmake"],',
       '  "learning":   ["react", "next.js"]',
       "}",
     ],
@@ -40,9 +40,10 @@ const SCREENS: ScreenData[] = [
     command: "git log --oneline",
     output: [
       "a3f921b  tramplin-ai     hackathon 2nd place — AI career platform",
+      "9d1e4a2  weather         weather CLI + HTML report (Python)",
+      "6b8c3f5  epidemic-sim    cellular automaton simulation (Python, NumPy)",
       "7c40e19  mp3tag          ID3v2 tag editor (C11)",
       "e5b2d07  wukong-bench    benchmark automation (C#, Win32 API)",
-      "1f9a6c3  linear-algebra  numerical methods (C++)",
     ],
   },
   {

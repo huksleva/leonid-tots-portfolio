@@ -1,6 +1,6 @@
 # leonid-tots-portfolio
 
-Personal portfolio of Leonid Tots — C++ Developer.
+Personal portfolio of Leonid Tots — Python Backend Developer.
 
 **Live:** https://leonidtots.dev
 

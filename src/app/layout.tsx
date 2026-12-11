@@ -13,9 +13,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leonidtots.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Тоц Леонид — C++-разработчик, портфолио | Leonid Tots",
+  title: "Тоц Леонид — Python backend-разработчик, портфолио | Leonid Tots",
   description:
-    "Портфолио Тоц Леонида — C++-разработчика. Проекты на C, C++, C# и Python. Ищу стажировку C++-разработчика.",
+    "Портфолио Тоц Леонида — Python backend-разработчика. FastAPI, PostgreSQL, Docker; также C, C++ и C#. Ищу стажировку Python backend-разработчика.",
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }],
   },
@@ -24,13 +24,15 @@ export const metadata: Metadata = {
     "Тоц Леонид",
     "Леонид Тоц",
     "Leonid Tots",
-    "C++-разработчик",
-    "стажировка C++-разработчика",
+    "Python-разработчик",
+    "Python backend-разработчик",
+    "стажировка Python-разработчика",
     "разработчик ПО",
     "портфолио разработчика",
     "junior разработчик",
-    "C++ developer",
-    "C++ internship",
+    "Python developer",
+    "Python backend developer",
+    "Python internship",
     "software developer",
     "portfolio",
   ],
@@ -39,9 +41,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Тоц Леонид — C++-разработчик, портфолио | Leonid Tots",
+    title: "Тоц Леонид — Python backend-разработчик, портфолио | Leonid Tots",
     description:
-      "Портфолио Тоц Леонида — C++-разработчика. Проекты на C, C++, C# и Python. Ищу стажировку.",
+      "Портфолио Тоц Леонида — Python backend-разработчика. FastAPI, PostgreSQL, Docker. Ищу стажировку.",
     type: "website",
     locale: "ru_RU",
     alternateLocale: "en_US",
@@ -50,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Тоц Леонид — C++-разработчик, портфолио",
+    title: "Тоц Леонид — Python backend-разработчик, портфолио",
     description:
-      "Портфолио Тоц Леонида — C++-разработчика. C, C++, C#, Python.",
+      "Портфолио Тоц Леонида — Python backend-разработчика. Python, FastAPI, PostgreSQL, Docker.",
   },
 };
 
@@ -61,15 +63,15 @@ const jsonLd = {
   "@type": "Person",
   name: "Леонид Тоц",
   alternateName: ["Leonid Tots", "Тоц Леонид"],
-  jobTitle: "C++-разработчик",
-  description: "C++-разработчик. Проекты на C, C++, C# и Python.",
+  jobTitle: "Python backend-разработчик",
+  description: "Python backend-разработчик: FastAPI, PostgreSQL, Docker. Также C, C++ и C#.",
   url: siteUrl,
   email: "leonid005xc@gmail.com",
   sameAs: [
     "https://github.com/huksleva",
     "https://t.me/pots135",
   ],
-  knowsAbout: ["C++", "C", "C#", "Python", "CMake", "Win32 API", "FastAPI", "PostgreSQL", "Docker", "Git"],
+  knowsAbout: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker", "GitHub Actions", "Git", "C++", "C", "C#"],
   nationality: "Russian",
   inLanguage: "ru",
 };

@@ -51,7 +51,7 @@ const TRAMPLIN_NEWS: ExternalLink = {
   href: "https://www.herzen.spb.ru/about/struct-uni/inst/i-it/news/65210/",
 };
 
-// Display order: the most significant project first.
+// Display order: Python projects first, then the rest by significance.
 export const projects: Project[] = [
   {
     id: "tramplin",
@@ -60,6 +60,48 @@ export const projects: Project[] = [
     links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
     featured: true,
     media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
+  },
+  {
+    id: "weather",
+    name: "Weather by Country",
+    tags: ["Python", "Docker Compose", "HTML", "JavaScript", "GitHub Actions"],
+    links: [github("huksleva/weather-by-country")],
+    media: { type: "image", src: "/projects/weather.webp", position: "top center" },
+  },
+  {
+    id: "epidemic",
+    name: "Epidemic Spread Simulation",
+    tags: ["Python", "NumPy", "Matplotlib"],
+    links: [github("huksleva/Coursework_computer_simulation")],
+    media: { type: "video", src: "/projects/epidemic.mp4", poster: "/projects/epidemic.webp" },
+  },
+  {
+    id: "tgBot",
+    name: "Telegram Bot",
+    tags: ["TypeScript", "Cloudflare Workers", "D1 (SQLite)", "Yandex Cloud Functions", "Node.js", "Python", "GitHub Actions"],
+    links: [github("huksleva/tg_bot")],
+    media: { type: "image", src: "/projects/tg-bot.webp" },
+  },
+  {
+    id: "fractals",
+    name: "Fractal Simulator",
+    tags: ["Python", "NumPy", "Matplotlib"],
+    links: [github("huksleva/Fractals")],
+    media: { type: "image", src: "/projects/fractals.webp" },
+  },
+  {
+    id: "solarSystem",
+    name: "Solar System Visualization",
+    tags: ["Python", "turtle", "tkinter"],
+    links: [github("huksleva/SolarSystemPyTurtle")],
+    media: { type: "video", src: "/projects/solar_system.mp4", poster: "/projects/solar_system.webp" },
+  },
+  {
+    id: "aqa",
+    name: "AQA Intern Challenge",
+    tags: ["TypeScript", "Playwright", "Node.js", "Docker Compose", "GitHub Actions"],
+    links: [github("huksleva/aqa-intern-challenge")],
+    media: { type: "image", src: "/projects/aqa.webp" },
   },
   {
     id: "mp3",
@@ -75,31 +117,10 @@ export const projects: Project[] = [
     links: [github("huksleva/wukong-benchmark-automation")],
   },
   {
-    id: "tgBot",
-    name: "Telegram Bot",
-    tags: ["TypeScript", "Cloudflare Workers", "D1 (SQLite)", "Yandex Cloud Functions", "Node.js", "Python", "GitHub Actions"],
-    links: [github("huksleva/tg_bot")],
-    media: { type: "image", src: "/projects/tg-bot.webp" },
-  },
-  {
     id: "linearAlgebra",
     name: "Numerical Linear Algebra",
     tags: ["C++", "STL", "CMake"],
     links: [github("huksleva/computer_simulation")],
-  },
-  {
-    id: "weather",
-    name: "Weather by Country",
-    tags: ["Python", "Docker Compose", "HTML", "JavaScript", "GitHub Actions"],
-    links: [github("huksleva/weather-by-country")],
-    media: { type: "image", src: "/projects/weather.webp", position: "top center" },
-  },
-  {
-    id: "aqa",
-    name: "AQA Intern Challenge",
-    tags: ["TypeScript", "Playwright", "Node.js", "Docker Compose", "GitHub Actions"],
-    links: [github("huksleva/aqa-intern-challenge")],
-    media: { type: "image", src: "/projects/aqa.webp" },
   },
   {
     id: "compMath",
@@ -107,27 +128,6 @@ export const projects: Project[] = [
     tags: ["C#", ".NET", "WinForms"],
     links: [github("huksleva/Computationalmathematics")],
     media: { type: "image", src: "/projects/integrals.png", position: "left center" },
-  },
-  {
-    id: "epidemic",
-    name: "Epidemic Spread Simulation",
-    tags: ["Python", "NumPy", "Matplotlib"],
-    links: [github("huksleva/Coursework_computer_simulation")],
-    media: { type: "video", src: "/projects/epidemic.mp4", poster: "/projects/epidemic.webp" },
-  },
-  {
-    id: "solarSystem",
-    name: "Solar System Visualization",
-    tags: ["Python", "turtle", "tkinter"],
-    links: [github("huksleva/SolarSystemPyTurtle")],
-    media: { type: "video", src: "/projects/solar_system.mp4", poster: "/projects/solar_system.webp" },
-  },
-  {
-    id: "fractals",
-    name: "Fractal Simulator",
-    tags: ["Python", "NumPy", "Matplotlib"],
-    links: [github("huksleva/Fractals")],
-    media: { type: "image", src: "/projects/fractals.webp" },
   },
 ];
 

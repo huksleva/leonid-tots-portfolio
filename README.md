@@ -1,6 +1,6 @@
 # leonid-tots-portfolio
 
-Личное портфолио Леонида Тоца — C++-разработчик.
+Личное портфолио Леонида Тоца — Python backend-разработчик.
 
 **Live:** https://leonidtots.dev
 
