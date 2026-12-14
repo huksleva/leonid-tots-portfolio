@@ -151,7 +151,7 @@ export const olympiads: Olympiad[] = [
   {
     id: "neuroContentCup",
     tags: ["AI"],
-    links: [],
+    links: [{ kind: "certificate", href: "/certificates/neurocontent-cup-2026.pdf" }],
   },
   {
     id: "ntoInfoSec",
