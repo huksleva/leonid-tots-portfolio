@@ -1,0 +1,111 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="waiting"] {
+    opacity: .55;
+  }
+
+  [data-reveal="entered"] {
+    animation: section-arrive 520ms cubic-bezier(.2,.75,.2,1) var(--reveal-delay) backwards;
+  }
+
+  .about-copy p > span {
+    --remaining: calc(1 - var(--read, 1));
+    display: block;
+    opacity: calc(1 - .65 * var(--remaining));
+    transform: translateY(calc(10px * var(--remaining)));
+    transition-property: transform, opacity, mask-position;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(.2,.75,.2,1);
+  }
+
+  /* The short closing line rises as a whole. */
+  .about-copy p:not(:last-child) > span {
+    mask-image: linear-gradient(to bottom, black 50%, transparent 65%);
+    mask-size: 100% 200%;
+    mask-position: center calc(100% * var(--remaining));
+  }
+
+  .about-fact::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background-color: var(--color-zinc-300);
+    transform-origin: left;
+  }
+
+  .dark .about-fact::after {
+    background-color: var(--color-zinc-700);
+  }
+
+  .about-fact[data-reveal] {
+    opacity: 1;
+    animation: none;
+  }
+
+  .about-fact[data-reveal="waiting"] > :first-child {
+    opacity: .3;
+  }
+
+  .about-fact[data-reveal="waiting"] > :last-child {
+    opacity: .25;
+    transform: translateX(-12px);
+  }
+
+  .about-fact[data-reveal="waiting"]::after {
+    transform: scaleX(0);
+  }
+
+  .about-fact[data-reveal="entered"] > span,
+  .about-fact[data-reveal="entered"]::after {
+    animation: draw-fact 760ms cubic-bezier(.2,.75,.2,1) var(--reveal-delay) backwards;
+  }
+
+  .about-fact[data-reveal="entered"] > :first-child {
+    animation-name: fact-label;
+  }
+
+  .about-fact[data-reveal="entered"] > :last-child {
+    animation-name: fact-value;
+    animation-delay: calc(var(--reveal-delay) + 90ms);
+  }
+
+  #skills li[data-reveal="entered"] {
+    position: relative;
+    animation-duration: 460ms;
+  }
+
+  #skills li[data-reveal="entered"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    animation: skill-light 620ms ease-out var(--reveal-delay) backwards;
+  }
+}
+
+@keyframes section-arrive {
+  from { opacity: .55; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes draw-fact {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes fact-label {
+  from { opacity: .3; }
+}
+
+@keyframes fact-value {
+  from { opacity: .25; transform: translateX(-12px); }
+}
+
+@keyframes skill-light {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+  40% { opacity: .35; }
+  100% { opacity: 0; clip-path: inset(0 0 0 0); }
+}

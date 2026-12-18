@@ -4,6 +4,7 @@ import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { useLang } from "@/contexts/LanguageContext";
 import { skillGroups, type Skill } from "@/data/skills";
 import { formatDuration } from "@/lib/duration";
+import useSectionReveal from "./useSectionReveal";
 
 const CHIP_COMFORTABLE =
   "rounded-md bg-zinc-100 px-3 py-1 text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200";
@@ -13,11 +14,12 @@ const CHIP_LEARNING =
 export default function Skills() {
   const { tr, lang } = useLang();
   const s = tr.skills;
+  const section = useSectionReveal();
 
   const label = (skill: Skill) => ("nameKey" in skill ? s.names[skill.nameKey] : skill.name);
 
   return (
-    <section id="skills" className="px-6 py-24">
+    <section ref={section} id="skills" className="px-6 py-24">
       <div className="mx-auto max-w-4xl">
         <AnimateOnScroll>
           <div className="mb-12 flex items-baseline justify-between">
@@ -35,16 +37,16 @@ export default function Skills() {
           </div>
         </AnimateOnScroll>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map(({ id, skills }, i) => (
-            <AnimateOnScroll key={id} delay={i * 80}>
-              <h3 className="mb-3 text-xs text-zinc-400 dark:text-zinc-600 uppercase tracking-wider">
+          {skillGroups.map(({ id, skills }) => (
+            <div key={id}>
+              <h3 data-reveal="" className="mb-3 text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                 {s.groups[id]}
               </h3>
               <ul className="flex flex-wrap gap-2">
                 {skills.map((skill) => {
                   const name = label(skill);
                   return (
-                    <li key={name} className={skill.learning ? CHIP_LEARNING : CHIP_COMFORTABLE}>
+                    <li key={"nameKey" in skill ? skill.nameKey : name} data-reveal="" className={skill.learning ? CHIP_LEARNING : CHIP_COMFORTABLE}>
                       {name}
                       {skill.months !== undefined && (
                         <span className="text-zinc-500 dark:text-zinc-400">
@@ -55,7 +57,7 @@ export default function Skills() {
                   );
                 })}
               </ul>
-            </AnimateOnScroll>
+            </div>
           ))}
         </div>
       </div>
