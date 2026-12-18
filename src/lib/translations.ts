@@ -104,6 +104,12 @@ export const t = {
           result: "Participant",
           desc: "Competition in creating content with neural networks, a special project of “Digital Breakthrough”.",
         },
+        aiHorizons2026: {
+          name: "AI Horizons",
+          meta: "Conference for AI agent developers · 2026",
+          result: "Qualifying stage participant",
+          desc: "Participated in the qualifying stage with the Tramplin AI Career Platform team project, which received a 60% score from the experts.",
+        },
         ntoInfoSec: {
           name: "NTO · Information Security",
           meta: "National Technology Olympiad · 2026/27 season · team",
@@ -226,6 +232,12 @@ export const t = {
           meta: "Платформа «Россия — страна возможностей»",
           result: "Участник",
           desc: "Соревнование по созданию контента с помощью нейросетей, спецпроект «Цифрового прорыва».",
+        },
+        aiHorizons2026: {
+          name: "Горизонты искусственного интеллекта",
+          meta: "Конференция разработчиков ИИ-агентов · 2026",
+          result: "Участник отборочного этапа",
+          desc: "Участвовал в отборочном этапе с командным проектом Tramplin AI Career Platform. Проект получил оценку экспертов 60%.",
         },
         ntoInfoSec: {
           name: "НТО · Информационная безопасность",

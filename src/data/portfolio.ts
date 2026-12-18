@@ -57,11 +57,7 @@ export const projects: Project[] = [
     id: "tramplin",
     name: "Tramplin — AI Career Platform",
     tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "JWT", "Docker", "nginx", "GitHub Actions"],
-    links: [
-      TRAMPLIN_NEWS,
-      github("NerdySnake6/Tramplin-ai-career-platform"),
-      { kind: "certificate", href: "/certificates/ai-horizons-2026.pdf" },
-    ],
+    links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
     featured: true,
     media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
   },
@@ -156,6 +152,11 @@ export const olympiads: Olympiad[] = [
     id: "neuroContentCup",
     tags: ["AI"],
     links: [{ kind: "certificate", href: "/certificates/neurocontent-cup-2026.pdf" }],
+  },
+  {
+    id: "aiHorizons2026",
+    tags: ["AI Agents", "Python", "FastAPI"],
+    links: [{ kind: "certificate", href: "/certificates/ai-horizons-2026.pdf" }],
   },
   {
     id: "ntoInfoSec",
