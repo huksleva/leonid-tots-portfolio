@@ -57,7 +57,11 @@ export const projects: Project[] = [
     id: "tramplin",
     name: "Tramplin — AI Career Platform",
     tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "JWT", "Docker", "nginx", "GitHub Actions"],
-    links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
+    links: [
+      TRAMPLIN_NEWS,
+      github("NerdySnake6/Tramplin-ai-career-platform"),
+      { kind: "certificate", href: "/certificates/ai-horizons-2026.pdf" },
+    ],
     featured: true,
     media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
   },

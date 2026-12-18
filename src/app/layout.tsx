@@ -10,17 +10,22 @@ const geistSans = GeistSans;
 const geistMono = GeistMono;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://leonidtots.dev";
+const fullName = "Тоц Леонид Александрович";
+const role = "Python backend-разработчик";
+const title = `${fullName} — ${role}`;
+const description =
+  "Тоц Леонид Александрович — Python backend-разработчик. Создаю REST API на FastAPI с PostgreSQL и Docker. Ищу стажировку в backend-разработке.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Тоц Леонид — Python backend-разработчик, портфолио | Leonid Tots",
-  description:
-    "Портфолио Тоц Леонида — Python backend-разработчика. FastAPI, PostgreSQL, Docker; также C, C++ и C#. Ищу стажировку Python backend-разработчика.",
+  title,
+  description,
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }],
   },
-  authors: [{ name: "Leonid Tots" }],
+  authors: [{ name: fullName }],
   keywords: [
+    fullName,
     "Тоц Леонид",
     "Леонид Тоц",
     "Leonid Tots",
@@ -41,9 +46,8 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Тоц Леонид — Python backend-разработчик, портфолио | Leonid Tots",
-    description:
-      "Портфолио Тоц Леонида — Python backend-разработчика. FastAPI, PostgreSQL, Docker. Ищу стажировку.",
+    title,
+    description,
     type: "website",
     locale: "ru_RU",
     alternateLocale: "en_US",
@@ -52,19 +56,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Тоц Леонид — Python backend-разработчик, портфолио",
-    description:
-      "Портфолио Тоц Леонида — Python backend-разработчика. Python, FastAPI, PostgreSQL, Docker.",
+    title,
+    description,
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Леонид Тоц",
-  alternateName: ["Leonid Tots", "Тоц Леонид"],
-  jobTitle: "Python backend-разработчик",
-  description: "Python backend-разработчик: FastAPI, PostgreSQL, Docker. Также C, C++ и C#.",
+  name: fullName,
+  alternateName: ["Леонид Тоц", "Leonid Tots", "Тоц Леонид"],
+  jobTitle: role,
+  description,
   url: siteUrl,
   email: "leonid005xc@gmail.com",
   sameAs: [
