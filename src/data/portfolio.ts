@@ -51,8 +51,10 @@ const TRAMPLIN_NEWS: ExternalLink = {
   href: "https://www.herzen.spb.ru/about/struct-uni/inst/i-it/news/65210/",
 };
 
-// Display order: Python projects first, then the rest by significance.
-export const projects: Project[] = [
+const PORTFOLIO_CARD_LIMIT = 5;
+
+// Put the projects that best represent the portfolio first.
+const projectCatalog: Project[] = [
   {
     id: "tramplin",
     name: "Tramplin — AI Career Platform",
@@ -83,6 +85,13 @@ export const projects: Project[] = [
     media: { type: "image", src: "/projects/tg-bot.webp" },
   },
   {
+    id: "aqa",
+    name: "AQA Intern Challenge",
+    tags: ["TypeScript", "Playwright", "Node.js", "Docker Compose", "GitHub Actions"],
+    links: [github("huksleva/aqa-intern-challenge")],
+    media: { type: "image", src: "/projects/aqa.webp" },
+  },
+  {
     id: "fractals",
     name: "Fractal Simulator",
     tags: ["Python", "NumPy", "Matplotlib"],
@@ -95,13 +104,6 @@ export const projects: Project[] = [
     tags: ["Python", "turtle", "tkinter"],
     links: [github("huksleva/SolarSystemPyTurtle")],
     media: { type: "video", src: "/projects/solar_system.mp4", poster: "/projects/solar_system.webp" },
-  },
-  {
-    id: "aqa",
-    name: "AQA Intern Challenge",
-    tags: ["TypeScript", "Playwright", "Node.js", "Docker Compose", "GitHub Actions"],
-    links: [github("huksleva/aqa-intern-challenge")],
-    media: { type: "image", src: "/projects/aqa.webp" },
   },
   {
     id: "mp3",
@@ -131,8 +133,10 @@ export const projects: Project[] = [
   },
 ];
 
+export const projects = projectCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
+
 // Display order: the most significant result first.
-export const olympiads: Olympiad[] = [
+const olympiadCatalog: Olympiad[] = [
   {
     id: "itPlanet2026",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
@@ -165,13 +169,17 @@ export const olympiads: Olympiad[] = [
   },
 ];
 
-export const experience: Experience[] = [
+export const olympiads = olympiadCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
+
+const experienceCatalog: Experience[] = [
   {
     id: "freelance",
     tags: [],
     links: [],
   },
 ];
+
+export const experience = experienceCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
 
 /** Small files the modal shows first: images and video posters. */
 export const previewUrls: string[] = projects.flatMap(({ media }) => {
