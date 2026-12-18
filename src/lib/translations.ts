@@ -72,6 +72,10 @@ export const t = {
         legend: { olympiad: "Olympiad", project: "Project", tech: "Technology" },
       },
       badge: "Hackathon · 2nd place",
+      projectArchive: {
+        title: "All projects",
+        back: "Back to portfolio",
+      },
       projects: {
         tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL (SQLAlchemy, Alembic) with 4 roles and JWT; LLM features via an OpenAI-compatible API with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI with tests in GitHub Actions. Built by a team of 2 at the IF...ELSE hackathon in the IT-Planet 2026 final — 2nd place.",
         mp3: "ID3v2 tag editor for MP3 files in C11. Parses the binary ID3v2 format: tag header and frames, encoding and decoding of synchsafe sizes, frame lookup and value replacement with file rewriting. CLI (--show / --get / --set), public interface separated from the implementation, CMake build, unit tests via ctest, build and tests in GitHub Actions.",
@@ -201,6 +205,10 @@ export const t = {
         legend: { olympiad: "Олимпиада", project: "Проект", tech: "Технология" },
       },
       badge: "Хакатон · 2-е место",
+      projectArchive: {
+        title: "Все проекты",
+        back: "К портфолио",
+      },
       projects: {
         tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL (SQLAlchemy, Alembic) с 4 ролями и JWT; LLM-функции через OpenAI-совместимый API с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI с тестами в GitHub Actions. Сделано командой из 2 человек на хакатоне IF...ELSE в финале IT-Планеты 2026 — 2-е место.",
         mp3: "Редактор ID3v2-тегов MP3 на C11. Разбор бинарного формата ID3v2: заголовок тега и фреймы, кодирование и декодирование synchsafe-размеров, поиск фрейма и замена его значения с перезаписью файла. CLI (--show / --get / --set), разделение на публичный интерфейс и реализацию, сборка на CMake, модульные тесты через ctest, сборка и тесты в GitHub Actions.",

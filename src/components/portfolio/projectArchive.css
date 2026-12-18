@@ -1,0 +1,112 @@
+@reference "../../app/globals.css";
+
+.project-archive-trigger {
+  @apply flex items-center gap-4 rounded-xl border border-zinc-200 px-4 py-3 font-medium hover:bg-zinc-50 sm:gap-6 sm:px-6 dark:border-zinc-800 dark:hover:bg-zinc-900;
+}
+
+.archive-label {
+  display: inline-block;
+}
+
+.archive-preview {
+  @apply h-11 w-14 rounded-lg object-cover ring-1 ring-black/10 sm:h-[70px] sm:w-[100px] dark:ring-white/15;
+}
+
+.archive-stack {
+  position: relative;
+  width: 5.5rem;
+  height: 3.75rem;
+  flex: none;
+}
+
+.archive-stack .archive-preview {
+  position: absolute;
+  top: 8px;
+  width: 56px;
+  height: 42px;
+  border: 2px solid var(--color-zinc-200);
+  box-shadow: 0 3px 8px #0002;
+}
+
+.archive-stack :first-child {
+  z-index: 2;
+  transform: rotate(-10deg);
+}
+
+.archive-stack :nth-child(2) {
+  left: 16px;
+  top: 5px;
+  z-index: 1;
+}
+
+.archive-stack :last-child {
+  left: 32px;
+  transform: rotate(10deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .archive-label {
+    view-transition-name: archive-label;
+  }
+
+  .archive-stack .archive-preview {
+    transition: translate 250ms ease;
+  }
+
+  .project-archive-trigger:hover .archive-stack :first-child {
+    translate: -5px 1px;
+  }
+
+  .project-archive-trigger:hover .archive-stack :last-child {
+    translate: 5px 1px;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 680ms;
+    animation-timing-function: cubic-bezier(.35, 0, .15, 1);
+  }
+
+  ::view-transition {
+    background: white;
+  }
+
+  html.dark::view-transition {
+    background: var(--color-zinc-950);
+  }
+
+  ::view-transition-group(root) {
+    animation: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  ::view-transition-old(root) {
+    animation: archive-fade 180ms ease-out reverse both;
+  }
+
+  ::view-transition-new(root) {
+    animation: archive-fade 240ms ease-out 475ms both;
+  }
+
+  ::view-transition-group(preview-tramplin) { z-index: 3; }
+  ::view-transition-group(preview-weather) { z-index: 2; }
+  ::view-transition-group(preview-epidemic) { z-index: 1; }
+
+  ::view-transition-group(archive-label) { z-index: 4; }
+}
+
+@keyframes archive-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

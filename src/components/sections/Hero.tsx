@@ -1,6 +1,7 @@
 "use client";
 
 import { useLang } from "@/contexts/LanguageContext";
+import IntroPreview from "./IntroPreview";
 
 const CV_URLS: Record<"en" | "ru", string> = {
   en: "/cv/leonid-tots-en.pdf",
@@ -65,6 +66,7 @@ export default function Hero() {
           <span className="text-zinc-400 dark:text-zinc-500">↗</span>
         </a>
       </div>
+      <IntroPreview />
     </section>
   );
 }

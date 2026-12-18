@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
-import { projects, type Project } from "@/data/portfolio";
+import { projectCatalog, projects, type Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
 import { usePreloadPreviews } from "@/hooks/usePreloadPreviews";
 import Card from "./Card";
@@ -10,6 +10,8 @@ import ExternalLinks from "./ExternalLinks";
 import FeaturedBadge from "./FeaturedBadge";
 import ProjectModal from "./ProjectModal";
 import TagList from "./TagList";
+import "./projectArchive.css";
+import ArchivePreview, { STACK_SIZE } from "./ArchivePreview";
 
 export default function ProjectList() {
   const { tr } = useLang();
@@ -42,6 +44,23 @@ export default function ProjectList() {
           </AnimateOnScroll>
         ))}
       </div>
+
+      {projectCatalog.length > projects.length && (
+        <div id="project-archive-link" className="mt-6 scroll-mt-[52vh]">
+          <a
+            href="/all-projects"
+            className="project-archive-cover project-archive-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
+          >
+            <span className="archive-stack" aria-hidden="true">
+              {projectCatalog.slice(0, STACK_SIZE).map((project, index) => (
+                <ArchivePreview key={project.id} project={project} index={index} />
+              ))}
+            </span>
+            <span className="archive-label">{p.projectArchive.title} ({projectCatalog.length})</span>
+            <span aria-hidden="true" className="ml-auto">→</span>
+          </a>
+        </div>
+      )}
 
       {selected && <ProjectModal project={selected} onClose={close} />}
     </>

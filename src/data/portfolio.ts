@@ -54,7 +54,7 @@ const TRAMPLIN_NEWS: ExternalLink = {
 const PORTFOLIO_CARD_LIMIT = 5;
 
 // Put the projects that best represent the portfolio first.
-const projectCatalog: Project[] = [
+export const projectCatalog: Project[] = [
   {
     id: "tramplin",
     name: "Tramplin — AI Career Platform",
