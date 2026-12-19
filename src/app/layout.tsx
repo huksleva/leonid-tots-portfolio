@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import { compositedViewTransitionsScript } from "@/lib/compositedViewTransitions";
 
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -96,6 +97,7 @@ export default function RootLayout({
           __html: `(function(){if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark');})();`,
         }}
       />
+      <script dangerouslySetInnerHTML={{ __html: compositedViewTransitionsScript }} />
     </head>
     <body className="min-h-full flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
     <LanguageProvider>

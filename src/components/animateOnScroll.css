@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .animate-on-scroll[data-appear] {
+    transition: opacity 400ms ease, transform 400ms ease;
+    transition-delay: var(--appear-delay);
+  }
+
+  .animate-on-scroll[data-appear="waiting"] {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}

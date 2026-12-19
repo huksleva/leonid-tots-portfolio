@@ -49,11 +49,12 @@ export default function ProjectList() {
       </div>
 
       {projectCatalog.length > projects.length && (
-        <div id="project-archive-link" className="mt-6 scroll-mt-[52vh]">
+        <AnimateOnScroll className="mt-6">
           <a
+            id="project-archive-link"
             ref={archiveLink}
             href="/all-projects"
-            className="project-archive-cover project-archive-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
+            className="project-archive-cover project-archive-trigger scroll-mt-[52vh] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
           >
             <span className="archive-stack" aria-hidden="true">
               {projectCatalog.slice(0, STACK_SIZE).map((project, index) => (
@@ -63,7 +64,7 @@ export default function ProjectList() {
             <span className="archive-label">{p.projectArchive.title} ({projectCatalog.length})</span>
             <span aria-hidden="true" className="ml-auto">→</span>
           </a>
-        </div>
+        </AnimateOnScroll>
       )}
 
       {selected && <ProjectModal project={selected} onClose={close} />}

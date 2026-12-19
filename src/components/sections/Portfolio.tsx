@@ -22,11 +22,18 @@ export default function Portfolio() {
   const { tr } = useLang();
   const p = tr.portfolio;
   const [active, setActive] = useState<TabId>("projects");
+  // Fade only panels the visitor switched to, not the one rendered on load.
+  const [switched, setSwitched] = useState(false);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement>>>({});
+
+  const selectTab = (id: TabId) => {
+    setActive(id);
+    setSwitched(true);
+  };
 
   const focusTab = (index: number) => {
     const next = TABS[(index + TABS.length) % TABS.length].id;
-    setActive(next);
+    selectTab(next);
     tabRefs.current[next]?.focus();
   };
 
@@ -73,7 +80,7 @@ export default function Portfolio() {
                   aria-selected={selected}
                   aria-controls={panelId(id)}
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(id)}
+                  onClick={() => selectTab(id)}
                   onKeyDown={(e) => onKeyDown(e, index)}
                   className={`flex-1 whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors sm:flex-none sm:px-4 ${
                     selected
@@ -93,6 +100,8 @@ export default function Portfolio() {
           id={panelId(active)}
           role="tabpanel"
           aria-labelledby={tabId(active)}
+          // Opacity only and no lasting fill: a leftover transform would break the fixed modal inside.
+          style={switched ? { animation: "fadeIn 0.3s ease backwards" } : undefined}
         >
           <Panel />
         </div>

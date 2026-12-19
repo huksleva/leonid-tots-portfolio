@@ -123,6 +123,7 @@ src/
 │   ├── LanguageContext.tsx     # lang, toggle, tr()
 │   └── ThemeContext.tsx
 └── lib/
+    ├── compositedViewTransitions.ts # Переход к архиву только через transform (на GPU)
     ├── duration.ts             # Форматирование стажа («1,5 года» / «1.5 yrs»)
     ├── forceLayout.ts          # Силовая раскладка графа без зависимостей
     ├── graph.ts                # Граф портфолио: олимпиады, проекты, технологии
