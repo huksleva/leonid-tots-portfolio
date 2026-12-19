@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { projectCatalog, projects, type Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
+import { usePrefetchOnApproach } from "@/hooks/usePrefetchOnApproach";
 import { usePreloadPreviews } from "@/hooks/usePreloadPreviews";
 import Card from "./Card";
 import ExternalLinks from "./ExternalLinks";
@@ -18,8 +19,10 @@ export default function ProjectList() {
   const p = tr.portfolio;
   const [selected, setSelected] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
+  const archiveLink = useRef<HTMLAnchorElement>(null);
 
   usePreloadPreviews();
+  usePrefetchOnApproach(archiveLink);
 
   return (
     <>
@@ -48,6 +51,7 @@ export default function ProjectList() {
       {projectCatalog.length > projects.length && (
         <div id="project-archive-link" className="mt-6 scroll-mt-[52vh]">
           <a
+            ref={archiveLink}
             href="/all-projects"
             className="project-archive-cover project-archive-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
           >

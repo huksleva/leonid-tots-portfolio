@@ -114,6 +114,7 @@ src/
 │   └── lab/
 │       └── Terminal.tsx        # Snap-скролл терминал из 6 экранов с анимацией печати
 ├── hooks/
+│   ├── usePrefetchOnApproach.ts # Prefetch страницы архива при подлистывании к ссылке
 │   └── usePreloadPreviews.ts   # Фоновая подгрузка превью проектов
 ├── data/
 │   ├── portfolio.ts            # Проекты, олимпиады, опыт: ссылки, теги, медиа

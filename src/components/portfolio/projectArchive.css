@@ -14,34 +14,41 @@
 
 .archive-stack {
   position: relative;
+  display: grid;
+  place-items: center;
   width: 5.5rem;
   height: 3.75rem;
   flex: none;
+  --preview-scale: 1;
 }
 
+/* From sm up the preview is laid out at 100px (as in the archive) and shown at 56px. */
+@variant sm {
+  .archive-stack {
+    --preview-scale: .56;
+  }
+}
+
+/* Keep the archive's layout size so the transition only moves and scales snapshots. */
 .archive-stack .archive-preview {
   position: absolute;
-  top: 8px;
-  width: 56px;
-  height: 42px;
+  max-width: none;
+  transform: scale(var(--preview-scale));
   border: 2px solid var(--color-zinc-200);
   box-shadow: 0 3px 8px #0002;
 }
 
 .archive-stack :first-child {
   z-index: 2;
-  transform: rotate(-10deg);
+  transform: translate(-16px, 2px) rotate(-10deg) scale(var(--preview-scale));
 }
 
 .archive-stack :nth-child(2) {
-  left: 16px;
-  top: 5px;
   z-index: 1;
 }
 
 .archive-stack :last-child {
-  left: 32px;
-  transform: rotate(10deg);
+  transform: translate(16px, 2px) rotate(10deg) scale(var(--preview-scale));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -66,8 +73,8 @@
   }
 
   ::view-transition-group(*) {
-    animation-duration: 680ms;
-    animation-timing-function: cubic-bezier(.35, 0, .15, 1);
+    animation-duration: 620ms;
+    animation-timing-function: cubic-bezier(.25, .1, .2, 1);
   }
 
   ::view-transition {
@@ -86,6 +93,7 @@
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
+    mix-blend-mode: normal;
     height: 100%;
     object-fit: cover;
     object-position: top;
@@ -96,7 +104,7 @@
   }
 
   ::view-transition-new(root) {
-    animation: archive-fade 240ms ease-out 475ms both;
+    animation: archive-fade 320ms ease-out 240ms both;
   }
 
   ::view-transition-group(preview-tramplin) { z-index: 3; }
