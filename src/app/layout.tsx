@@ -4,6 +4,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { compositedViewTransitionsScript } from "@/lib/compositedViewTransitions";
 import { sportTransitionScript } from "@/lib/sportTransitionScript";
+import { introGateScript } from "@/lib/introGate";
 
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -100,6 +101,7 @@ export default function RootLayout({
       />
       <script dangerouslySetInnerHTML={{ __html: compositedViewTransitionsScript }} />
       <script dangerouslySetInnerHTML={{ __html: sportTransitionScript }} />
+      <script dangerouslySetInnerHTML={{ __html: introGateScript }} />
     </head>
     <body className="min-h-full flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
     <LanguageProvider>
