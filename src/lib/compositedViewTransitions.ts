@@ -39,6 +39,8 @@ function makeViewTransitionsComposited() {
           { pseudoElement: pseudo, duration, delay, easing: from.easing, fill: "backwards" },
         );
       }
+    }, () => {
+      // The browser skipped the transition: there is nothing to animate.
     });
   });
 }
