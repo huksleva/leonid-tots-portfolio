@@ -38,6 +38,11 @@ export default function Modal({ labelledBy, onClose, className, children }: Prop
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
+    // Opened with a mouse, the opener had no outline; closing on Escape must not add one.
+    // focusVisible is not in TypeScript's DOM types yet.
+    const restoreOptions: FocusOptions & { focusVisible: boolean } = {
+      focusVisible: previouslyFocused?.matches(":focus-visible") ?? false,
+    };
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -45,7 +50,7 @@ export default function Modal({ labelledBy, onClose, className, children }: Prop
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      previouslyFocused?.focus();
+      previouslyFocused?.focus(restoreOptions);
     };
   }, [onClose]);
 

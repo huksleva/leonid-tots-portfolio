@@ -25,22 +25,24 @@ export default function ArchiveLink({ tab, previews }: Props) {
 
   return (
     <AnimateOnScroll className="mt-6">
-      <a
-        id={archiveLinkId(tab)}
-        ref={link}
-        href={`/${archiveSlug(tab)}`}
-        className="archive-trigger scroll-mt-[52vh] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
-      >
-        <span className="archive-stack" aria-hidden="true">
-          {previews.slice(0, STACK_SIZE).map((preview, index) => (
-            <ArchivePreview key={index} preview={preview} index={index} />
-          ))}
-        </span>
-        <span className="archive-label">
-          {tr.portfolio.archive.titles[tab]} ({catalogs[tab].length})
-        </span>
-        <span aria-hidden="true" className="ml-auto">→</span>
-      </a>
+      {/* The anchor is not on the link itself: the browser would focus it on the way back and outline it. */}
+      <div id={archiveLinkId(tab)} className="scroll-mt-[52vh]">
+        <a
+          ref={link}
+          href={`/${archiveSlug(tab)}`}
+          className="archive-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
+        >
+          <span className="archive-stack" aria-hidden="true">
+            {previews.slice(0, STACK_SIZE).map((preview, index) => (
+              <ArchivePreview key={index} preview={preview} index={index} />
+            ))}
+          </span>
+          <span className="archive-label">
+            {tr.portfolio.archive.titles[tab]} ({catalogs[tab].length})
+          </span>
+          <span aria-hidden="true" className="ml-auto">→</span>
+        </a>
+      </div>
     </AnimateOnScroll>
   );
 }
