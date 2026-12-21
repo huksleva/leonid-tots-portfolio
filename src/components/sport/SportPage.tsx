@@ -1,7 +1,9 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useCallback, useState, type MouseEvent } from "react";
+import type { SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
+import ScanModal from "./ScanModal";
 import SportBoard from "./SportBoard";
 import "./sport.css";
 
@@ -17,6 +19,8 @@ function returnHome(e: MouseEvent<HTMLAnchorElement>) {
 export default function SportPage() {
   const { tr } = useLang();
   const { title, back } = tr.sport;
+  const [selected, setSelected] = useState<SportAchievement | null>(null);
+  const close = useCallback(() => setSelected(null), []);
 
   return (
     <main id="main-content" className="sport-page">
@@ -27,8 +31,9 @@ export default function SportPage() {
           {back}
         </a>
         <h1 className="sport-title">{title}</h1>
-        <SportBoard onSelect={() => {}} />
+        <SportBoard onSelect={setSelected} />
       </div>
+      {selected && <ScanModal achievement={selected} onClose={close} />}
     </main>
   );
 }
