@@ -26,3 +26,120 @@
     view-transition-name: none !important;
   }
 }
+
+/* Departure-board page: white on black in both themes. */
+.sport-page {
+  min-height: 100dvh;
+  background: #0a0a0a;
+  color: #f4f4f5;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.sport-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.sport-back {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+  color: #a1a1aa;
+  transition: color 150ms;
+}
+
+.sport-back:hover,
+.sport-back:focus-visible {
+  color: #fafafa;
+}
+
+.sport-title {
+  margin: 2rem 0 1.5rem;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.sport-board {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  margin: 0 -6px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+}
+
+.sport-board th {
+  padding: 0 0.625rem;
+  text-align: left;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.sport-row {
+  position: relative;
+  cursor: pointer;
+}
+
+.sport-tile {
+  --tile: #18181b;
+  padding: 0.625rem;
+  /* Two flaps with a dark gap between them. */
+  background: linear-gradient(
+    var(--tile) calc(50% - 0.5px),
+    #0a0a0a calc(50% - 0.5px) calc(50% + 0.5px),
+    var(--tile) calc(50% + 0.5px)
+  );
+  border: 1px solid #27272a;
+  white-space: nowrap;
+}
+
+.sport-row:hover .sport-tile {
+  --tile: #232326;
+}
+
+.sport-gold {
+  color: #facc15;
+}
+
+/* Positioned against the row, so it covers all of its cells. */
+.sport-row-button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.sport-row-button:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
+}
+
+.sport-narrow {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+.sport-wide {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sport-narrow {
+    display: none;
+  }
+
+  .sport-wide {
+    display: table-cell;
+  }
+
+  .sport-board {
+    font-size: 1rem;
+  }
+}

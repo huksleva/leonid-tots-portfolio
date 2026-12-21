@@ -1,9 +1,12 @@
-import "@/components/sport/sport.css";
+import type { Metadata } from "next";
+import SportPage from "@/components/sport/SportPage";
 
-export default function SportPage() {
-  return (
-    <main id="main-content" className="min-h-dvh bg-[#0a0a0a] p-16 text-white">
-      <h1 className="font-mono text-5xl">SPORT</h1>
-    </main>
-  );
+export const metadata: Metadata = {
+  title: "Спорт — Леонид Тоц",
+  description: "Спортивные достижения Леонида Тоца: соревнования, места и грамоты.",
+  alternates: { canonical: "/sport" },
+};
+
+export default function Page() {
+  return <SportPage />;
 }
