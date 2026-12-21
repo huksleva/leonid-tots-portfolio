@@ -46,7 +46,7 @@ export default function CoverLetterPage() {
         {/* Back link */}
         <Link
           href="/"
-          className="mb-12 inline-block font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+          className="mb-12 inline-block font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-accent"
         >
           {l.back}
         </Link>
@@ -78,7 +78,7 @@ export default function CoverLetterPage() {
               <li>
                 <a
                   href="mailto:leonid005xc@gmail.com"
-                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition-colors hover:text-accent"
                 >
                   leonid005xc@gmail.com
                 </a>
@@ -88,7 +88,7 @@ export default function CoverLetterPage() {
                   href="https://t.me/pots135"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition-colors hover:text-accent"
                 >
                   t.me/pots135
                 </a>
@@ -98,7 +98,7 @@ export default function CoverLetterPage() {
                   href="https://github.com/huksleva"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition-colors hover:text-accent"
                 >
                   github.com/huksleva
                 </a>
@@ -108,7 +108,7 @@ export default function CoverLetterPage() {
                   href={l.resumeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="transition-colors hover:text-accent"
                 >
                   {l.resumeLabel} ↗
                 </a>

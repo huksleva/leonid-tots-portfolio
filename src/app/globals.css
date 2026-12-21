@@ -5,6 +5,25 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+}
+
+/* The only accent colour: the main button, the active menu item, award badges and hovered links. */
+:root {
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-soft: #d9f2e8;
+  --on-accent: #ffffff;
+}
+
+:root.dark {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: #0b3327;
+  --on-accent: #09090b;
 }
 
 @keyframes fadeUp {

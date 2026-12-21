@@ -85,8 +85,8 @@ export default function Navbar() {
                     suppressHydrationWarning
                     className={`text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:rounded ${
                       isActive
-                        ? "text-zinc-900 dark:text-zinc-100"
-                        : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                        ? "text-accent"
+                        : "text-zinc-600 hover:text-accent dark:text-zinc-400"
                     }`}
                   >
                     {label}
@@ -97,7 +97,7 @@ export default function Navbar() {
           </ul>
           <Link
             href="/lab"
-            className="hidden font-mono text-xs text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 sm:block"
+            className="hidden font-mono text-xs text-zinc-600 transition-colors hover:text-accent dark:text-zinc-400 sm:block"
           >
             / lab
           </Link>

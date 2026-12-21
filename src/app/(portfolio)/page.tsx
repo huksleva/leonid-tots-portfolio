@@ -23,7 +23,7 @@ export default function Home() {
               href="https://github.com/huksleva"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-accent"
             >
               GitHub
             </a>
@@ -31,13 +31,13 @@ export default function Home() {
               href="https://t.me/pots135"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-accent"
             >
               Telegram
             </a>
             <Link
               href="/lab"
-              className="font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-accent"
             >
               / lab
             </Link>

@@ -21,7 +21,7 @@ export default function ProjectArchive() {
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/#project-archive-link"
-          className="group inline-flex items-center gap-2 rounded-sm font-mono text-xs text-zinc-700 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400 dark:hover:text-zinc-100"
+          className="group inline-flex items-center gap-2 rounded-sm font-mono text-xs text-zinc-700 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400"
         >
           <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-x-1">←</span>
           {projectArchive.back}
