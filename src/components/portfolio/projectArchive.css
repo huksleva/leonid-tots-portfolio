@@ -83,11 +83,7 @@
   }
 
   ::view-transition {
-    background: white;
-  }
-
-  html.dark::view-transition {
-    background: var(--color-zinc-950);
+    background: var(--page);
   }
 
   ::view-transition-group(root) {

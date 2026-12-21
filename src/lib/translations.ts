@@ -76,6 +76,7 @@ export const t = {
         title: "All projects",
         back: "Back to portfolio",
       },
+      allOlympiads: "All competitions",
       projects: {
         tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL (SQLAlchemy, Alembic) with 4 roles and JWT; LLM features via an OpenAI-compatible API with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI with tests in GitHub Actions. Built by a team of 2 at the IF...ELSE hackathon in the IT-Planet 2026 final — 2nd place.",
         mp3: "ID3v2 tag editor for MP3 files in C11. Parses the binary ID3v2 format: tag header and frames, encoding and decoding of synchsafe sizes, frame lookup and value replacement with file rewriting. CLI (--show / --get / --set), public interface separated from the implementation, CMake build, unit tests via ctest, build and tests in GitHub Actions.",
@@ -96,6 +97,12 @@ export const t = {
           result: "2nd place",
           desc: "The “Applied Programming if...else” contest in the final of the IT-Planet 2026 international olympiad. Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: FastAPI, PostgreSQL, Docker, CI (GitHub Actions), and the frontend.",
         },
+        yandexInformatics2022: {
+          name: "Yandex Textbook · Informatics Olympiad",
+          meta: "Online olympiad for grades 6–11 · 2022 · grade 10",
+          result: "First round winner",
+          desc: "Won the first round of the Yandex Textbook online olympiad in informatics while in the 10th grade.",
+        },
         ctfCup2026: {
           name: "Russian CTF Cup 2026",
           meta: "Qualifying round · Oct 31 – Nov 1, 2026 · online",
@@ -113,6 +120,12 @@ export const t = {
           meta: "Conference for AI agent developers · 2026",
           result: "Qualifying stage participant",
           desc: "Participated in the qualifying stage with the Tramplin AI Career Platform team project, which received a 60% score from the experts.",
+        },
+        aliceHackathon2022: {
+          name: "Alice Skills Hackathon",
+          meta: "Yandex Textbook and Alice · May 7, 2022",
+          result: "Participant",
+          desc: "Built a skill for the Alice voice assistant at a hackathon run by Yandex Textbook and Alice.",
         },
         ntoInfoSec: {
           name: "NTO · Information Security",
@@ -267,6 +280,7 @@ export const t = {
         title: "Все проекты",
         back: "К портфолио",
       },
+      allOlympiads: "Все олимпиады",
       projects: {
         tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL (SQLAlchemy, Alembic) с 4 ролями и JWT; LLM-функции через OpenAI-совместимый API с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose (nginx, FastAPI, PostgreSQL), HTTPS, CI с тестами в GitHub Actions. Сделано командой из 2 человек на хакатоне IF...ELSE в финале IT-Планеты 2026 — 2-е место.",
         mp3: "Редактор ID3v2-тегов MP3 на C11. Разбор бинарного формата ID3v2: заголовок тега и фреймы, кодирование и декодирование synchsafe-размеров, поиск фрейма и замена его значения с перезаписью файла. CLI (--show / --get / --set), разделение на публичный интерфейс и реализацию, сборка на CMake, модульные тесты через ctest, сборка и тесты в GitHub Actions.",
@@ -287,6 +301,12 @@ export const t = {
           result: "2-е место",
           desc: "Конкурс «Прикладное программирование if...else» в финале международной олимпиады IT-Планета 2026. Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: FastAPI, PostgreSQL, Docker, CI (GitHub Actions) и фронтенд.",
         },
+        yandexInformatics2022: {
+          name: "Яндекс Учебник · олимпиада по информатике",
+          meta: "Онлайн-олимпиада для 6–11 классов · 2022 · 10 класс",
+          result: "Победитель первого тура",
+          desc: "В 10 классе победил в первом туре онлайн-олимпиады Яндекс Учебника по информатике.",
+        },
         ctfCup2026: {
           name: "Кубок CTF России 2026",
           meta: "Отборочный этап · 31 октября – 1 ноября 2026 · онлайн",
@@ -304,6 +324,12 @@ export const t = {
           meta: "Конференция разработчиков ИИ-агентов · 2026",
           result: "Участник отборочного этапа",
           desc: "Участвовал в отборочном этапе с командным проектом Tramplin AI Career Platform. Проект получил оценку экспертов 60%.",
+        },
+        aliceHackathon2022: {
+          name: "Хакатон навыков Алисы",
+          meta: "Яндекс Учебник и Алиса · 7 мая 2022",
+          result: "Участник",
+          desc: "Создал навык для голосового помощника Алисы на хакатоне от Яндекс Учебника и Алисы.",
         },
         ntoInfoSec: {
           name: "НТО · Информационная безопасность",

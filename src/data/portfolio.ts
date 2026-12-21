@@ -136,7 +136,7 @@ export const projectCatalog: Project[] = [
 export const projects = projectCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
 
 // Display order: the most significant result first.
-const olympiadCatalog: Olympiad[] = [
+export const olympiadCatalog: Olympiad[] = [
   {
     id: "itPlanet2026",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
@@ -145,6 +145,12 @@ const olympiadCatalog: Olympiad[] = [
       TRAMPLIN_NEWS,
       github("NerdySnake6/Tramplin-ai-career-platform"),
     ],
+    prize: true,
+  },
+  {
+    id: "yandexInformatics2022",
+    tags: ["Computer Science"],
+    links: [{ kind: "certificate", href: "/certificates/yandex-informatics-2022.pdf" }],
     prize: true,
   },
   {
@@ -161,6 +167,11 @@ const olympiadCatalog: Olympiad[] = [
     id: "aiHorizons2026",
     tags: ["AI Agents", "Python", "FastAPI"],
     links: [{ kind: "certificate", href: "/certificates/ai-horizons-2026.pdf" }],
+  },
+  {
+    id: "aliceHackathon2022",
+    tags: ["Yandex Alice", "Computer Science"],
+    links: [{ kind: "certificate", href: "/certificates/alice-hackathon-2022.pdf" }],
   },
   {
     id: "ntoInfoSec",

@@ -1,4 +1,4 @@
-import { olympiads, projects, type OlympiadId } from "@/data/portfolio";
+import { olympiadCatalog, projects, type OlympiadId } from "@/data/portfolio";
 
 export type GraphNodeKind = "olympiad" | "project" | "tech";
 
@@ -26,7 +26,7 @@ const shortName = (name: string, separator: string) => name.split(separator)[0];
  */
 export function buildPortfolioGraph(olympiadName: (id: OlympiadId) => string): GraphData {
   const entries = [
-    ...olympiads.map(({ id, tags }) => ({
+    ...olympiadCatalog.map(({ id, tags }) => ({
       node: { id: olympiadNodeId(id), label: shortName(olympiadName(id), " · "), kind: "olympiad" as const },
       tags,
     })),
@@ -40,7 +40,7 @@ export function buildPortfolioGraph(olympiadName: (id: OlympiadId) => string): G
   for (const { tags } of entries) {
     for (const tag of tags) usage.set(tag, (usage.get(tag) ?? 0) + 1);
   }
-  const olympiadTags = new Set(olympiads.flatMap(({ tags }) => tags));
+  const olympiadTags = new Set(olympiadCatalog.flatMap(({ tags }) => tags));
   const isShown = (tag: string) => (usage.get(tag) ?? 0) >= 2 || olympiadTags.has(tag);
 
   const techNodes: GraphNode[] = [...usage.keys()]
