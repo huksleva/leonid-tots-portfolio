@@ -4,17 +4,64 @@ export type SportAchievementId = keyof (typeof t)["en"]["sport"]["achievements"]
 
 export type SportAchievement = {
   id: SportAchievementId;
-  year: number;
-  /** Place taken; null for ranks and participation, shown with the result text instead. */
+  /** null when the certificate or the bib has no year on it. */
+  year: number | null;
+  /** Place taken; null for participation and awards without a place. */
   place: number | null;
-  /** Path from public/, e.g. /sport/city-swim-2024.webp or a .pdf. */
-  scan: string;
+  /** Paths from public/: the certificate first, then the bib or a medal photo. */
+  images: [string, ...string[]];
 };
 
-// Board order: the most significant result first.
-// TODO: заменить реальными данными
-export const sportAchievements: SportAchievement[] = [
-  { id: "cityChampionship", year: 2024, place: 1, scan: "/sport/city-championship.webp" },
-  { id: "regionalCup", year: 2023, place: 1, scan: "/sport/regional-cup.pdf" },
-  { id: "springTournament", year: 2022, place: 2, scan: "/sport/spring-tournament.webp" },
+/** Visible right away: prizes outside school and races abroad, prizes first. */
+export const mainAchievements: SportAchievement[] = [
+  { id: "borovichi2022", year: 2022, place: 2, images: ["/sport/borovichi-2022.webp", "/sport/borovichi-2022-bib.webp"] },
+  { id: "trismile2019", year: 2019, place: 2, images: ["/sport/trismile-2019.webp"] },
+  { id: "college2018", year: 2018, place: 1, images: ["/sport/college-2018.webp"] },
+  { id: "aquathlon2018", year: 2018, place: 2, images: ["/sport/aquathlon-2018.webp"] },
+  { id: "neptun2018", year: 2018, place: 3, images: ["/sport/neptun-2018.webp"] },
+  { id: "duathlon2017", year: 2017, place: 1, images: ["/sport/duathlon-2017.webp"] },
+  { id: "pentathlon2016", year: 2016, place: 3, images: ["/sport/pentathlon-2016.webp"] },
+  { id: "novgorod2015", year: 2015, place: 1, images: ["/sport/novgorod-2015.webp"] },
+  { id: "novgorod2015Second", year: 2015, place: 2, images: ["/sport/novgorod-2015-second.webp"] },
+  { id: "kresttsy2015", year: 2015, place: 2, images: ["/sport/kresttsy-2015.webp"] },
+  { id: "kresttsy2011", year: 2011, place: 1, images: ["/sport/kresttsy-2011.webp"] },
+  { id: "kresttsyGroup1", year: null, place: 1, images: ["/sport/kresttsy-group-1.webp"] },
+  { id: "tartuMill2017", year: 2017, place: 30, images: ["/sport/tartu-mill-2017.webp"] },
+  { id: "tristar2012", year: 2012, place: 17, images: ["/sport/tristar-2012.webp", "/sport/tristar-2012-bib.webp"] },
+];
+
+/** Everything else, behind the "All achievements" button: newest first, undated last. */
+export const otherAchievements: SportAchievement[] = [
+  { id: "sbr882018", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
+  { id: "grifon2018", year: 2018, place: null, images: ["/sport/grifon-2018-bib.webp"] },
+  { id: "springRun2018", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
+  { id: "swimming2017", year: 2017, place: 1, images: ["/sport/swimming-2017.webp"] },
+  { id: "victoryDay2016", year: 2016, place: 1, images: ["/sport/victory-day-2016.webp"] },
+  { id: "gatchina2015", year: 2015, place: null, images: ["/sport/gatchina-2015.webp", "/sport/gatchina-2015-bib.webp"] },
+  { id: "family2015", year: 2015, place: null, images: ["/sport/family-2015.webp"] },
+  { id: "schoolSwimming2014", year: 2014, place: 3, images: ["/sport/school-swimming-2014.webp"] },
+  { id: "schoolSport2014", year: 2014, place: null, images: ["/sport/school-sport-2014.webp"] },
+  { id: "pullUps2013", year: 2013, place: 2, images: ["/sport/pull-ups-2013.webp"] },
+  { id: "hockey2012", year: 2012, place: null, images: ["/sport/hockey-2012.webp"] },
+  { id: "tauras2012December", year: 2012, place: 3, images: ["/sport/tauras-2012-december.webp"] },
+  { id: "tauras2012May", year: 2012, place: 2, images: ["/sport/tauras-2012-may.webp"] },
+  { id: "tauras2011December", year: 2011, place: 1, images: ["/sport/tauras-2011-december.webp"] },
+  { id: "tauras2011May", year: 2011, place: null, images: ["/sport/tauras-2011-may.webp"] },
+  { id: "tauras2010", year: 2010, place: null, images: ["/sport/tauras-2010.webp"] },
+  { id: "backstroke2010", year: 2010, place: 2, images: ["/sport/backstroke-2010.webp"] },
+  { id: "olympic2009", year: 2009, place: 3, images: ["/sport/olympic-2009.webp"] },
+  { id: "taurasFreestyle36", year: null, place: 1, images: ["/sport/tauras-freestyle-36.webp"] },
+  { id: "taurasFreestyle37", year: null, place: 1, images: ["/sport/tauras-freestyle-37.webp"] },
+  { id: "taurasBackstroke39", year: null, place: 1, images: ["/sport/tauras-backstroke-39.webp"] },
+  { id: "taurasFreestyle41", year: null, place: 2, images: ["/sport/tauras-freestyle-41.webp"] },
+  { id: "taurasFreestyle42", year: null, place: 3, images: ["/sport/tauras-freestyle-42.webp"] },
+  { id: "karting", year: null, place: 1, images: ["/sport/karting.webp"] },
+  { id: "pavlovsk", year: null, place: null, images: ["/sport/pavlovsk-bib.webp"] },
+  { id: "penza", year: null, place: null, images: ["/sport/penza-bib.webp"] },
+  { id: "ironkids30", year: null, place: null, images: ["/sport/ironkids-30-bib.webp"] },
+  { id: "ironkids59", year: null, place: null, images: ["/sport/ironkids-59-bib.webp"] },
+  { id: "tartuKids", year: null, place: null, images: ["/sport/tartu-kids-bib.webp"] },
+  { id: "trismileKids", year: null, place: null, images: ["/sport/trismile-kids-bib.webp"] },
+  { id: "laStrada", year: null, place: null, images: ["/sport/la-strada-bib.webp"] },
+  { id: "wrf", year: null, place: null, images: ["/sport/wrf-bib.webp"] },
 ];

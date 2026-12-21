@@ -100,8 +100,39 @@
   text-transform: uppercase;
 }
 
+.sport-subtitle {
+  margin: 0 0 1.25rem;
+  padding-top: 3rem;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Same inverted look as the "Sport" button that leads here. */
+.sport-all-button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #fafafa;
+  color: #0a0a0a;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: opacity 150ms;
+}
+
+.sport-all-button:hover {
+  opacity: 0.85;
+}
+
+.sport-all-button:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 3px;
+}
+
 .sport-board {
-  width: 100%;
+  /* The outer spacing hangs over both edges, so the tiles line up with the title. */
+  width: calc(100% + 12px);
   border-collapse: separate;
   border-spacing: 6px;
   margin: 0 -6px;
