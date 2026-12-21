@@ -1,7 +1,7 @@
 import type { Olympiad, PortfolioTab, Project } from "@/data/portfolio";
 
 /** Tabs of the portfolio in the order they are shown. */
-export const PORTFOLIO_TABS: PortfolioTab[] = ["projects", "olympiads", "experience"];
+export const PORTFOLIO_TABS: PortfolioTab[] = ["projects", "olympiads", "courses", "experience"];
 
 /** Page with the full list of a portfolio tab. */
 export const archiveSlug = (tab: PortfolioTab) => `all-${tab}`;

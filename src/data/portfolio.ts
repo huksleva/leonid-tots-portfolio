@@ -37,6 +37,14 @@ export type Olympiad = {
   preview?: string;
 };
 
+export type CourseId = keyof PortfolioTexts["courses"];
+
+export type Course = {
+  id: CourseId;
+  tags: string[];
+  links: ExternalLink[];
+};
+
 export type ExperienceId = keyof PortfolioTexts["experience"];
 
 export type Experience = {
@@ -192,6 +200,21 @@ export const olympiadCatalog: Olympiad[] = [
 
 export const olympiads = olympiadCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
 
+export const courseCatalog: Course[] = [
+  {
+    id: "polytechCpp2021",
+    tags: ["C", "C++"],
+    links: [{ kind: "certificate", href: "/certificates/polytech-c-cpp-2021.pdf" }],
+  },
+  {
+    id: "stepikPython2022",
+    tags: ["Python"],
+    links: [{ kind: "certificate", href: "/certificates/stepik-python-2022.pdf" }],
+  },
+];
+
+export const courses = courseCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
+
 export const experienceCatalog: Experience[] = [
   {
     id: "freelance",
@@ -203,7 +226,12 @@ export const experienceCatalog: Experience[] = [
 export const experience = experienceCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
 
 /** Every entry of each tab; the home page shows the first PORTFOLIO_CARD_LIMIT of them. */
-export const catalogs = { projects: projectCatalog, olympiads: olympiadCatalog, experience: experienceCatalog };
+export const catalogs = {
+  projects: projectCatalog,
+  olympiads: olympiadCatalog,
+  courses: courseCatalog,
+  experience: experienceCatalog,
+};
 
 /** Whether some entries of the tab are left out of the home page and need a page of their own. */
 export const hasArchive = (tab: PortfolioTab) => catalogs[tab].length > PORTFOLIO_CARD_LIMIT;

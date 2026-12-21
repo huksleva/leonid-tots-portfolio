@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import CourseList from "@/components/portfolio/CourseList";
 import ExperienceList from "@/components/portfolio/ExperienceList";
 import OlympiadList from "@/components/portfolio/OlympiadList";
 import ProjectList from "@/components/portfolio/ProjectList";
@@ -10,7 +11,12 @@ import { useLang } from "@/contexts/LanguageContext";
 import type { PortfolioTab } from "@/data/portfolio";
 import { PORTFOLIO_TABS, tabFromHash } from "@/lib/archive";
 
-const PANELS = { projects: ProjectList, olympiads: OlympiadList, experience: ExperienceList };
+const PANELS = {
+  projects: ProjectList,
+  olympiads: OlympiadList,
+  courses: CourseList,
+  experience: ExperienceList,
+};
 
 const neverChanges = () => () => {};
 
@@ -68,7 +74,7 @@ export default function Portfolio() {
           <div
             role="tablist"
             aria-label={p.tabsLabel}
-            className="flex w-full gap-1 rounded-lg border border-zinc-300/70 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
+            className="flex w-full flex-wrap gap-1 rounded-lg border border-zinc-300/70 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
           >
             {PORTFOLIO_TABS.map((id, index) => {
               const selected = id === active;
@@ -86,7 +92,7 @@ export default function Portfolio() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => selectTab(id)}
                   onKeyDown={(e) => onKeyDown(e, index)}
-                  className={`flex-1 whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors sm:flex-none sm:px-4 ${
+                  className={`flex-auto whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs transition-colors sm:flex-none sm:px-4 sm:text-sm ${
                     selected
                       ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100"
                       : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"

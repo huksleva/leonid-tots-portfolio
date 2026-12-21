@@ -50,21 +50,6 @@ export const t = {
         algorithms: "Algorithms & data structures",
         numericalMethods: "Numerical methods",
       },
-      courses: {
-        title: "Courses",
-        items: {
-          polytechCpp2021: {
-            name: "Structured Programming in C/C++",
-            meta: "Peter the Great Polytechnic University · 2021 · 78 hours",
-            result: "Grade: excellent",
-          },
-          stepikPython2022: {
-            name: "Python Generation: a course for beginners",
-            meta: "Stepik · 2022",
-            result: "100%, with distinction",
-          },
-        },
-      },
     },
     portfolio: {
       title: "Portfolio",
@@ -72,6 +57,7 @@ export const t = {
       tabs: {
         projects: "Projects",
         olympiads: "Competitions",
+        courses: "Courses",
         experience: "Work experience",
       },
       links: {
@@ -88,7 +74,7 @@ export const t = {
       },
       badge: "Hackathon · 2nd place",
       archive: {
-        titles: { projects: "All projects", olympiads: "All competitions", experience: "All work experience" },
+        titles: { projects: "All projects", olympiads: "All competitions", courses: "All courses", experience: "All work experience" },
         back: "Back to portfolio",
       },
       projects: {
@@ -146,6 +132,20 @@ export const t = {
           meta: "National Technology Olympiad · 2026/27 season · team",
           result: "Registered",
           desc: "Registered with a team for the information security track of the National Technology Olympiad. Upcoming: hands-on cybersecurity tasks.",
+        },
+      },
+      courses: {
+        polytechCpp2021: {
+          name: "Structured Programming in C/C++",
+          meta: "Peter the Great Polytechnic University · 2021 · 78 hours",
+          result: "Grade: excellent",
+          desc: "A course at the university's Computer Science Academy for school students, January to April 2021.",
+        },
+        stepikPython2022: {
+          name: "Python Generation: a course for beginners",
+          meta: "Stepik · 2022",
+          result: "100%, with distinction",
+          desc: "An online Python course on Stepik, completed with the maximum score.",
         },
       },
       experience: {
@@ -278,21 +278,6 @@ export const t = {
         algorithms: "Алгоритмы и структуры данных",
         numericalMethods: "Численные методы",
       },
-      courses: {
-        title: "Курсы",
-        items: {
-          polytechCpp2021: {
-            name: "Структурное программирование на C/C++",
-            meta: "Политех Петра Великого · 2021 · 78 часов",
-            result: "Оценка: отлично",
-          },
-          stepikPython2022: {
-            name: "«Поколение Python»: курс для начинающих",
-            meta: "Stepik · 2022",
-            result: "100%, с отличием",
-          },
-        },
-      },
     },
     portfolio: {
       title: "Портфолио",
@@ -300,6 +285,7 @@ export const t = {
       tabs: {
         projects: "Проекты",
         olympiads: "Олимпиады",
+        courses: "Курсы",
         experience: "Опыт работы",
       },
       links: {
@@ -316,7 +302,7 @@ export const t = {
       },
       badge: "Хакатон · 2-е место",
       archive: {
-        titles: { projects: "Все проекты", olympiads: "Все олимпиады", experience: "Весь опыт работы" },
+        titles: { projects: "Все проекты", olympiads: "Все олимпиады", courses: "Все курсы", experience: "Весь опыт работы" },
         back: "К портфолио",
       },
       projects: {
@@ -374,6 +360,20 @@ export const t = {
           meta: "Национальная технологическая олимпиада · сезон 2026/27 · команда",
           result: "Зарегистрирован",
           desc: "Записался в команде на профиль по информационной безопасности Национальной технологической олимпиады. Впереди — практические задачи по кибербезопасности.",
+        },
+      },
+      courses: {
+        polytechCpp2021: {
+          name: "Структурное программирование на C/C++",
+          meta: "Политех Петра Великого · 2021 · 78 часов",
+          result: "Оценка: отлично",
+          desc: "Программа Академии информатики для школьников при Политехе, январь — апрель 2021.",
+        },
+        stepikPython2022: {
+          name: "«Поколение Python»: курс для начинающих",
+          meta: "Stepik · 2022",
+          result: "100%, с отличием",
+          desc: "Онлайн-курс по Python на платформе Stepik, пройден на максимальный балл.",
         },
       },
       experience: {

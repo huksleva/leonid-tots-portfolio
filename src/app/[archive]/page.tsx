@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import CourseArchive from "@/components/portfolio/CourseArchive";
 import ExperienceArchive from "@/components/portfolio/ExperienceArchive";
 import OlympiadArchive from "@/components/portfolio/OlympiadArchive";
 import ProjectArchive from "@/components/portfolio/ProjectArchive";
@@ -18,6 +19,11 @@ const ARCHIVES = {
     Archive: OlympiadArchive,
     title: "Все олимпиады — Леонид Тоц",
     description: "Все олимпиады, хакатоны и соревнования Леонида Тоца с результатами и сертификатами.",
+  },
+  courses: {
+    Archive: CourseArchive,
+    title: "Все курсы — Леонид Тоц",
+    description: "Все курсы Леонида Тоца с результатами и сертификатами.",
   },
   experience: {
     Archive: ExperienceArchive,

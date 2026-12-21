@@ -2,10 +2,18 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { olympiadCatalog, projectCatalog } from "../data/portfolio.ts";
-import { archiveLinkId, archiveSlug, olympiadPreview, projectPreview, tabFromHash, tabFromSlug } from "./archive.ts";
+import {
+  archiveLinkId,
+  archiveSlug,
+  olympiadPreview,
+  PORTFOLIO_TABS,
+  projectPreview,
+  tabFromHash,
+  tabFromSlug,
+} from "./archive.ts";
 
 test("every tab is found by its page and by its link on the home page", () => {
-  for (const tab of ["projects", "olympiads", "experience"] as const) {
+  for (const tab of PORTFOLIO_TABS) {
     assert.equal(tabFromSlug(archiveSlug(tab)), tab);
     assert.equal(tabFromHash(`#${archiveLinkId(tab)}`), tab);
   }

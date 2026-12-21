@@ -4,7 +4,6 @@ import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { useLang } from "@/contexts/LanguageContext";
 import { skillGroups, type Skill } from "@/data/skills";
 import { formatDuration } from "@/lib/duration";
-import Courses from "./Courses";
 import useSectionReveal from "./useSectionReveal";
 
 const CHIP_COMFORTABLE =
@@ -61,7 +60,6 @@ export default function Skills() {
             </div>
           ))}
         </div>
-        <Courses />
       </div>
     </section>
   );

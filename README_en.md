@@ -34,7 +34,7 @@ No UI libraries. No animation libraries. Everything is built from scratch.
 - Language is stored in `localStorage` and read via `useSyncExternalStore` — no hydration mismatch; the `<html lang>` attribute updates on switch
 
 **Portfolio section**
-- "Projects / Competitions / Work experience" tabs following the ARIA tabs pattern: `role="tablist"`, `aria-selected`, roving `tabIndex`, ←/→ arrows, Home/End
+- "Projects / Competitions / Courses / Work experience" tabs following the ARIA tabs pattern: `role="tablist"`, `aria-selected`, roving `tabIndex`, ←/→ arrows, Home/End
 - Data (projects, competitions, experience, skills) is separated from components — `src/data/`; bilingual texts live in `translations.ts`
 - AI tool experience is formatted per language rules via `Intl.PluralRules` ("1.5 yrs" / «1,5 года»)
 - Each portfolio tab shows up to 5 cards on the home page; the rest are on an `/all-…` page that the build creates by itself (`src/app/[archive]`)
@@ -95,8 +95,7 @@ src/
 │   │   ├── Hero.tsx            # Name, role, CTA buttons, language-aware CV
 │   │   ├── About.tsx
 │   │   ├── Skills.tsx
-│   │   ├── Courses.tsx         # Courses block of the skills section
-│   │   ├── Portfolio.tsx       # Tabbed section: projects / competitions / experience
+│   │   ├── Portfolio.tsx       # Tabbed section: projects / competitions / courses / experience
 │   │   └── Contact.tsx         # Contact cards
 │   ├── portfolio/              # Tab contents and shared pieces
 │   │   ├── ProjectList.tsx     # Project cards + modal trigger
@@ -108,6 +107,7 @@ src/
 │   │   ├── OlympiadList.tsx    # Competitions tab
 │   │   ├── ArchiveLink.tsx     # "All …" link: shows up once a tab has more than 5 entries
 │   │   ├── ArchivePage.tsx     # Page with the full list of a tab
+│   │   ├── CourseList.tsx      # Courses tab
 │   │   ├── ExperienceList.tsx  # Work experience tab
 │   │   ├── EntryCard.tsx       # Competition / job card
 │   │   ├── Card.tsx            # Card shell (glow, shimmer, keyboard)
@@ -119,8 +119,7 @@ src/
 ├── hooks/
 │   └── usePreloadPreviews.ts   # Background preloading of project previews
 ├── data/
-│   ├── courses.ts              # Finished courses and certificates
-│   ├── portfolio.ts            # Projects, competitions, experience: links, tags, media
+│   ├── portfolio.ts            # Projects, competitions, courses, experience: links, tags, media
 │   └── skills.ts               # Skill groups, AI tool experience
 ├── contexts/
 │   ├── LanguageContext.tsx     # lang, toggle, tr()
