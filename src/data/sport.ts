@@ -30,8 +30,8 @@ export const mainAchievements: SportAchievement[] = [
   { id: "tristar2012", year: 2012, place: 17, images: ["/sport/tristar-2012.webp", "/sport/tristar-2012-bib.webp"] },
 ];
 
-/** Everything else, behind the "All achievements" button: newest first, undated last. */
-export const otherAchievements: SportAchievement[] = [
+/** Everything else, shown only in the "All" view: newest first, undated last. */
+const otherAchievements: SportAchievement[] = [
   { id: "sbr882018", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
   { id: "grifon2018", year: 2018, place: null, images: ["/sport/grifon-2018-bib.webp"] },
   { id: "springRun2018", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
@@ -65,3 +65,5 @@ export const otherAchievements: SportAchievement[] = [
   { id: "laStrada", year: null, place: null, images: ["/sport/la-strada-bib.webp"] },
   { id: "wrf", year: null, place: null, images: ["/sport/wrf-bib.webp"] },
 ];
+
+export const allAchievements: SportAchievement[] = [...mainAchievements, ...otherAchievements];

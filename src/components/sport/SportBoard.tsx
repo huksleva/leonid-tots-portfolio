@@ -1,50 +1,84 @@
 "use client";
 
+import { useState } from "react";
 import type { SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
+import { nextSort, sortAchievements, type SortColumn, type SortState } from "@/lib/sportSort";
 import FlapText from "./FlapText";
 
 type Props = {
   achievements: SportAchievement[];
   caption: string;
-  /** Milliseconds before the first row starts to flip. */
-  startDelay?: number;
+  /** Milliseconds before the first row starts to flip when the page opens. */
+  startDelay: number;
+  /** The visitor has already changed the board: rows flip at once and faster. */
+  changed: boolean;
   onSelect: (achievement: SportAchievement) => void;
 };
 
 const ROW_STAGGER = 120;
+const CHANGED_ROW_STAGGER = 25;
 // Rows past this one flip together with it: a long board should not take seconds to settle.
 const LAST_STAGGERED_ROW = 10;
 // Shown where the certificate has no place or no year.
 const EMPTY = "—";
 
-export default function SportBoard({ achievements, caption, startDelay = 0, onSelect }: Props) {
-  const { tr } = useLang();
+export default function SportBoard({ achievements, caption, startDelay, changed, onSelect }: Props) {
+  const { tr, lang } = useLang();
   const { columns, achievements: texts, openScan } = tr.sport;
+  const [sort, setSort] = useState<SortState | null>(null);
+  const rows = sort ? sortAchievements(achievements, sort, texts, lang) : achievements;
+  const quick = changed || sort !== null;
+
+  const ariaSort = (column: SortColumn) => {
+    if (sort?.column !== column) return undefined;
+    return sort.descending ? "descending" : "ascending";
+  };
+
+  const sortButton = (column: SortColumn) => {
+    const active = sort?.column === column;
+    return (
+      <button type="button" className="sport-sort" data-active={active} onClick={() => setSort(nextSort(sort, column))}>
+        {columns[column]}
+        <span aria-hidden="true">{active ? (sort.descending ? "↓" : "↑") : "↕"}</span>
+      </button>
+    );
+  };
 
   return (
     <table className="sport-board">
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr>
-          <th scope="col">{columns.place}</th>
-          <th scope="col">{columns.competition}</th>
-          <th scope="col" className="sport-wide">
-            {columns.sport}
+          <th scope="col" aria-sort={ariaSort("place")}>
+            {sortButton("place")}
           </th>
-          <th scope="col" className="sport-wide">
-            {columns.year}
+          <th scope="col" aria-sort={ariaSort("competition")}>
+            {sortButton("competition")}
+            {/* On a phone these two columns are folded into this one. */}
+            <span className="sport-narrow-sort">
+              {sortButton("sport")}
+              {sortButton("year")}
+            </span>
+          </th>
+          <th scope="col" className="sport-wide" aria-sort={ariaSort("sport")}>
+            {sortButton("sport")}
+          </th>
+          <th scope="col" className="sport-wide" aria-sort={ariaSort("year")}>
+            {sortButton("year")}
           </th>
         </tr>
       </thead>
       <tbody>
-        {achievements.map((achievement, index) => {
+        {rows.map((achievement, index) => {
           const text = texts[achievement.id];
-          const delay = startDelay + Math.min(index, LAST_STAGGERED_ROW) * ROW_STAGGER;
+          const step = Math.min(index, LAST_STAGGERED_ROW);
+          const delay = quick ? step * CHANGED_ROW_STAGGER : startDelay + step * ROW_STAGGER;
           const place = String(achievement.place ?? EMPTY);
           const year = String(achievement.year ?? EMPTY);
           return (
-            <tr key={achievement.id} className="sport-row">
+            // Keyed by position: on sorting the rows stay and flip to new text, like a departure board.
+            <tr key={index} className="sport-row">
               <td className={achievement.place === 1 ? "sport-tile sport-gold" : "sport-tile"}>
                 {/* Stretched over the whole row, so the row opens the certificate. */}
                 <button

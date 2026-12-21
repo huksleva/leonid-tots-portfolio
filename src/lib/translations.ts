@@ -140,9 +140,7 @@ export const t = {
       caption: "Sports results",
       columns: { place: "Place", competition: "Competition", sport: "Sport", year: "Year" },
       openScan: "Open certificate",
-      showAll: "All achievements",
-      otherTitle: "Other achievements",
-      hideAll: "Hide",
+      views: { label: "Which results to show", main: "Main", all: "All" },
       image: "Image",
       achievements: {
         borovichi2022: { competition: "Borovichi Triathlon, Novgorod Region Cup stage", sport: "Triathlon", detail: "“People's Start” distance, 0:41:39" },
@@ -333,9 +331,7 @@ export const t = {
       caption: "Спортивные результаты",
       columns: { place: "Место", competition: "Соревнование", sport: "Вид", year: "Год" },
       openScan: "Открыть грамоту",
-      showAll: "Все достижения",
-      otherTitle: "Остальные достижения",
-      hideAll: "Свернуть",
+      views: { label: "Какие результаты показать", main: "Главные", all: "Все" },
       image: "Изображение",
       achievements: {
         borovichi2022: { competition: "Боровичский триатлон, этап Кубка Новгородской области", sport: "Триатлон", detail: "Дистанция «Народный старт», 0:41:39" },

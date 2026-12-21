@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { flapFrame, randomFlapChar } from "@/lib/flap";
 
 type Props = {
@@ -13,13 +13,16 @@ const DURATION = 600;
 // New random characters every 50 ms: at 60 fps the tiles would only shimmer.
 const TICK = 50;
 
-/** Text that flips like a split-flap board once, then stays. */
+/** Text that flips like a split-flap board on mount and on every new text, then stays. */
 export default function FlapText({ text, delay }: Props) {
   const [frame, setFrame] = useState(text);
+  // Only new text starts a flip: a changed delay alone must not replay it.
+  const currentDelay = useEffectEvent(() => delay);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const delay = currentDelay();
     let raf = 0;
     let lastTick = -1;
     const start = performance.now();
@@ -35,7 +38,7 @@ export default function FlapText({ text, delay }: Props) {
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [text, delay]);
+  }, [text]);
 
   return (
     <>
