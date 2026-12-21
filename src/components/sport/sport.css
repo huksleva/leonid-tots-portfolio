@@ -69,6 +69,8 @@
   --sport-tile: #ffffff;
   --sport-tile-low: #f8faf9;
   --sport-tile-hover: #e8eeeb;
+  --sport-medal: #222225;
+  --sport-medal-low: #18181b;
 }
 
 :root.dark {
@@ -80,6 +82,8 @@
   --sport-tile: #1c1c1f;
   --sport-tile-low: #161618;
   --sport-tile-hover: #29292d;
+  --sport-medal: #050505;
+  --sport-medal-low: #000000;
 }
 
 /* Departure-board page: follows the theme of the site. */
@@ -230,46 +234,31 @@
   text-align: center;
 }
 
-/* Prize places are metal plates, the same in both themes. The text on them is always dark. */
-.sport-row .sport-medal {
-  border-color: var(--metal-edge);
-  /* From the top: a shine parked outside the plate, the two flaps, the metal. */
-  background:
-    linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 0.8) 50%, transparent 58%) 100% 0 / 300% 100%,
-    linear-gradient(rgb(255 255 255 / 0.22) 50%, transparent 50%),
-    var(--metal);
-  color: var(--metal-text);
-  font-size: 1.375rem;
-  font-weight: 800;
+/* Prize places are dark tiles in both themes: gold turns brown when it is dark enough to read on white. */
+.sport-medal {
+  background: linear-gradient(var(--sport-medal) 50%, var(--sport-medal-low) 50%);
+  border-color: var(--sport-medal-low);
+  color: var(--metal);
+  font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1;
 }
 
+/* On the dark page only the border sets these tiles apart. */
+:root.dark .sport-medal {
+  border-color: var(--metal);
+}
+
 .sport-medal[data-medal="gold"] {
-  --metal: linear-gradient(135deg, #ffe985, #ffd21f 45%, #f5b800 75%, #ffdf5c);
-  --metal-edge: #e3a900;
-  --metal-text: #3d2e00;
+  --metal: #e6bd4f;
 }
 
 .sport-medal[data-medal="silver"] {
-  --metal: linear-gradient(135deg, #f4f7fa, #cbd3dc 45%, #a9b4c0 75%, #dde3e9);
-  --metal-edge: #98a4b1;
-  --metal-text: #1f2937;
+  --metal: #d3d9e0;
 }
 
 .sport-medal[data-medal="bronze"] {
-  --metal: linear-gradient(135deg, #f3c7a3, #d99460 45%, #c67c46 75%, #e5ab7e);
-  --metal-edge: #b56c38;
-  --metal-text: #371a06;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sport-row .sport-medal {
-    transition: background-position 600ms ease;
-  }
-
-  .sport-row:hover .sport-medal {
-    background-position: 0 0, 0 0, 0 0;
-  }
+  --metal: #cf9168;
 }
 
 /* Positioned against the row, so it covers all of its cells. */
