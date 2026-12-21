@@ -26,6 +26,11 @@ function install(
   const FLASH = "sport-flash";
   // Matches the 900 ms flash animation, with a margin.
   const FLASH_MS = 1000;
+  /** Where the "Sport" button is now: the page may have scrolled since the click. */
+  const buttonCentre = () => {
+    const box = document.querySelector('a[href="/sport"]')?.getBoundingClientRect();
+    return box && { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + box.height / 2) };
+  };
   const isSportPage = () => /^\/sport\/?$/.test(location.pathname);
 
   addEventListener("pageswap", (event) => {
@@ -44,7 +49,13 @@ function install(
     }
 
     // The old snapshot is taken after this event: drop the archive's names from it.
-    if (pick(sessionStorage.getItem(key), Date.now(), "/sport")) root.classList.add(ACTIVE);
+    const record = pick(sessionStorage.getItem(key), Date.now(), "/sport");
+    if (!record) return;
+    root.classList.add(ACTIVE);
+    const centre = buttonCentre();
+    if (!centre) return;
+    sessionStorage.setItem(key, JSON.stringify({ ...record, ...centre }));
+    sessionStorage.setItem(originKey, JSON.stringify(centre));
   });
 
   addEventListener("pagereveal", (event) => {
@@ -65,12 +76,14 @@ function install(
 
     transition.ready
       .then(() => {
-        const r = radius(record.x, record.y, innerWidth, innerHeight);
-        const at = `at ${record.x}px ${record.y}px`;
-        const closed = `circle(0px ${at})`;
-        const open = `circle(${r}px ${at})`;
-        root.animate(
-          { clipPath: entering ? [closed, open] : [open, closed] },
+        const frames = () => {
+          const { x, y } = (!entering && buttonCentre()) || record;
+          const closed = `circle(0px at ${x}px ${y}px)`;
+          const open = `circle(${radius(x, y, innerWidth, innerHeight)}px at ${x}px ${y}px)`;
+          return { clipPath: entering ? [closed, open] : [open, closed] };
+        };
+        const animation = root.animate(
+          frames(),
           {
             duration: entering ? 700 : 600,
             easing: "cubic-bezier(.7, 0, .2, 1)",
@@ -78,6 +91,12 @@ function install(
             pseudoElement: entering ? "::view-transition-new(root)" : "::view-transition-old(root)",
           },
         );
+        if (entering) return;
+        // Scrolling moves the button, so the circle has to close in on its new place.
+        const follow = () => (animation.effect as KeyframeEffect).setKeyframes(frames());
+        addEventListener("scroll", follow, { passive: true });
+        const unfollow = () => removeEventListener("scroll", follow);
+        transition.finished.then(unfollow, unfollow);
       })
       .catch(() => {});
     const cleanUp = () => root.classList.remove(ACTIVE, LEAVING);

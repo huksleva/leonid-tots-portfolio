@@ -60,6 +60,11 @@
     view-transition-name: archive-label;
   }
 
+  /* Its own layer above the previews: after a scroll they pass under it, as on the page. */
+  .site-header {
+    view-transition-name: site-header;
+  }
+
   .archive-stack .archive-preview {
     transition: translate 250ms ease;
   }
@@ -99,11 +104,13 @@
     object-position: top;
   }
 
-  ::view-transition-old(root) {
+  ::view-transition-old(root),
+  ::view-transition-old(site-header):only-child {
     animation: archive-fade 180ms ease-out reverse both;
   }
 
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-new(site-header):only-child {
     animation: archive-fade 320ms ease-out 240ms both;
   }
 
@@ -112,6 +119,7 @@
   ::view-transition-group(preview-epidemic) { z-index: 1; }
 
   ::view-transition-group(archive-label) { z-index: 4; }
+  ::view-transition-group(site-header) { z-index: 5; }
 }
 
 @keyframes archive-fade {

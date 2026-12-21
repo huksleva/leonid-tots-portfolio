@@ -29,7 +29,8 @@
     animation: sport-content 900ms ease-out both;
   }
 
-  /* The archive previews would fly over the circle as separate layers. */
+  /* These would show over the circle as separate layers. */
+  html.sport-transition .site-header,
   html.sport-transition .archive-label,
   html.sport-transition .archive-preview {
     view-transition-name: none !important;

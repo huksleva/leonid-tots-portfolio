@@ -7,6 +7,10 @@
  * GPU. A size change becomes a scale: the snapshots are sized from the
  * group's width, so scaling the group by oldWidth / newWidth shows the old
  * snapshot at its original size.
+ *
+ * Only the start is a keyframe. The browser keeps the group's own transform on
+ * the live element, so an open end follows the page when it scrolls mid-flight:
+ * a wheel turn, or the jump to an anchor after the first render.
  */
 function makeViewTransitionsComposited() {
   addEventListener("pagereveal", (event) => {
@@ -27,15 +31,14 @@ function makeViewTransitionsComposited() {
         const { duration, delay } = effect.getTiming();
         // Without the animation the computed style is the group's final state.
         animation.cancel();
-        const end = getComputedStyle(root, pseudo);
-        const scale = parseFloat(from.width) / parseFloat(end.width);
+        const style = getComputedStyle(root, pseudo);
+        const scale = parseFloat(from.width) / parseFloat(style.width);
         // Scale around the group's top-left corner, whatever its transform-origin.
-        const [x, y] = end.transformOrigin.split(" ").map(parseFloat);
-        const around = (s: number) => `translate(${-x}px, ${-y}px) scale(${s}) translate(${x}px, ${y}px)`;
-        const endTransform = end.transform === "none" ? "matrix(1, 0, 0, 1, 0, 0)" : end.transform;
+        const [x, y] = style.transformOrigin.split(" ").map(parseFloat);
+        const resize = `translate(${-x}px, ${-y}px) scale(${scale}) translate(${x}px, ${y}px)`;
 
         root.animate(
-          [{ transform: `${from.transform} ${around(scale)}` }, { transform: `${endTransform} ${around(1)}` }],
+          [{ offset: 0, transform: `${from.transform} ${resize}` }],
           { pseudoElement: pseudo, duration, delay, easing: from.easing, fill: "backwards" },
         );
       }
