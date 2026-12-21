@@ -20,7 +20,7 @@
     z-index: 1;
   }
 
-  /* Inside the circle the page first shows the button's colour, then turns black. */
+  /* Inside the circle the page first shows the button's colour, then takes its own. */
   html.sport-flash .sport-page {
     animation: sport-flash 900ms ease-in both;
   }
@@ -44,7 +44,7 @@
   }
   80%,
   100% {
-    background: #0a0a0a;
+    background: var(--sport-bg);
   }
 }
 
@@ -58,20 +58,38 @@
   }
 }
 
-/* The colour of the "Sport" button. */
+/* --sport-flash is the colour of the "Sport" button, the rest is the page itself. */
 :root {
   --sport-flash: #18181b;
+  --sport-bg: #ffffff;
+  --sport-text: #18181b;
+  --sport-muted: #52525b;
+  --sport-strong: #09090b;
+  --sport-border: #e4e4e7;
+  --sport-tile: #f4f4f5;
+  --sport-tile-hover: #e4e4e7;
+  --sport-gap: #e4e4e7;
+  --sport-gold: #a16207;
 }
 
 :root.dark {
   --sport-flash: #fafafa;
+  --sport-bg: #0a0a0a;
+  --sport-text: #f4f4f5;
+  --sport-muted: #a1a1aa;
+  --sport-strong: #fafafa;
+  --sport-border: #27272a;
+  --sport-tile: #18181b;
+  --sport-tile-hover: #232326;
+  --sport-gap: #0a0a0a;
+  --sport-gold: #facc15;
 }
 
-/* Departure-board page: white on black in both themes. */
+/* Departure-board page: follows the theme of the site. */
 .sport-page {
   min-height: 100dvh;
-  background: #0a0a0a;
-  color: #f4f4f5;
+  background: var(--sport-bg);
+  color: var(--sport-text);
   padding: 2.5rem 1.5rem 4rem;
 }
 
@@ -83,13 +101,13 @@
 .sport-back {
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.875rem;
-  color: #a1a1aa;
+  color: var(--sport-muted);
   transition: color 150ms;
 }
 
 .sport-back:hover,
 .sport-back:focus-visible {
-  color: #fafafa;
+  color: var(--sport-strong);
 }
 
 .sport-heading {
@@ -111,26 +129,26 @@
 
 .sport-views {
   display: flex;
-  border: 1px solid #27272a;
+  border: 1px solid var(--sport-border);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.875rem;
 }
 
 .sport-view {
   padding: 0.5rem 1rem;
-  color: #a1a1aa;
+  color: var(--sport-muted);
   cursor: var(--cursor-hand) 8 1, pointer;
   transition: color 150ms, background-color 150ms;
 }
 
 .sport-view:hover {
-  color: #fafafa;
+  color: var(--sport-strong);
 }
 
 /* Same inverted look as the "Sport" button that leads here. */
 .sport-view[aria-pressed="true"] {
-  background: #fafafa;
-  color: #0a0a0a;
+  background: var(--sport-strong);
+  color: var(--sport-bg);
 }
 
 .sport-count {
@@ -161,7 +179,7 @@
   display: inline-flex;
   gap: 0.375rem;
   padding: 0.375rem 0;
-  color: #a1a1aa;
+  color: var(--sport-muted);
   letter-spacing: inherit;
   text-transform: inherit;
   cursor: var(--cursor-hand) 8 1, pointer;
@@ -175,7 +193,7 @@
 .sport-sort:hover,
 .sport-sort[data-active="true"],
 .sport-sort[data-active="true"] > span {
-  color: #fafafa;
+  color: var(--sport-strong);
   opacity: 1;
 }
 
@@ -194,15 +212,15 @@
 }
 
 .sport-tile {
-  --tile: #18181b;
+  --tile: var(--sport-tile);
   padding: 0.625rem;
   /* Two flaps with a dark gap between them. */
   background: linear-gradient(
     var(--tile) calc(50% - 0.5px),
-    #0a0a0a calc(50% - 0.5px) calc(50% + 0.5px),
+    var(--sport-gap) calc(50% - 0.5px) calc(50% + 0.5px),
     var(--tile) calc(50% + 0.5px)
   );
-  border: 1px solid #27272a;
+  border: 1px solid var(--sport-border);
   white-space: nowrap;
 }
 
@@ -214,11 +232,11 @@
 }
 
 .sport-row:hover .sport-tile {
-  --tile: #232326;
+  --tile: var(--sport-tile-hover);
 }
 
 .sport-gold {
-  color: #facc15;
+  color: var(--sport-gold);
 }
 
 /* Positioned against the row, so it covers all of its cells. */
@@ -230,7 +248,7 @@
 }
 
 .sport-row-button:focus-visible {
-  outline: 2px solid #fafafa;
+  outline: 2px solid var(--sport-strong);
   outline-offset: 2px;
 }
 
@@ -238,7 +256,7 @@
   display: block;
   margin-top: 0.25rem;
   font-size: 0.75rem;
-  color: #a1a1aa;
+  color: var(--sport-muted);
 }
 
 .sport-wide {
