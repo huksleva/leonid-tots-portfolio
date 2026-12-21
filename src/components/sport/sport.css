@@ -1,0 +1,28 @@
+/* Styles of the sport page and its circle transition. The look is provisional. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html.sport-transition::view-transition-group(root) {
+    animation: none;
+  }
+
+  /* The circle is the whole animation: no cross-fade, no blending. */
+  html.sport-transition::view-transition-old(root),
+  html.sport-transition::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html.sport-leaving::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  /* The archive previews would fly over the circle as separate layers. */
+  html.sport-transition .archive-label,
+  html.sport-transition .archive-preview {
+    view-transition-name: none !important;
+  }
+}

@@ -5,6 +5,7 @@ import AnimateOnScroll from "@/components/AnimateOnScroll";
 import ExperienceList from "@/components/portfolio/ExperienceList";
 import OlympiadList from "@/components/portfolio/OlympiadList";
 import ProjectList from "@/components/portfolio/ProjectList";
+import SportLink from "@/components/sport/SportLink";
 import { useLang } from "@/contexts/LanguageContext";
 
 const TABS = [
@@ -60,11 +61,11 @@ export default function Portfolio() {
           </h2>
         </AnimateOnScroll>
 
-        <AnimateOnScroll delay={100}>
+        <AnimateOnScroll delay={100} className="mb-8 flex flex-wrap items-center gap-3">
           <div
             role="tablist"
             aria-label={p.tabsLabel}
-            className="mb-8 flex w-full gap-1 rounded-lg border border-zinc-200 bg-zinc-100/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
+            className="flex w-full gap-1 rounded-lg border border-zinc-200 bg-zinc-100/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
           >
             {TABS.map(({ id }, index) => {
               const selected = id === active;
@@ -93,6 +94,7 @@ export default function Portfolio() {
               );
             })}
           </div>
+          <SportLink />
         </AnimateOnScroll>
 
         <div
