@@ -133,6 +133,21 @@ export const t = {
       title: "Contact",
       description: "Open to internships and junior positions. Feel free to reach out.",
     },
+    sport: {
+      title: "Sport",
+      button: "Sport →",
+      back: "← Home",
+      caption: "Sports results",
+      columns: { place: "Place", competition: "Competition", sport: "Sport", year: "Year" },
+      openScan: "Open certificate",
+      pdfFallback: "Open PDF",
+      // TODO: заменить реальными данными
+      achievements: {
+        cityChampionship: { competition: "City championship", sport: "Swimming", result: "1st place" },
+        regionalCup: { competition: "Regional cup", sport: "Athletics", result: "1st place" },
+        springTournament: { competition: "Spring tournament", sport: "Swimming", result: "2nd place" },
+      },
+    },
   },
   ru: {
     nav: {
@@ -265,6 +280,21 @@ export const t = {
     contact: {
       title: "Контакт",
       description: "Открыт к предложениям о стажировке и работе на позиции junior-разработчика. Пишите.",
+    },
+    sport: {
+      title: "Спорт",
+      button: "Спорт →",
+      back: "← На главную",
+      caption: "Спортивные результаты",
+      columns: { place: "Место", competition: "Соревнование", sport: "Вид", year: "Год" },
+      openScan: "Открыть грамоту",
+      pdfFallback: "Открыть PDF",
+      // TODO: заменить реальными данными
+      achievements: {
+        cityChampionship: { competition: "Первенство города", sport: "Плавание", result: "1 место" },
+        regionalCup: { competition: "Кубок области", sport: "Лёгкая атлетика", result: "1 место" },
+        springTournament: { competition: "Турнир «Весна»", sport: "Плавание", result: "2 место" },
+      },
     },
   },
 } as const;
