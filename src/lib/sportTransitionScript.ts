@@ -22,6 +22,10 @@ function install(
   const ACTIVE = "sport-transition";
   // Puts the old page above the new one so it can shrink away.
   const LEAVING = "sport-leaving";
+  // Fills the circle with the button's colour before the page shows (sport.css).
+  const FLASH = "sport-flash";
+  // Matches the 900 ms flash animation, with a margin.
+  const FLASH_MS = 1000;
   const isSportPage = () => /^\/sport\/?$/.test(location.pathname);
 
   addEventListener("pageswap", (event) => {
@@ -52,7 +56,12 @@ function install(
 
     const entering = record.direction === "enter";
     root.classList.add(ACTIVE);
-    if (!entering) root.classList.add(LEAVING);
+    if (entering) {
+      root.classList.add(FLASH);
+      setTimeout(() => root.classList.remove(FLASH), FLASH_MS);
+    } else {
+      root.classList.add(LEAVING);
+    }
 
     transition.ready
       .then(() => {

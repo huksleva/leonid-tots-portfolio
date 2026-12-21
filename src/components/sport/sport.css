@@ -20,11 +20,50 @@
     z-index: 1;
   }
 
+  /* Inside the circle the page first shows the button's colour, then turns black. */
+  html.sport-flash .sport-page {
+    animation: sport-flash 900ms ease-in both;
+  }
+
+  html.sport-flash .sport-inner {
+    animation: sport-content 900ms ease-out both;
+  }
+
   /* The archive previews would fly over the circle as separate layers. */
   html.sport-transition .archive-label,
   html.sport-transition .archive-preview {
     view-transition-name: none !important;
   }
+}
+
+@keyframes sport-flash {
+  0%,
+  45% {
+    background: var(--sport-flash);
+  }
+  80%,
+  100% {
+    background: #0a0a0a;
+  }
+}
+
+@keyframes sport-content {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* The colour of the "Sport" button. */
+:root {
+  --sport-flash: #18181b;
+}
+
+:root.dark {
+  --sport-flash: #fafafa;
 }
 
 /* Departure-board page: white on black in both themes. */
@@ -96,6 +135,13 @@
   );
   border: 1px solid #27272a;
   white-space: nowrap;
+}
+
+/* Real competition names are long: let them wrap instead of pushing the page sideways. */
+.sport-name {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .sport-row:hover .sport-tile {

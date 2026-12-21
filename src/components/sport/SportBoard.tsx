@@ -48,7 +48,7 @@ export default function SportBoard({ onSelect }: Props) {
                 />
                 <FlapText text={place} delay={delay} />
               </td>
-              <td className="sport-tile">
+              <td className="sport-tile sport-name">
                 <FlapText text={text.competition.toUpperCase()} delay={delay} />
                 <span className="sport-narrow">
                   <FlapText text={`${text.sport} · ${achievement.year}`.toUpperCase()} delay={delay} />
