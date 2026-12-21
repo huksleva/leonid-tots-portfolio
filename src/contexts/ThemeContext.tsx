@@ -1,6 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
+
+const STORAGE_KEY = "theme";
 
 type Theme = "dark" | "light";
 
@@ -11,20 +13,44 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "dark";
-    return document.documentElement.classList.contains("dark") ? "dark" : "light";
-  });
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+/** Same rule as the <head> script in layout.tsx: dark unless light was saved. */
+function getSnapshot(): Theme {
+  return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+}
+
+function getServerSnapshot(): Theme {
+  return "dark";
+}
+
+/**
+ * The class is set here and not in an effect: during hydration the theme is
+ * still the server's "dark", and an effect would flash it on a light page.
+ */
+function applyTheme() {
+  document.documentElement.classList.toggle("dark", getSnapshot() === "dark");
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  // The theme was changed in another tab.
+  window.addEventListener("storage", applyTheme);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) window.removeEventListener("storage", applyTheme);
+  };
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // The server (static export) always renders the dark theme; on the client React
+  // switches to the saved one right after hydration without a mismatch.
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggleTheme = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    localStorage.setItem("theme", next);
+    localStorage.setItem(STORAGE_KEY, theme === "dark" ? "light" : "dark");
+    applyTheme();
   };
 
   return (
