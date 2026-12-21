@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { allAchievements } from "../data/sport.ts";
-import { nextSort, sortAchievements, type SortState } from "./sportSort.ts";
+import { formatLocation, nextSort, sortAchievements, type SortState } from "./sportSort.ts";
 import { t } from "./translations.ts";
 
 const texts = t.ru.sport.achievements;
-const sort = (state: SortState) => sortAchievements(allAchievements, state, texts, "ru");
+const sort = (state: SortState) => sortAchievements(allAchievements, state, t.ru.sport, "ru");
 
 test("places go from first to last, rows without a place stay at the end", () => {
   const places = sort({ column: "place", descending: false }).map(({ place }) => place);
@@ -20,6 +20,25 @@ test("reversing keeps the empty values at the end", () => {
   assert.equal(years.at(-1), null);
   assert.equal(sort({ column: "year", descending: false })[0].year, 2009);
   assert.equal(sort({ column: "year", descending: false }).at(-1)?.year, null);
+});
+
+test("locations are grouped by country, rows without a city stay at the end", () => {
+  for (const descending of [false, true]) {
+    const rows = sort({ column: "location", descending });
+    const known = rows.filter(({ city }) => city !== null);
+    assert.deepEqual(rows.slice(0, known.length), known);
+    assert.equal(known[0].country, descending ? "RUS" : "EST");
+  }
+});
+
+test("a location without a city is the country code alone", () => {
+  const location = (id: string) => {
+    const row = allAchievements.find((achievement) => achievement.id === id);
+    assert.ok(row);
+    return formatLocation(row, t.ru.sport.cities);
+  };
+  assert.equal(location("tartuMill2017"), "EST Тарту");
+  assert.equal(location("ironkids30"), "EST");
 });
 
 test("equal rows keep their order and the source list is not changed", () => {

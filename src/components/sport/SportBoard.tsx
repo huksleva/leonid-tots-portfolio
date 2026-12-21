@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
-import { nextSort, sortAchievements, type SortColumn, type SortState } from "@/lib/sportSort";
+import { formatLocation, nextSort, sortAchievements, type SortColumn, type SortState } from "@/lib/sportSort";
 import FlapText from "./FlapText";
 
 type Props = {
@@ -31,9 +31,9 @@ const MEDALS = new Map([
 
 export default function SportBoard({ achievements, caption, startDelay, changed, onSelect }: Props) {
   const { tr, lang } = useLang();
-  const { columns, achievements: texts, openScan } = tr.sport;
+  const { columns, achievements: texts, cities, openScan } = tr.sport;
   const [sort, setSort] = useState<SortState | null>(null);
-  const rows = sort ? sortAchievements(achievements, sort, texts, lang) : achievements;
+  const rows = sort ? sortAchievements(achievements, sort, tr.sport, lang) : achievements;
   const quick = changed || sort !== null;
 
   const ariaSort = (column: SortColumn) => {
@@ -61,11 +61,15 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
           </th>
           <th scope="col" aria-sort={ariaSort("competition")}>
             {sortButton("competition")}
-            {/* On a phone these two columns are folded into this one. */}
+            {/* On a narrow screen these columns are folded into this one. */}
             <span className="sport-narrow-sort">
+              {sortButton("location")}
               {sortButton("sport")}
               {sortButton("year")}
             </span>
+          </th>
+          <th scope="col" className="sport-wide" aria-sort={ariaSort("location")}>
+            {sortButton("location")}
           </th>
           <th scope="col" className="sport-wide" aria-sort={ariaSort("sport")}>
             {sortButton("sport")}
@@ -83,6 +87,8 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
           const medal = achievement.place === null ? undefined : MEDALS.get(achievement.place);
           const place = String(achievement.place ?? EMPTY);
           const year = String(achievement.year ?? EMPTY);
+          const location = formatLocation(achievement, cities);
+          const summary = [location, text.sport, achievement.year].filter((part) => part !== null).join(" · ");
           return (
             // Keyed by position: on sorting the rows stay and flip to new text, like a departure board.
             <tr key={index} className="sport-row">
@@ -99,8 +105,11 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
               <td className="sport-tile sport-name">
                 <FlapText text={text.competition.toUpperCase()} delay={delay} />
                 <span className="sport-narrow">
-                  <FlapText text={(achievement.year === null ? text.sport : `${text.sport} · ${year}`).toUpperCase()} delay={delay} />
+                  <FlapText text={summary.toUpperCase()} delay={delay} />
                 </span>
+              </td>
+              <td className="sport-tile sport-wide">
+                <FlapText text={location.toUpperCase()} delay={delay} />
               </td>
               <td className="sport-tile sport-wide">
                 <FlapText text={text.sport.toUpperCase()} delay={delay} />

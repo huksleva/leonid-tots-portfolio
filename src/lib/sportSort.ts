@@ -1,9 +1,18 @@
-import type { SportAchievement, SportAchievementId } from "@/data/sport";
+import type { SportAchievement, SportAchievementId, SportCityId } from "@/data/sport";
 
-export type SortColumn = "place" | "competition" | "sport" | "year";
+export type SortColumn = "place" | "competition" | "location" | "sport" | "year";
 export type SortState = { column: SortColumn; descending: boolean };
 
-type Texts = Record<SportAchievementId, { competition: string; sport: string }>;
+type Cities = Record<SportCityId, string>;
+type Texts = {
+  achievements: Record<SportAchievementId, { competition: string; sport: string }>;
+  cities: Cities;
+};
+
+/** "EST Tartu", or the country alone when the city is unknown. */
+export function formatLocation({ country, city }: SportAchievement, cities: Cities): string {
+  return city === null ? country : `${country} ${cities[city]}`;
+}
 
 /** A click on a column: the active one flips, a new one starts with best places, A–Z or the latest year. */
 export function nextSort(current: SortState | null, column: SortColumn): SortState {
@@ -12,13 +21,13 @@ export function nextSort(current: SortState | null, column: SortColumn): SortSta
 }
 
 /**
- * Sorted copy of the list. Rows without a place or a year stay last in both
- * directions, and equal rows keep the order they had.
+ * Sorted copy of the list. Rows without a place, a city or a year stay last in
+ * both directions, and equal rows keep the order they had.
  */
 export function sortAchievements(
   achievements: SportAchievement[],
   { column, descending }: SortState,
-  texts: Texts,
+  { achievements: texts, cities }: Texts,
   lang: string,
 ): SportAchievement[] {
   const collator = new Intl.Collator(lang, { numeric: true, ignorePunctuation: true });
@@ -27,6 +36,10 @@ export function sortAchievements(
   return [...achievements].sort((a, b) => {
     if (column === "competition" || column === "sport") {
       return direction * collator.compare(texts[a.id][column], texts[b.id][column]);
+    }
+    if (column === "location") {
+      if (a.city === null || b.city === null) return Number(a.city === null) - Number(b.city === null);
+      return direction * collator.compare(formatLocation(a, cities), formatLocation(b, cities));
     }
     const x = a[column];
     const y = b[column];
