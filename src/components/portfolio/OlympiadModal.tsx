@@ -34,9 +34,9 @@ export default function OlympiadModal({ olympiad, onClose }: Props) {
     <Modal
       labelledBy={titleId}
       onClose={onClose}
-      className="flex h-[85vh] w-full flex-col overflow-hidden md:h-[70vh] md:w-[70vw] md:flex-row"
+      className="flex h-[85vh] w-full flex-col overflow-hidden md:h-[max(70vh,30rem)] md:w-[70vw] md:flex-row"
     >
-      <div className="max-h-[45%] shrink-0 overflow-y-auto border-b border-zinc-200 p-6 md:max-h-none md:w-80 md:border-r md:border-b-0 dark:border-zinc-800">
+      <div className="max-h-[60%] shrink-0 overflow-y-auto border-b border-zinc-200 p-6 md:max-h-none md:w-80 md:border-r md:border-b-0 dark:border-zinc-800">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pr-8 md:pr-0">
           <h3 id={titleId} className="font-semibold text-zinc-900 dark:text-zinc-100">
             {text.name}

@@ -21,7 +21,7 @@ export default function ProjectModal({ project, onClose }: Props) {
   return (
     <Modal labelledBy={titleId} onClose={onClose} className="w-full max-w-lg overflow-y-auto">
       {project.media && (
-        <div className="relative aspect-video w-full bg-zinc-100 dark:bg-zinc-800">
+        <div className="relative aspect-video max-h-[35vh] w-full bg-zinc-100 dark:bg-zinc-800">
           <ProjectMedia media={project.media} alt={project.name} />
         </div>
       )}
