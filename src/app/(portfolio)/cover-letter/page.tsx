@@ -46,15 +46,15 @@ export default function CoverLetterPage() {
         {/* Back link */}
         <Link
           href="/"
-          className="mb-12 inline-block font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-600 dark:hover:text-zinc-300"
+          className="mb-12 inline-block font-mono text-xs text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
         >
           {l.back}
         </Link>
 
         {/* Letter */}
-        <article className="space-y-6 text-base leading-7 text-zinc-700 dark:text-zinc-300">
+        <article className="space-y-6 text-base leading-7 text-zinc-800 dark:text-zinc-200">
           {/* Date */}
-          <p className="font-mono text-sm text-zinc-400">{l.date}</p>
+          <p className="font-mono text-sm text-zinc-600 dark:text-zinc-400">{l.date}</p>
 
           {/* Greeting */}
           <p>{l.greeting}</p>
@@ -74,11 +74,11 @@ export default function CoverLetterPage() {
 
           {/* Contacts */}
           <div className="border-t border-zinc-100 pt-6 dark:border-zinc-800">
-            <ul className="space-y-1 font-mono text-sm text-zinc-500 dark:text-zinc-400">
+            <ul className="space-y-1 font-mono text-sm text-zinc-600 dark:text-zinc-400">
               <li>
                 <a
                   href="mailto:leonid005xc@gmail.com"
-                  className="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
                 >
                   leonid005xc@gmail.com
                 </a>
@@ -88,7 +88,7 @@ export default function CoverLetterPage() {
                   href="https://t.me/pots135"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
                 >
                   t.me/pots135
                 </a>
@@ -98,7 +98,7 @@ export default function CoverLetterPage() {
                   href="https://github.com/huksleva"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
                 >
                   github.com/huksleva
                 </a>
@@ -108,7 +108,7 @@ export default function CoverLetterPage() {
                   href={l.resumeHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                  className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
                 >
                   {l.resumeLabel} ↗
                 </a>

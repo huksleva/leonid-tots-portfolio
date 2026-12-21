@@ -63,11 +63,11 @@ export default function About() {
   return (
     <section ref={section} id="about" className="px-6 py-24">
       <div className="mx-auto max-w-4xl">
-        <h2 data-reveal="" className="mb-12 text-sm font-mono tracking-widest text-zinc-500 uppercase">
+        <h2 data-reveal="" className="mb-12 text-sm font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase">
           {a.title}
         </h2>
         <div className="grid gap-12 md:grid-cols-2">
-          <div className="about-copy space-y-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <div className="about-copy space-y-4 leading-relaxed text-zinc-700 dark:text-zinc-400">
             <p><span>{a.p1}</span></p>
             <p><span>{a.p2}</span></p>
             <p><span>{a.p3}</span></p>
@@ -75,8 +75,8 @@ export default function About() {
           <div className="space-y-3">
             {facts.map(({ label, value }, i) => (
               <div key={i} data-reveal="" className="about-fact relative flex items-baseline justify-between gap-3 pb-3 motion-reduce:border-b">
-                <span className="text-sm text-zinc-500">{label}</span>
-                <span className="text-right text-sm text-zinc-700 dark:text-zinc-300">{value}</span>
+                <span className="text-sm text-zinc-600 dark:text-zinc-400">{label}</span>
+                <span className="text-right text-sm text-zinc-800 dark:text-zinc-200">{value}</span>
               </div>
             ))}
           </div>

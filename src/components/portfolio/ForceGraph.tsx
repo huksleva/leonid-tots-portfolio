@@ -168,7 +168,7 @@ export default function ForceGraph({ data, focusId, label }: Props) {
               <g
                 key={node.id}
                 transform={`translate(${x} ${y})`}
-                className={`cursor-grab transition-opacity duration-200 active:cursor-grabbing ${lit ? "opacity-100" : "opacity-35"}`}
+                className={`cursor-grab transition-opacity duration-200 active:cursor-grabbing ${lit ? "opacity-100" : "opacity-75"}`}
                 onPointerEnter={() => setHovered(node.id)}
                 onPointerLeave={() => setHovered(null)}
                 onPointerDown={(e) => {

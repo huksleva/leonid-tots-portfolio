@@ -56,7 +56,7 @@ export default function Portfolio() {
     <section id="portfolio" className="px-6 py-24">
       <div className="mx-auto max-w-4xl">
         <AnimateOnScroll>
-          <h2 className="mb-8 font-mono text-sm uppercase tracking-widest text-zinc-500">
+          <h2 className="mb-8 font-mono text-sm uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
             {p.title}
           </h2>
         </AnimateOnScroll>
@@ -86,7 +86,7 @@ export default function Portfolio() {
                   className={`flex-1 whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors sm:flex-none sm:px-4 ${
                     selected
                       ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100"
-                      : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                   }`}
                 >
                   {p.tabs[id]}

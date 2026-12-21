@@ -221,15 +221,15 @@ export default function NotFound() {
             <p className="glitch-num select-none text-[clamp(5rem,18vw,9rem)] font-bold leading-none text-emerald-500">
               404
             </p>
-            <p className="mt-3 text-xs text-slate-600">
+            <p className="mt-3 text-xs text-slate-400">
               bash: cd:{" "}
-              <span className="text-slate-500">{pathname}</span>: No such file
+              <span className="text-slate-400">{pathname}</span>: No such file
               or directory
             </p>
           </div>
 
           {/* intro */}
-          <div className="mb-2 border-t border-slate-800 pt-4 text-slate-600">
+          <div className="mb-2 border-t border-slate-800 pt-4 text-slate-400">
             <p>
               You wandered into the void. Type{" "}
               <span className="text-emerald-500">&apos;help&apos;</span> or{" "}
@@ -244,11 +244,11 @@ export default function NotFound() {
               <div key={i} className="fade-line space-y-0.5">
                 <p>
                   <span className="text-emerald-500">/dev/null</span>
-                  <span className="text-slate-600"> $ </span>
+                  <span className="text-slate-400"> $ </span>
                   <span className="text-slate-100">{entry.cmd}</span>
                 </p>
                 {entry.output.map((line, j) => (
-                  <p key={j} className="whitespace-pre text-slate-500">
+                  <p key={j} className="whitespace-pre text-slate-400">
                     {line === "" ? " " : line}
                   </p>
                 ))}
@@ -259,7 +259,7 @@ export default function NotFound() {
             {ready && (
               <div className="flex items-center">
                 <span className="shrink-0 text-emerald-500">/dev/null</span>
-                <span className="shrink-0 text-slate-600">&nbsp;$&nbsp;</span>
+                <span className="shrink-0 text-slate-400">&nbsp;$&nbsp;</span>
                 <span className="relative text-slate-100">
                   {input}
                   <span className="blink-cursor text-emerald-400">█</span>

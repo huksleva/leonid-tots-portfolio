@@ -34,7 +34,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           {project.featured && <FeaturedBadge>{p.badge}</FeaturedBadge>}
         </div>
 
-        <p className="mt-3 mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 mb-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-400">
           {p.projects[project.id]}
         </p>
 

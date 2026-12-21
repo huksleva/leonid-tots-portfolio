@@ -21,7 +21,7 @@ export default function ProjectArchive() {
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/#project-archive-link"
-          className="group inline-flex items-center gap-2 rounded-sm font-mono text-xs text-zinc-600 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400 dark:hover:text-zinc-100"
+          className="group inline-flex items-center gap-2 rounded-sm font-mono text-xs text-zinc-700 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-zinc-400 dark:hover:text-zinc-100"
         >
           <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-x-1">←</span>
           {projectArchive.back}
@@ -46,9 +46,9 @@ export default function ProjectArchive() {
               <div className="min-w-0">
                 <h2 id={`archive-project-${project.id}`} translate="no" className="font-semibold">
                   {project.name}
-                  <span aria-hidden="true" className="ml-2 inline-block text-zinc-500 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 dark:text-zinc-400">›</span>
+                  <span aria-hidden="true" className="ml-2 inline-block text-zinc-600 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 dark:text-zinc-400">›</span>
                 </h2>
-                <p className="mt-1.5 line-clamp-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-1.5 line-clamp-2 max-w-2xl text-sm leading-relaxed text-zinc-700 dark:text-zinc-400">
                   {projects[project.id]}
                 </p>
               </div>

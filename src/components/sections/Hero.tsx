@@ -17,7 +17,7 @@ export default function Hero() {
       className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center px-6 text-center"
     >
       <p
-        className="mb-3 font-mono text-sm tracking-widest text-zinc-500 dark:text-zinc-400 uppercase"
+        className="mb-3 font-mono text-sm tracking-widest text-zinc-600 dark:text-zinc-400 uppercase"
         style={{ animation: "fadeIn 0.6s ease both" }}
       >
         {tr.hero.greeting}
@@ -29,13 +29,13 @@ export default function Hero() {
         {tr.hero.name}
       </h1>
       <h2
-        className="mb-6 text-xl font-medium text-zinc-600 dark:text-zinc-400 sm:text-2xl"
+        className="mb-6 text-xl font-medium text-zinc-700 dark:text-zinc-400 sm:text-2xl"
         style={{ animation: "fadeUp 0.6s ease 0.3s both" }}
       >
         {tr.hero.role}
       </h2>
       <p
-        className="max-w-xl text-base leading-relaxed text-zinc-500 dark:text-zinc-400"
+        className="max-w-xl text-base leading-relaxed text-zinc-700 dark:text-zinc-400"
         style={{ animation: "fadeUp 0.6s ease 0.45s both" }}
       >
         {tr.hero.description}
@@ -52,7 +52,7 @@ export default function Hero() {
         </a>
         <a
           href="#contacts"
-          className="w-48 rounded-lg border border-zinc-300 px-5 py-2.5 text-center text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100 sm:w-auto"
+          className="w-48 rounded-lg border border-zinc-300 px-5 py-2.5 text-center text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:text-zinc-100 sm:w-auto"
         >
           {tr.hero.ctaSecondary}
         </a>
@@ -60,10 +60,10 @@ export default function Hero() {
           href={CV_URLS[lang]}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-48 items-center justify-center gap-2 rounded-lg border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100 sm:w-auto"
+          className="inline-flex w-48 items-center justify-center gap-2 rounded-lg border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:text-zinc-100 sm:w-auto"
         >
           {tr.hero.ctaCV}
-          <span className="text-zinc-400 dark:text-zinc-500">↗</span>
+          <span className="text-zinc-600 dark:text-zinc-400">↗</span>
         </a>
       </div>
       <IntroPreview />

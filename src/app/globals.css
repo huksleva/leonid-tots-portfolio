@@ -59,17 +59,18 @@
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    transparent 30%,
+    transparent 42%,
     rgba(255, 255, 255, 0.55) 50%,
-    transparent 70%
+    transparent 58%
   );
-  background-size: 200% 100%;
-  background-position: 200% 0;
+  /* Three cards wide with the shine in the middle one: at rest it is off the card, not over its text. */
+  background-size: 300% 100%;
+  background-position: 100% 0;
   transition: background-position 0.55s ease;
 }
 
 .shimmer-card:hover::after {
-  background-position: -100% 0;
+  background-position: 0 0;
 }
 
 .dark .shimmer-card::after {

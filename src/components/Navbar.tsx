@@ -86,7 +86,7 @@ export default function Navbar() {
                     className={`text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:rounded ${
                       isActive
                         ? "text-zinc-900 dark:text-zinc-100"
-                        : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                        : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                     }`}
                   >
                     {label}
@@ -97,7 +97,7 @@ export default function Navbar() {
           </ul>
           <Link
             href="/lab"
-            className="hidden font-mono text-xs text-zinc-500 transition-colors hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 sm:block"
+            className="hidden font-mono text-xs text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 sm:block"
           >
             / lab
           </Link>
@@ -105,7 +105,7 @@ export default function Navbar() {
             <button
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              className="flex items-center justify-center rounded-md border border-zinc-300 p-1.5 text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-700 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-200"
+              className="flex items-center justify-center rounded-md border border-zinc-300 p-1.5 text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
             >
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -113,7 +113,7 @@ export default function Navbar() {
               onClick={toggle}
               suppressHydrationWarning
               aria-label={lang === "en" ? "Switch to Russian" : "Switch to English"}
-              className="rounded-md border border-zinc-300 px-2.5 py-1 text-xs font-mono text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-700 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-200"
+              className="rounded-md border border-zinc-300 px-2.5 py-1 text-xs font-mono text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
             >
               {lang === "en" ? "RU" : "EN"}
             </button>

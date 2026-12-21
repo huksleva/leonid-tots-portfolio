@@ -26,7 +26,7 @@ export default function ScanModal({ achievement, onClose }: Props) {
         <h2 id={titleId} className="text-zinc-900 dark:text-zinc-100">
           {title}
         </h2>
-        <p className="mt-1 text-zinc-500 dark:text-zinc-400">{text.detail}</p>
+        <p className="mt-1 text-zinc-600 dark:text-zinc-400">{text.detail}</p>
       </div>
       <div className="min-h-0 flex-1 bg-zinc-100 p-3 dark:bg-zinc-950">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export serves scans as they are. */}

@@ -9,7 +9,7 @@ import useSectionReveal from "./useSectionReveal";
 const CHIP_COMFORTABLE =
   "rounded-md bg-zinc-100 px-3 py-1 text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200";
 const CHIP_LEARNING =
-  "rounded-md border border-zinc-300 px-3 py-1 text-sm text-zinc-500 dark:border-zinc-700 dark:text-zinc-500";
+  "rounded-md border border-zinc-300 px-3 py-1 text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400";
 
 export default function Skills() {
   const { tr, lang } = useLang();
@@ -23,14 +23,14 @@ export default function Skills() {
       <div className="mx-auto max-w-4xl">
         <AnimateOnScroll>
           <div className="mb-12 flex items-baseline justify-between">
-            <h2 className="text-sm font-mono tracking-widest text-zinc-500 uppercase">{s.title}</h2>
-            <div className="flex items-center gap-4 text-xs text-zinc-400 dark:text-zinc-600">
+            <h2 className="text-sm font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase">{s.title}</h2>
+            <div className="flex items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2 w-2 rounded-full bg-zinc-700 dark:bg-zinc-300" />
                 {s.comfortable}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2 w-2 rounded-full border border-zinc-400 dark:border-zinc-600" />
+                <span className="inline-block h-2 w-2 rounded-full border border-zinc-500" />
                 {s.learning}
               </span>
             </div>
@@ -39,7 +39,7 @@ export default function Skills() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map(({ id, skills }) => (
             <div key={id}>
-              <h3 data-reveal="" className="mb-3 text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+              <h3 data-reveal="" className="mb-3 text-xs text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
                 {s.groups[id]}
               </h3>
               <ul className="flex flex-wrap gap-2">
@@ -49,7 +49,7 @@ export default function Skills() {
                     <li key={"nameKey" in skill ? skill.nameKey : name} data-reveal="" className={skill.learning ? CHIP_LEARNING : CHIP_COMFORTABLE}>
                       {name}
                       {skill.months !== undefined && (
-                        <span className="text-zinc-500 dark:text-zinc-400">
+                        <span className="text-zinc-600 dark:text-zinc-400">
                           {` · ${formatDuration(skill.months, lang)}`}
                         </span>
                       )}

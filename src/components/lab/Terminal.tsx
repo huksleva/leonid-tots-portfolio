@@ -127,13 +127,13 @@ function TerminalScreen({ data, index }: { data: ScreenData; index: number }) {
       className="flex h-screen w-full flex-col justify-center px-8"
     >
       <div className="mx-auto w-full max-w-2xl font-mono text-sm leading-6">
-        <p className="mb-6 text-xs text-slate-700">
+        <p className="mb-6 text-xs text-slate-400">
           {String(index + 1).padStart(2, "0")} / {String(SCREENS.length).padStart(2, "0")}
         </p>
 
         <p className="mb-1">
           <span className="text-emerald-500">{data.dir}</span>
-          <span className="text-slate-600"> $ </span>
+          <span className="text-slate-400"> $ </span>
           <span className="text-slate-100">{displayedCmd}</span>
           {active && !cmdDone && (
             <span className="animate-blink text-emerald-500">█</span>
@@ -144,7 +144,7 @@ function TerminalScreen({ data, index }: { data: ScreenData; index: number }) {
           data.output.map((line, i) => (
             <p
               key={i}
-              className="whitespace-pre text-slate-500"
+              className="whitespace-pre text-slate-400"
               style={{
                 opacity: 0,
                 animation: "fadeIn 0.35s ease forwards",
@@ -165,7 +165,7 @@ function TerminalScreen({ data, index }: { data: ScreenData; index: number }) {
             }}
           >
             <span className="text-emerald-500">{data.dir}</span>
-            <span className="text-slate-600"> $ </span>
+            <span className="text-slate-400"> $ </span>
             <span className="animate-blink text-emerald-500">█</span>
           </p>
         )}
@@ -187,7 +187,7 @@ export default function Terminal() {
     <>
       <Link
         href="/"
-        className="fixed left-8 top-8 z-20 font-mono text-xs text-slate-700 transition-colors hover:text-slate-400"
+        className="fixed left-8 top-8 z-20 font-mono text-xs text-slate-400 transition-colors hover:text-slate-100"
       >
         ← portfolio
       </Link>
@@ -207,13 +207,13 @@ export default function Terminal() {
           <div className="text-center font-mono">
             <p className="text-sm">
               <span className="text-emerald-500">~</span>
-              <span className="text-slate-600"> $ </span>
+              <span className="text-slate-400"> $ </span>
               <span className="animate-blink text-emerald-500">█</span>
             </p>
-            <p className="mt-8 text-xs text-slate-700">end of session</p>
+            <p className="mt-8 text-xs text-slate-400">end of session</p>
             <Link
               href="/"
-              className="mt-3 block text-sm text-emerald-700 transition-colors hover:text-emerald-500"
+              className="mt-3 block text-sm text-emerald-500 transition-colors hover:text-emerald-300"
             >
               ← back to portfolio
             </Link>
