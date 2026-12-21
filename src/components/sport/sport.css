@@ -119,7 +119,7 @@
 .sport-view {
   padding: 0.5rem 1rem;
   color: #a1a1aa;
-  cursor: pointer;
+  cursor: var(--cursor-hand) 8 1, pointer;
   transition: color 150ms, background-color 150ms;
 }
 
@@ -164,7 +164,7 @@
   color: #a1a1aa;
   letter-spacing: inherit;
   text-transform: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-hand) 8 1, pointer;
   transition: color 150ms;
 }
 
@@ -190,7 +190,7 @@
 
 .sport-row {
   position: relative;
-  cursor: pointer;
+  cursor: var(--cursor-hand) 8 1, pointer;
 }
 
 .sport-tile {
@@ -226,7 +226,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  cursor: pointer;
+  cursor: var(--cursor-hand) 8 1, pointer;
 }
 
 .sport-row-button:focus-visible {
