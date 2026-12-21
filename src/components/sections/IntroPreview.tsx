@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import { INTRO_PENDING_CLASS } from "@/lib/introGate";
 
 const variants = {
   type: "1 · Типографика",
@@ -16,7 +17,12 @@ export default function IntroPreview() {
       ? new URLSearchParams(location.search).get("intro")
       : null;
     const preview = variant === "type" || variant === "cinema";
-    if (!preview && (location.hash || window.scrollY > 20)) return;
+    const root = document.documentElement;
+    // The head script hid the hero before the first paint. Animations below
+    // start in this same layout effect, so the hero never shows unanimated.
+    const pending = root.classList.contains(INTRO_PENDING_CLASS);
+    root.classList.remove(INTRO_PENDING_CLASS);
+    if (!preview && (!pending || window.scrollY > 20)) return;
     const hero = document.querySelector<HTMLElement>("#hero");
     const header = document.querySelector("body > header");
     if (!hero || !header) return;

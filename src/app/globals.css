@@ -30,6 +30,13 @@
   }
 }
 
+/* Set by introGateScript until IntroPreview starts the intro. */
+.intro-pending #hero > *,
+.intro-pending body > header {
+  opacity: 0;
+  animation: none !important;
+}
+
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }
