@@ -37,7 +37,7 @@ No UI libraries. No animation libraries. Everything is built from scratch.
 - "Projects / Competitions / Work experience" tabs following the ARIA tabs pattern: `role="tablist"`, `aria-selected`, roving `tabIndex`, ←/→ arrows, Home/End
 - Data (projects, competitions, experience, skills) is separated from components — `src/data/`; bilingual texts live in `translations.ts`
 - AI tool experience is formatted per language rules via `Intl.PluralRules` ("1.5 yrs" / «1,5 года»)
-- Competition certificates are stored in `public/certificates/`
+- Competition and course certificates are stored in `public/certificates/`
 - An olympiad card opens a dialog covering 70% of the screen with a live link graph: olympiads and projects connected through shared technologies, the opened olympiad in the centre. The layout is a hand-written force simulation (`lib/forceLayout.ts`: node repulsion, link springs, cooling), no d3; nodes can be dragged, hovering highlights neighbours; with `prefers-reduced-motion` the graph is laid out at once without animation
 - Modal preview: animations are MP4 instead of GIF (3–17× smaller), a first-frame poster shows instantly
 - Posters and images are cached while the page is idle (`requestIdleCallback`), so the modal opens without waiting
@@ -94,6 +94,7 @@ src/
 │   │   ├── Hero.tsx            # Name, role, CTA buttons, language-aware CV
 │   │   ├── About.tsx
 │   │   ├── Skills.tsx
+│   │   ├── Courses.tsx         # Courses block of the skills section
 │   │   ├── Portfolio.tsx       # Tabbed section: projects / competitions / experience
 │   │   └── Contact.tsx         # Contact cards
 │   ├── portfolio/              # Tab contents and shared pieces
@@ -115,6 +116,7 @@ src/
 ├── hooks/
 │   └── usePreloadPreviews.ts   # Background preloading of project previews
 ├── data/
+│   ├── courses.ts              # Finished courses and certificates
 │   ├── portfolio.ts            # Projects, competitions, experience: links, tags, media
 │   └── skills.ts               # Skill groups, AI tool experience
 ├── contexts/
@@ -134,7 +136,7 @@ src/
 ```
 public/
 ├── cv/                         # PDF resumes (RU / EN)
-├── certificates/               # Competition certificates
+├── certificates/               # Competition and course certificates
 └── projects/
     ├── tramplin.mp4 / .webp    # AI career platform video preview + poster
     ├── epidemic.mp4 / .webp    # Disease spread simulation video preview + poster

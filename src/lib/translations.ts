@@ -50,6 +50,21 @@ export const t = {
         algorithms: "Algorithms & data structures",
         numericalMethods: "Numerical methods",
       },
+      courses: {
+        title: "Courses",
+        items: {
+          polytechCpp2021: {
+            name: "Structured Programming in C/C++",
+            meta: "Peter the Great Polytechnic University · 2021 · 78 hours",
+            result: "Grade: excellent",
+          },
+          stepikPython2022: {
+            name: "Python Generation: a course for beginners",
+            meta: "Stepik · 2022",
+            result: "100%, with distinction",
+          },
+        },
+      },
     },
     portfolio: {
       title: "Portfolio",
@@ -253,6 +268,21 @@ export const t = {
       names: {
         algorithms: "Алгоритмы и структуры данных",
         numericalMethods: "Численные методы",
+      },
+      courses: {
+        title: "Курсы",
+        items: {
+          polytechCpp2021: {
+            name: "Структурное программирование на C/C++",
+            meta: "Политех Петра Великого · 2021 · 78 часов",
+            result: "Оценка: отлично",
+          },
+          stepikPython2022: {
+            name: "«Поколение Python»: курс для начинающих",
+            meta: "Stepik · 2022",
+            result: "100%, с отличием",
+          },
+        },
       },
     },
     portfolio: {
