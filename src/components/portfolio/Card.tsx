@@ -8,7 +8,7 @@ type Props = {
 };
 
 const CLASSES =
-  "shimmer-card card-glow rounded-xl border border-zinc-200 bg-zinc-50/80 p-6 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700";
+  "shimmer-card card-glow rounded-xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700";
 
 function trackCursor(e: MouseEvent<HTMLElement>) {
   const rect = e.currentTarget.getBoundingClientRect();

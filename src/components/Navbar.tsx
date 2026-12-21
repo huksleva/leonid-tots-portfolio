@@ -64,7 +64,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="site-header fixed top-0 z-50 w-full border-b border-zinc-200/60 bg-white/80 backdrop-blur-sm dark:border-zinc-800/60 dark:bg-zinc-950/80">
+    <header className="site-header fixed top-0 z-50 w-full border-b border-zinc-200/60 bg-page/80 backdrop-blur-sm dark:border-zinc-800/60">
       <nav aria-label="Main navigation" className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
         <a
           href="#hero"

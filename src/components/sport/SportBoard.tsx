@@ -23,6 +23,12 @@ const LAST_STAGGERED_ROW = 10;
 // Shown where the certificate has no place or no year.
 const EMPTY = "—";
 
+const MEDALS = new Map([
+  [1, "gold"],
+  [2, "silver"],
+  [3, "bronze"],
+]);
+
 export default function SportBoard({ achievements, caption, startDelay, changed, onSelect }: Props) {
   const { tr, lang } = useLang();
   const { columns, achievements: texts, openScan } = tr.sport;
@@ -74,12 +80,13 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
           const text = texts[achievement.id];
           const step = Math.min(index, LAST_STAGGERED_ROW);
           const delay = quick ? step * CHANGED_ROW_STAGGER : startDelay + step * ROW_STAGGER;
+          const medal = achievement.place === null ? undefined : MEDALS.get(achievement.place);
           const place = String(achievement.place ?? EMPTY);
           const year = String(achievement.year ?? EMPTY);
           return (
             // Keyed by position: on sorting the rows stay and flip to new text, like a departure board.
             <tr key={index} className="sport-row">
-              <td className={achievement.place === 1 ? "sport-tile sport-gold" : "sport-tile"}>
+              <td className={`sport-tile sport-place${medal ? " sport-medal" : ""}`} data-medal={medal}>
                 {/* Stretched over the whole row, so the row opens the certificate. */}
                 <button
                   type="button"

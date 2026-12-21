@@ -7,7 +7,7 @@ import { formatDuration } from "@/lib/duration";
 import useSectionReveal from "./useSectionReveal";
 
 const CHIP_COMFORTABLE =
-  "rounded-md bg-zinc-100 px-3 py-1 text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200";
+  "rounded-md border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200";
 const CHIP_LEARNING =
   "rounded-md border border-zinc-300 px-3 py-1 text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400";
 

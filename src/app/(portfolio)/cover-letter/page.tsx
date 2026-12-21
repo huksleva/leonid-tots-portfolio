@@ -73,7 +73,7 @@ export default function CoverLetterPage() {
           </div>
 
           {/* Contacts */}
-          <div className="border-t border-zinc-100 pt-6 dark:border-zinc-800">
+          <div className="border-t border-zinc-200 pt-6 dark:border-zinc-800">
             <ul className="space-y-1 font-mono text-sm text-zinc-600 dark:text-zinc-400">
               <li>
                 <a

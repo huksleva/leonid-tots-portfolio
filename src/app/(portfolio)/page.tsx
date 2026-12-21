@@ -15,7 +15,7 @@ export default function Home() {
         <Portfolio />
         <Contact />
       </main>
-      <footer className="border-t border-zinc-100 px-6 py-8 dark:border-zinc-900">
+      <footer className="border-t border-zinc-200 px-6 py-8 dark:border-zinc-900">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
           <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">© 2026 Leonid Tots</span>
           <div className="flex gap-6">

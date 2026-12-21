@@ -103,7 +103,7 @@ export default function RootLayout({
       <script dangerouslySetInnerHTML={{ __html: sportTransitionScript }} />
       <script dangerouslySetInnerHTML={{ __html: introGateScript }} />
     </head>
-    <body className="min-h-full flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <body className="min-h-full flex flex-col bg-page text-zinc-900 dark:text-zinc-100">
     <LanguageProvider>
       <ThemeProvider>
         <script

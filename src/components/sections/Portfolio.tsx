@@ -65,7 +65,7 @@ export default function Portfolio() {
           <div
             role="tablist"
             aria-label={p.tabsLabel}
-            className="flex w-full gap-1 rounded-lg border border-zinc-200 bg-zinc-100/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
+            className="flex w-full gap-1 rounded-lg border border-zinc-300/70 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
           >
             {TABS.map(({ id }, index) => {
               const selected = id === active;

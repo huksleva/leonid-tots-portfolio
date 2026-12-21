@@ -61,28 +61,25 @@
 /* --sport-flash is the colour of the "Sport" button, the rest is the page itself. */
 :root {
   --sport-flash: #18181b;
-  --sport-bg: #ffffff;
+  --sport-bg: var(--page);
   --sport-text: #18181b;
   --sport-muted: #52525b;
   --sport-strong: #09090b;
-  --sport-border: #e4e4e7;
-  --sport-tile: #f4f4f5;
-  --sport-tile-hover: #e4e4e7;
-  --sport-gap: #e4e4e7;
-  --sport-gold: #8a5a00;
+  --sport-border: #d9dedc;
+  --sport-tile: #ffffff;
+  --sport-tile-low: #f8faf9;
+  --sport-tile-hover: #e8eeeb;
 }
 
 :root.dark {
   --sport-flash: #fafafa;
-  --sport-bg: #0a0a0a;
   --sport-text: #f4f4f5;
   --sport-muted: #a1a1aa;
   --sport-strong: #fafafa;
   --sport-border: #27272a;
-  --sport-tile: #18181b;
-  --sport-tile-hover: #232326;
-  --sport-gap: #0a0a0a;
-  --sport-gold: #facc15;
+  --sport-tile: #1c1c1f;
+  --sport-tile-low: #161618;
+  --sport-tile-hover: #29292d;
 }
 
 /* Departure-board page: follows the theme of the site. */
@@ -211,14 +208,9 @@
 }
 
 .sport-tile {
-  --tile: var(--sport-tile);
   padding: 0.625rem;
-  /* Two flaps with a dark gap between them. */
-  background: linear-gradient(
-    var(--tile) calc(50% - 0.5px),
-    var(--sport-gap) calc(50% - 0.5px) calc(50% + 0.5px),
-    var(--tile) calc(50% + 0.5px)
-  );
+  /* Two flaps told apart by shade: a line between them would strike the text through. */
+  background: linear-gradient(var(--sport-tile) 50%, var(--sport-tile-low) 50%);
   border: 1px solid var(--sport-border);
   white-space: nowrap;
 }
@@ -230,13 +222,54 @@
   overflow-wrap: anywhere;
 }
 
-.sport-row:hover .sport-tile {
-  --tile: var(--sport-tile-hover);
+.sport-row:hover .sport-tile:not(.sport-medal) {
+  background: var(--sport-tile-hover);
 }
 
-.sport-gold {
-  color: var(--sport-gold);
-  font-weight: 700;
+.sport-place {
+  text-align: center;
+}
+
+/* Prize places are metal plates, the same in both themes. The text on them is always dark. */
+.sport-row .sport-medal {
+  border-color: var(--metal-edge);
+  /* From the top: a shine parked outside the plate, the two flaps, the metal. */
+  background:
+    linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 0.8) 50%, transparent 58%) 100% 0 / 300% 100%,
+    linear-gradient(rgb(255 255 255 / 0.22) 50%, transparent 50%),
+    var(--metal);
+  color: var(--metal-text);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sport-medal[data-medal="gold"] {
+  --metal: linear-gradient(135deg, #ffe985, #ffd21f 45%, #f5b800 75%, #ffdf5c);
+  --metal-edge: #e3a900;
+  --metal-text: #3d2e00;
+}
+
+.sport-medal[data-medal="silver"] {
+  --metal: linear-gradient(135deg, #f4f7fa, #cbd3dc 45%, #a9b4c0 75%, #dde3e9);
+  --metal-edge: #98a4b1;
+  --metal-text: #1f2937;
+}
+
+.sport-medal[data-medal="bronze"] {
+  --metal: linear-gradient(135deg, #f3c7a3, #d99460 45%, #c67c46 75%, #e5ab7e);
+  --metal-edge: #b56c38;
+  --metal-text: #371a06;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sport-row .sport-medal {
+    transition: background-position 600ms ease;
+  }
+
+  .sport-row:hover .sport-medal {
+    background-position: 0 0, 0 0, 0 0;
+  }
 }
 
 /* Positioned against the row, so it covers all of its cells. */

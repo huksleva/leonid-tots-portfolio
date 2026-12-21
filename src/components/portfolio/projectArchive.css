@@ -1,7 +1,7 @@
 @reference "../../app/globals.css";
 
 .project-archive-trigger {
-  @apply flex items-center gap-4 rounded-xl border border-zinc-200 px-4 py-3 font-medium hover:bg-zinc-50 sm:gap-6 sm:px-6 dark:border-zinc-800 dark:hover:bg-zinc-900;
+  @apply flex items-center gap-4 rounded-xl border border-zinc-200 bg-white px-4 py-3 font-medium hover:bg-zinc-50 sm:gap-6 sm:px-6 dark:border-zinc-800 dark:bg-transparent dark:hover:bg-zinc-900;
 }
 
 .archive-label {

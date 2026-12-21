@@ -34,7 +34,7 @@ export default function ProjectArchive() {
           {projectCatalog.map((project, index) => (
             <li
               key={project.id}
-              className="group relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 px-2 py-5 transition-colors focus-within:bg-zinc-100/70 hover:bg-zinc-100/70 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-start sm:gap-x-5 sm:px-3 dark:focus-within:bg-zinc-900/70 dark:hover:bg-zinc-900/70"
+              className="group relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 px-2 py-5 transition-colors focus-within:bg-white hover:bg-white sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-start sm:gap-x-5 sm:px-3 dark:focus-within:bg-zinc-900/70 dark:hover:bg-zinc-900/70"
             >
               {project.media ? (
                 <ArchivePreview project={project} index={index} />
