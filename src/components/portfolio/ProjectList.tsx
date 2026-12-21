@@ -1,28 +1,27 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { projectCatalog, projects, type Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
-import { usePrefetchOnApproach } from "@/hooks/usePrefetchOnApproach";
 import { usePreloadPreviews } from "@/hooks/usePreloadPreviews";
+import { projectPreview } from "@/lib/archive";
+import ArchiveLink from "./ArchiveLink";
 import Card from "./Card";
 import ExternalLinks from "./ExternalLinks";
 import FeaturedBadge from "./FeaturedBadge";
 import ProjectModal from "./ProjectModal";
 import TagList from "./TagList";
-import "./projectArchive.css";
-import ArchivePreview, { STACK_SIZE } from "./ArchivePreview";
+
+const previews = projectCatalog.map(projectPreview);
 
 export default function ProjectList() {
   const { tr } = useLang();
   const p = tr.portfolio;
   const [selected, setSelected] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
-  const archiveLink = useRef<HTMLAnchorElement>(null);
 
   usePreloadPreviews();
-  usePrefetchOnApproach(archiveLink);
 
   return (
     <>
@@ -48,24 +47,7 @@ export default function ProjectList() {
         ))}
       </div>
 
-      {projectCatalog.length > projects.length && (
-        <AnimateOnScroll className="mt-6">
-          <a
-            id="project-archive-link"
-            ref={archiveLink}
-            href="/all-projects"
-            className="project-archive-cover project-archive-trigger scroll-mt-[52vh] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500"
-          >
-            <span className="archive-stack" aria-hidden="true">
-              {projectCatalog.slice(0, STACK_SIZE).map((project, index) => (
-                <ArchivePreview key={project.id} project={project} index={index} />
-              ))}
-            </span>
-            <span className="archive-label">{p.projectArchive.title} ({projectCatalog.length})</span>
-            <span aria-hidden="true" className="ml-auto">→</span>
-          </a>
-        </AnimateOnScroll>
-      )}
+      <ArchiveLink tab="projects" previews={previews} />
 
       {selected && <ProjectModal project={selected} onClose={close} />}
     </>

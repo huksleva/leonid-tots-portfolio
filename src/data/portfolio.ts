@@ -2,6 +2,8 @@ import type { t } from "@/lib/translations";
 
 type PortfolioTexts = (typeof t)["en"]["portfolio"];
 
+export type PortfolioTab = keyof PortfolioTexts["tabs"];
+
 export type LinkKind = keyof PortfolioTexts["links"];
 
 export type ExternalLink = {
@@ -31,6 +33,8 @@ export type Olympiad = {
   tags: string[];
   links: ExternalLink[];
   prize?: boolean;
+  /** Fragment of the certificate for the full list, 10:7. */
+  preview?: string;
 };
 
 export type ExperienceId = keyof PortfolioTexts["experience"];
@@ -139,6 +143,7 @@ export const projects = projectCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
 export const olympiadCatalog: Olympiad[] = [
   {
     id: "itPlanet2026",
+    preview: "/olympiads/it-planet-2026.webp",
     tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
     links: [
       { kind: "certificate", href: "/certificates/it-planet-2026.pdf" },
@@ -149,27 +154,32 @@ export const olympiadCatalog: Olympiad[] = [
   },
   {
     id: "yandexInformatics2022",
+    preview: "/olympiads/yandex-informatics-2022.webp",
     tags: ["Computer Science"],
     links: [{ kind: "certificate", href: "/certificates/yandex-informatics-2022.pdf" }],
     prize: true,
   },
   {
     id: "ctfCup2026",
+    preview: "/olympiads/ctf-cup-2026.webp",
     tags: ["CTF", "InfoSec"],
     links: [{ kind: "certificate", href: "/certificates/ctf-cup-2026.pdf" }],
   },
   {
     id: "neuroContentCup",
+    preview: "/olympiads/neurocontent-cup-2026.webp",
     tags: ["AI"],
     links: [{ kind: "certificate", href: "/certificates/neurocontent-cup-2026.pdf" }],
   },
   {
     id: "aiHorizons2026",
+    preview: "/olympiads/ai-horizons-2026.webp",
     tags: ["AI Agents", "Python", "FastAPI"],
     links: [{ kind: "certificate", href: "/certificates/ai-horizons-2026.pdf" }],
   },
   {
     id: "aliceHackathon2022",
+    preview: "/olympiads/alice-hackathon-2022.webp",
     tags: ["Yandex Alice", "Computer Science"],
     links: [{ kind: "certificate", href: "/certificates/alice-hackathon-2022.pdf" }],
   },
@@ -182,7 +192,7 @@ export const olympiadCatalog: Olympiad[] = [
 
 export const olympiads = olympiadCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
 
-const experienceCatalog: Experience[] = [
+export const experienceCatalog: Experience[] = [
   {
     id: "freelance",
     tags: [],
@@ -191,6 +201,12 @@ const experienceCatalog: Experience[] = [
 ];
 
 export const experience = experienceCatalog.slice(0, PORTFOLIO_CARD_LIMIT);
+
+/** Every entry of each tab; the home page shows the first PORTFOLIO_CARD_LIMIT of them. */
+export const catalogs = { projects: projectCatalog, olympiads: olympiadCatalog, experience: experienceCatalog };
+
+/** Whether some entries of the tab are left out of the home page and need a page of their own. */
+export const hasArchive = (tab: PortfolioTab) => catalogs[tab].length > PORTFOLIO_CARD_LIMIT;
 
 /** Small files the modal shows first: images and video posters. */
 export const previewUrls: string[] = projects.flatMap(({ media }) => {

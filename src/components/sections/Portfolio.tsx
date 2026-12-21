@@ -1,39 +1,41 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import ExperienceList from "@/components/portfolio/ExperienceList";
 import OlympiadList from "@/components/portfolio/OlympiadList";
 import ProjectList from "@/components/portfolio/ProjectList";
 import SportLink from "@/components/sport/SportLink";
 import { useLang } from "@/contexts/LanguageContext";
+import type { PortfolioTab } from "@/data/portfolio";
+import { PORTFOLIO_TABS, tabFromHash } from "@/lib/archive";
 
-const TABS = [
-  { id: "projects", Panel: ProjectList },
-  { id: "olympiads", Panel: OlympiadList },
-  { id: "experience", Panel: ExperienceList },
-] as const;
+const PANELS = { projects: ProjectList, olympiads: OlympiadList, experience: ExperienceList };
 
-type TabId = (typeof TABS)[number]["id"];
+const neverChanges = () => () => {};
 
-const tabId = (id: TabId) => `portfolio-tab-${id}`;
-const panelId = (id: TabId) => `portfolio-panel-${id}`;
+const tabId = (id: PortfolioTab) => `portfolio-tab-${id}`;
+const panelId = (id: PortfolioTab) => `portfolio-panel-${id}`;
 
 export default function Portfolio() {
   const { tr } = useLang();
   const p = tr.portfolio;
-  const [active, setActive] = useState<TabId>("projects");
+  // Unknown on the server: the address of a visitor returning from a full list picks the tab.
+  const [picked, setPicked] = useState<PortfolioTab | null>(null);
+  const hydrated = useSyncExternalStore(neverChanges, () => true, () => false);
+  if (hydrated && picked === null) setPicked(tabFromHash(location.hash) ?? "projects");
+  const active = picked ?? "projects";
   // Fade only panels the visitor switched to, not the one rendered on load.
   const [switched, setSwitched] = useState(false);
-  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement>>>({});
+  const tabRefs = useRef<Partial<Record<PortfolioTab, HTMLButtonElement>>>({});
 
-  const selectTab = (id: TabId) => {
-    setActive(id);
+  const selectTab = (id: PortfolioTab) => {
+    setPicked(id);
     setSwitched(true);
   };
 
   const focusTab = (index: number) => {
-    const next = TABS[(index + TABS.length) % TABS.length].id;
+    const next = PORTFOLIO_TABS[(index + PORTFOLIO_TABS.length) % PORTFOLIO_TABS.length];
     selectTab(next);
     tabRefs.current[next]?.focus();
   };
@@ -43,14 +45,15 @@ export default function Portfolio() {
       ArrowRight: index + 1,
       ArrowLeft: index - 1,
       Home: 0,
-      End: TABS.length - 1,
+      End: PORTFOLIO_TABS.length - 1,
     };
     if (!(e.key in moves)) return;
     e.preventDefault();
     focusTab(moves[e.key]);
   };
 
-  const { Panel } = TABS.find((tab) => tab.id === active) ?? TABS[0];
+  // Until the tab is known all panels are rendered and CSS shows one of them (see archive.css).
+  const panels = picked === null ? PORTFOLIO_TABS : [picked];
 
   return (
     <section id="portfolio" className="px-6 py-24">
@@ -67,7 +70,7 @@ export default function Portfolio() {
             aria-label={p.tabsLabel}
             className="flex w-full gap-1 rounded-lg border border-zinc-300/70 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60 sm:inline-flex sm:w-auto"
           >
-            {TABS.map(({ id }, index) => {
+            {PORTFOLIO_TABS.map((id, index) => {
               const selected = id === active;
               return (
                 <button
@@ -97,15 +100,24 @@ export default function Portfolio() {
           <SportLink />
         </AnimateOnScroll>
 
-        <div
-          key={active}
-          id={panelId(active)}
-          role="tabpanel"
-          aria-labelledby={tabId(active)}
-          // Opacity only and no lasting fill: a leftover transform would break the fixed modal inside.
-          style={switched ? { animation: "fadeIn 0.3s ease backwards" } : undefined}
-        >
-          <Panel />
+        <div>
+          {panels.map((id) => {
+            const Panel = PANELS[id];
+            return (
+              <div
+                key={id}
+                id={panelId(id)}
+                role="tabpanel"
+                aria-labelledby={tabId(id)}
+                className="portfolio-panel"
+                data-pending={picked === null ? "" : undefined}
+                // Opacity only and no lasting fill: a leftover transform would break the fixed modal inside.
+                style={switched ? { animation: "fadeIn 0.3s ease backwards" } : undefined}
+              >
+                <Panel />
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

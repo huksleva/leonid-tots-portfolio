@@ -37,6 +37,7 @@ No UI libraries. No animation libraries. Everything is built from scratch.
 - "Projects / Competitions / Work experience" tabs following the ARIA tabs pattern: `role="tablist"`, `aria-selected`, roving `tabIndex`, ←/→ arrows, Home/End
 - Data (projects, competitions, experience, skills) is separated from components — `src/data/`; bilingual texts live in `translations.ts`
 - AI tool experience is formatted per language rules via `Intl.PluralRules` ("1.5 yrs" / «1,5 года»)
+- Each portfolio tab shows up to 5 cards on the home page; the rest are on an `/all-…` page that the build creates by itself (`src/app/[archive]`)
 - Competition and course certificates are stored in `public/certificates/`
 - An olympiad card opens a dialog covering 70% of the screen with a live link graph: olympiads and projects connected through shared technologies, the opened olympiad in the centre. The layout is a hand-written force simulation (`lib/forceLayout.ts`: node repulsion, link springs, cooling), no d3; nodes can be dragged, hovering highlights neighbours; with `prefers-reduced-motion` the graph is laid out at once without animation
 - Modal preview: animations are MP4 instead of GIF (3–17× smaller), a first-frame poster shows instantly
@@ -105,6 +106,8 @@ src/
 │   │   ├── ForceGraph.tsx      # Interactive graph (SVG, draggable nodes)
 │   │   ├── ProjectMedia.tsx    # Video with poster or image
 │   │   ├── OlympiadList.tsx    # Competitions tab
+│   │   ├── ArchiveLink.tsx     # "All …" link: shows up once a tab has more than 5 entries
+│   │   ├── ArchivePage.tsx     # Page with the full list of a tab
 │   │   ├── ExperienceList.tsx  # Work experience tab
 │   │   ├── EntryCard.tsx       # Competition / job card
 │   │   ├── Card.tsx            # Card shell (glow, shimmer, keyboard)
@@ -123,6 +126,7 @@ src/
 │   ├── LanguageContext.tsx     # lang, toggle, tr()
 │   └── ThemeContext.tsx
 └── lib/
+    ├── archive.ts              # Addresses of the full lists and entry previews
     ├── duration.ts             # Experience length formatting ("1.5 yrs" / «1,5 года»)
     ├── forceLayout.ts          # Dependency-free force-directed layout
     ├── graph.ts                # Portfolio graph: olympiads, projects, technologies
@@ -136,6 +140,7 @@ src/
 ```
 public/
 ├── cv/                         # PDF resumes (RU / EN)
+├── olympiads/                  # Competition previews for the full list
 ├── certificates/               # Competition and course certificates
 └── projects/
     ├── tramplin.mp4 / .webp    # AI career platform video preview + poster

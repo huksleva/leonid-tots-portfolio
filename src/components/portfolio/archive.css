@@ -1,7 +1,21 @@
 @reference "../../app/globals.css";
 
-.project-archive-trigger {
+.archive-trigger {
   @apply flex items-center gap-4 rounded-xl border border-zinc-200 bg-white px-4 py-3 font-medium hover:bg-zinc-50 sm:gap-6 sm:px-6 dark:border-zinc-800 dark:bg-transparent dark:hover:bg-zinc-900;
+}
+
+/* Before hydration every tab is in the page, so the way back from a full list
+   finds its link at once; the address picks the tab. */
+.portfolio-panel[data-pending]:not(:first-child) {
+  display: none;
+}
+
+.portfolio-panel[data-pending]:has(:target) {
+  display: block;
+}
+
+.portfolio-panel[data-pending]:has(~ .portfolio-panel :target) {
+  display: none;
 }
 
 .archive-label {
@@ -69,11 +83,11 @@
     transition: translate 250ms ease;
   }
 
-  .project-archive-trigger:hover .archive-stack :first-child {
+  .archive-trigger:hover .archive-stack :first-child {
     translate: -5px 1px;
   }
 
-  .project-archive-trigger:hover .archive-stack :last-child {
+  .archive-trigger:hover .archive-stack :last-child {
     translate: 5px 1px;
   }
 
@@ -110,9 +124,9 @@
     animation: archive-fade 320ms ease-out 240ms both;
   }
 
-  ::view-transition-group(preview-tramplin) { z-index: 3; }
-  ::view-transition-group(preview-weather) { z-index: 2; }
-  ::view-transition-group(preview-epidemic) { z-index: 1; }
+  ::view-transition-group(archive-preview-0) { z-index: 3; }
+  ::view-transition-group(archive-preview-1) { z-index: 2; }
+  ::view-transition-group(archive-preview-2) { z-index: 1; }
 
   ::view-transition-group(archive-label) { z-index: 4; }
   ::view-transition-group(site-header) { z-index: 5; }

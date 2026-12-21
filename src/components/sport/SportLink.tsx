@@ -19,7 +19,7 @@ export default function SportLink() {
   };
 
   return (
-    // A plain <a>: the circle needs a cross-document navigation, as the project archive does.
+    // eslint-disable-next-line @next/next/no-html-link-for-pages -- the circle needs a cross-document navigation, as the full lists do.
     <a
       href="/sport"
       onClick={rememberOrigin}
