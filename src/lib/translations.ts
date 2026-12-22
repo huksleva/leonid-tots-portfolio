@@ -186,6 +186,7 @@ export const t = {
         present: "present",
         items: {
           pentathlonSchool: { name: "Olympic Reserve School for Equestrian Sport and Modern Pentathlon", sport: "Pentathlon" },
+          sbr88: { name: "SBR88 (now Triathlon 1988)", sport: "Triathlon" },
           piter: { name: "HC Piter", sport: "Ice hockey" },
           silverLions: { name: "Silver Lions", sport: "Ice hockey" },
           ska: { name: "SKA", sport: "Ice hockey" },
@@ -427,6 +428,7 @@ export const t = {
         present: "н. в.",
         items: {
           pentathlonSchool: { name: "СДЮСШОР по конному спорту и современному пятиборью", sport: "Пятиборье" },
+          sbr88: { name: "SBR88 (ныне «Триатлон 1988»)", sport: "Триатлон" },
           piter: { name: "ХК «Питер»", sport: "Хоккей" },
           silverLions: { name: "«Серебряные Львы»", sport: "Хоккей" },
           ska: { name: "СКА", sport: "Хоккей" },

@@ -93,6 +93,8 @@ export const allAchievements: SportAchievement[] = [...mainAchievements, ...othe
 export const sportTeams: SportTeam[] = [
   // TODO: confirm the last year, 2019 is an estimate.
   { id: "pentathlonSchool", from: 2016, to: 2019 },
+  // TODO: confirm the years, only 2018 is on a certificate.
+  { id: "sbr88", from: 2018, to: 2018 },
   { id: "piter", from: 2014, to: 2016 },
   { id: "silverLions", from: 2012, to: 2014 },
   { id: "ska", from: 2011, to: 2012 },
