@@ -85,9 +85,15 @@ const otherAchievements: SportAchievement[] = [
 
 export const allAchievements: SportAchievement[] = [...mainAchievements, ...otherAchievements];
 
-/** Current teams first, then the most recent. */
-// TODO: replace the placeholders with real teams.
+/**
+ * Most recent first. The Silver Lions' 2013–14 season and HC Piter's 2014–16
+ * are in the Saint Petersburg Ice Hockey Federation records (fhspb.ru); the
+ * school's first year is from its 2016 diploma.
+ */
 export const sportTeams: SportTeam[] = [
-  { id: "team1", from: 2000, to: null },
-  { id: "team2", from: 2000, to: 2001 },
+  // TODO: confirm the last year, 2019 is an estimate.
+  { id: "pentathlonSchool", from: 2016, to: 2019 },
+  { id: "piter", from: 2014, to: 2016 },
+  { id: "silverLions", from: 2012, to: 2014 },
+  { id: "ska", from: 2011, to: 2012 },
 ];

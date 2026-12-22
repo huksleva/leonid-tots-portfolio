@@ -184,10 +184,11 @@ export const t = {
         caption: "Sports teams",
         columns: { team: "Team", sport: "Sport", years: "Years" },
         present: "present",
-        // TODO: replace the placeholders with real teams.
         items: {
-          team1: { name: "Team name 1", sport: "Sport" },
-          team2: { name: "Team name 2", sport: "Sport" },
+          pentathlonSchool: { name: "Olympic Reserve School for Equestrian Sport and Modern Pentathlon", sport: "Pentathlon" },
+          piter: { name: "HC Piter", sport: "Ice hockey" },
+          silverLions: { name: "Silver Lions", sport: "Ice hockey" },
+          ska: { name: "SKA", sport: "Ice hockey" },
         },
       },
       image: "Image",
@@ -424,10 +425,11 @@ export const t = {
         caption: "Спортивные команды",
         columns: { team: "Команда", sport: "Вид", years: "Годы" },
         present: "н. в.",
-        // TODO: replace the placeholders with real teams.
         items: {
-          team1: { name: "Название команды 1", sport: "Вид спорта" },
-          team2: { name: "Название команды 2", sport: "Вид спорта" },
+          pentathlonSchool: { name: "СДЮСШОР по конному спорту и современному пятиборью", sport: "Пятиборье" },
+          piter: { name: "ХК «Питер»", sport: "Хоккей" },
+          silverLions: { name: "«Серебряные Львы»", sport: "Хоккей" },
+          ska: { name: "СКА", sport: "Хоккей" },
         },
       },
       image: "Изображение",
