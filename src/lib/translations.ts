@@ -21,7 +21,7 @@ export const t = {
     about: {
       title: "About",
       p1: "I'm a student of Informatics and Computer Engineering at Herzen University. My main language is Python: I build REST APIs on FastAPI with PostgreSQL (SQLAlchemy, Alembic), package services in Docker, and set up CI in GitHub Actions. I also use Python for CLI tools and simulations with NumPy and Matplotlib.",
-      p2: "I also write C and C++ (binary formats, numerical methods) and C# (.NET, Win32 API). A fullstack platform I built together with a classmate took 2nd place in the final of IT-Planet 2026 (IF...ELSE hackathon). I take part in olympiads and CTF competitions and use AI tools in development.",
+      p2: "I also write C and C++ (binary formats, numerical methods) and C# (.NET, Win32 API). A fullstack platform I built together with a classmate took 2nd place in the final of IT-Planet 2026 (IF...ELSE contest). I take part in olympiads and CTF competitions and use AI tools in development.",
       p3: "Every project here is something I built and understand.",
       labelLocation: "Location",
       labelSpecialty: "Specialty",
@@ -78,7 +78,7 @@ export const t = {
         back: "Back to portfolio",
       },
       projects: {
-        tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL with 4 roles and JWT; LLM features with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose, HTTPS, CI with tests. Built by a team of 2 at the IF...ELSE hackathon in the IT-Planet 2026 final — 2nd place.",
+        tramplin: "Career platform for students and employers. REST API on FastAPI + PostgreSQL with 4 roles and JWT; LLM features with rate limiting and a fallback without AI; two-tier moderation (rules + AI risk assessment); opportunity map via Yandex Maps API. Docker Compose, HTTPS, CI with tests. Built by a team of 2 in the IF...ELSE contest at the IT-Planet 2026 final — 2nd place.",
         mp3: "ID3v2 tag editor for MP3 files in C11. Parses the binary ID3v2 format: tag header and frames, encoding and decoding of synchsafe sizes, frame lookup and value replacement with file rewriting. CLI (--show / --get / --set), public interface separated from the implementation, CMake build, unit tests via ctest, build and tests in GitHub Actions.",
         tgBot: "Personal Telegram bot: today's classes at Herzen University, Saint Petersburg transport routes with live forecasts, and reminders when to leave for university and head home. TypeScript on Cloudflare Workers with a D1 (SQLite) database and a per-minute cron. A relay on Yandex Cloud reaches the transport site, which is only available from Russian addresses; Python scripts update GTFS data.",
         wukong: "Runs a Steam benchmark with CPU and GPU profiles, controls the window via the Win32 API (P/Invoke, SendInput), recognizes results (Windows OCR + Tesseract), writes an HTML/JSON report and restores settings byte-for-byte. Layered architecture: core, platform-independent engine with window and OCR interfaces, Windows layer; 2 test projects, CI and a single-file EXE build in GitHub Actions.",
@@ -92,7 +92,7 @@ export const t = {
       },
       olympiads: {
         itPlanet2026: {
-          name: "IT-Planet 2026 · IF...ELSE Hackathon",
+          name: "IT-Planet 2026 · IF...ELSE Contest",
           meta: "International olympiad final · 2026 · team of 2",
           result: "2nd place",
           desc: "Together with a classmate I built Tramplin — an AI-powered career platform for students and employers. We both worked across the full stack: backend, Docker, CI, and the frontend.",
@@ -251,7 +251,7 @@ export const t = {
     about: {
       title: "Обо мне",
       p1: "Учусь в РГПУ им. Герцена по направлению «Информатика и вычислительная техника». Основной язык — Python: пишу REST API на FastAPI с PostgreSQL (SQLAlchemy, Alembic), упаковываю сервисы в Docker и настраиваю CI в GitHub Actions. Также пишу на Python CLI-утилиты и симуляции с NumPy и Matplotlib.",
-      p2: "Также пишу на C и C++ (бинарные форматы, численные методы) и C# (.NET, Win32 API). Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место в финале IT-Планеты 2026 (хакатон IF...ELSE). Участвую в олимпиадах и CTF, использую AI-инструменты в разработке.",
+      p2: "Также пишу на C и C++ (бинарные форматы, численные методы) и C# (.NET, Win32 API). Fullstack-платформа, сделанная вдвоём с одногруппником, заняла 2-е место в финале IT-Планеты 2026 (конкурс IF...ELSE). Участвую в олимпиадах и CTF, использую AI-инструменты в разработке.",
       p3: "Каждый проект здесь я написал и понимаю.",
       labelLocation: "Местоположение",
       labelSpecialty: "Специальность",
@@ -308,7 +308,7 @@ export const t = {
         back: "К портфолио",
       },
       projects: {
-        tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL с 4 ролями и JWT; LLM-функции с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose, HTTPS, CI с тестами. Сделано вдвоём на хакатоне IF...ELSE в финале IT-Планеты 2026 — 2-е место.",
+        tramplin: "Платформа для студентов и работодателей. REST API на FastAPI + PostgreSQL с 4 ролями и JWT; LLM-функции с лимитом запросов и работой без AI; двухуровневая модерация (правила + AI-оценка риска); карта возможностей через API Яндекс.Карт. Docker Compose, HTTPS, CI с тестами. Сделано вдвоём на конкурсе IF...ELSE в финале IT-Планеты 2026 — 2-е место.",
         mp3: "Редактор ID3v2-тегов MP3 на C11. Разбор бинарного формата ID3v2: заголовок тега и фреймы, кодирование и декодирование synchsafe-размеров, поиск фрейма и замена его значения с перезаписью файла. CLI (--show / --get / --set), разделение на публичный интерфейс и реализацию, сборка на CMake, модульные тесты через ctest, сборка и тесты в GitHub Actions.",
         tgBot: "Личный Telegram-бот: пары на сегодня в РГПУ им. Герцена, маршруты транспорта Петербурга с живыми прогнозами и напоминания, когда выходить в вуз и домой. TypeScript на Cloudflare Workers с базой D1 (SQLite) и cron. Посредник в Яндекс.Облаке обращается к сайту транспорта, доступному только из России; справочники GTFS обновляют скрипты на Python.",
         wukong: "Запускает бенчмарк из Steam с CPU- и GPU-профилями, управляет окном через Win32 API (P/Invoke, SendInput), распознаёт результаты (Windows OCR + Tesseract), пишет отчёт в HTML/JSON и побайтово восстанавливает настройки. Архитектура из слоёв: ядро, платформонезависимый движок с интерфейсами окна и OCR, Windows-слой; 2 тестовых проекта, CI и сборка в один EXE-файл в GitHub Actions.",
@@ -322,7 +322,7 @@ export const t = {
       },
       olympiads: {
         itPlanet2026: {
-          name: "IT-Планета 2026 · хакатон IF...ELSE",
+          name: "IT-Планета 2026 · конкурс IF...ELSE",
           meta: "Финал международной олимпиады · 2026 · команда из 2 человек",
           result: "2-е место",
           desc: "Вдвоём с одногруппником создали Tramplin — AI-платформу карьерного развития для студентов и работодателей. Оба работали на всём стеке: бэкенд, Docker, CI и фронтенд.",

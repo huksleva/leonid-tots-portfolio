@@ -39,7 +39,7 @@ const SCREENS: ScreenData[] = [
     dir: "~/projects",
     command: "git log --oneline",
     output: [
-      "a3f921b  tramplin-ai     hackathon 2nd place — AI career platform",
+      "a3f921b  tramplin-ai     olympiad 2nd place — AI career platform",
       "9d1e4a2  weather         weather CLI + HTML report (Python)",
       "6b8c3f5  epidemic-sim    cellular automaton simulation (Python, NumPy)",
       "7c40e19  mp3tag          ID3v2 tag editor (C11)",
