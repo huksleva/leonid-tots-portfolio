@@ -16,7 +16,7 @@ export type SportAchievement = {
   place: number | null;
   /** The event had no places at all: a festival or an award, not a race without a prize. */
   unranked?: true;
-  /** Paths from public/: the certificate first, then the bib or a medal photo. */
+  /** Paths from public/: the certificate or an official protocol first, then the bib or medal photos. */
   images: [string, ...string[]];
 };
 
@@ -52,8 +52,10 @@ export const allAchievements: SportAchievement[] = [
   { id: "borovichi2022", country: "RUS", city: "borovichi", year: 2022, place: 2, images: ["/sport/borovichi-2022.webp", "/sport/borovichi-2022-bib.webp"] },
   { id: "trismile2019", country: "EST", city: "puhajarve", year: 2019, place: 2, images: ["/sport/trismile-2019.webp"] },
   { id: "college2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 1, images: ["/sport/college-2018.webp"] },
+  { id: "wrf", country: "RUS", city: "saintPetersburg", year: 2018, place: 1, images: ["/sport/wrf-bib.webp"] },
   { id: "aquathlon2018", country: "RUS", city: "volosovo", year: 2018, place: 2, images: ["/sport/aquathlon-2018.webp"] },
   { id: "neptun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 3, images: ["/sport/neptun-2018.webp"] },
+  { id: "grifon2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 3, images: ["/sport/grifon-2018-bib.webp", "/sport/grifon-2018-medal.webp"] },
   { id: "duathlon2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/duathlon-2017.webp"] },
   { id: "pentathlon2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 3, images: ["/sport/pentathlon-2016.webp"] },
   { id: "novgorod2015", country: "RUS", city: "velikyNovgorod", year: 2015, place: 1, images: ["/sport/novgorod-2015.webp"] },
@@ -64,16 +66,18 @@ export const allAchievements: SportAchievement[] = [
   { id: "tartuMill2017", country: "EST", city: "tartu", year: 2017, place: 30, images: ["/sport/tartu-mill-2017.webp"] },
   { id: "tristar2012", country: "EST", city: "puhajarve", year: 2012, place: 17, images: ["/sport/tristar-2012.webp", "/sport/tristar-2012-bib.webp"] },
   { id: "laStrada", country: "RUS", city: "saintPetersburg", year: 2023, place: null, unranked: true, images: ["/sport/la-strada-bib.webp"] },
+  { id: "pavlovsk", country: "RUS", city: "pushkin", year: 2019, place: 41, images: ["/sport/pavlovsk-bib.webp"] },
+  { id: "pentathlon2019", country: "RUS", city: "saintPetersburg", year: 2019, place: 50, images: ["/sport/pentathlon-2019.webp"] },
   { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
-  { id: "grifon2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/grifon-2018-bib.webp"] },
   { id: "springRun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
-  { id: "wrf", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/wrf-bib.webp"] },
   { id: "swimming2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/swimming-2017.webp"] },
   { id: "ironkids30", country: "EST", city: "puhajarve", year: 2017, place: null, images: ["/sport/ironkids-30-bib.webp"] },
+  { id: "newYearRun2016", country: "RUS", city: "saintPetersburg", year: 2016, place: null, images: ["/sport/new-year-run-2016-medal.webp"] },
   { id: "victoryDay2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 1, images: ["/sport/victory-day-2016.webp"] },
   { id: "ironkids59", country: "EST", city: "puhajarve", year: 2016, place: null, images: ["/sport/ironkids-59-bib.webp"] },
   { id: "gatchina2015", country: "RUS", city: "pushkin", year: 2015, place: null, images: ["/sport/gatchina-2015.webp", "/sport/gatchina-2015-bib.webp"] },
   { id: "family2015", country: "RUS", city: "saintPetersburg", year: 2015, place: null, unranked: true, images: ["/sport/family-2015.webp"] },
+  { id: "triathlonDacha2014", country: "RUS", city: null, year: 2014, place: null, images: ["/sport/triathlon-dacha-2014-medal.webp", "/sport/triathlon-dacha-2014-medal-back.webp"] },
   { id: "schoolSwimming2014", country: "RUS", city: "saintPetersburg", year: 2014, place: 3, images: ["/sport/school-swimming-2014.webp"] },
   { id: "schoolSport2014", country: "RUS", city: "saintPetersburg", year: 2014, place: null, unranked: true, images: ["/sport/school-sport-2014.webp"] },
   { id: "pullUps2013", country: "RUS", city: "saintPetersburg", year: 2013, place: 2, images: ["/sport/pull-ups-2013.webp"] },
@@ -91,7 +95,7 @@ export const allAchievements: SportAchievement[] = [
   { id: "taurasFreestyle41", country: "RUS", city: "saintPetersburg", year: null, place: 2, images: ["/sport/tauras-freestyle-41.webp"] },
   { id: "taurasFreestyle42", country: "RUS", city: "saintPetersburg", year: null, place: 3, images: ["/sport/tauras-freestyle-42.webp"] },
   { id: "karting", country: "RUS", city: "saintPetersburg", year: null, place: 1, images: ["/sport/karting.webp"] },
-  { id: "pavlovsk", country: "RUS", city: "pushkin", year: null, place: null, images: ["/sport/pavlovsk-bib.webp"] },
+  { id: "hockeyFestival", country: "RUS", city: null, year: null, place: null, unranked: true, images: ["/sport/hockey-festival-medal.webp", "/sport/hockey-festival-medal-back.webp"] },
   { id: "penza", country: "RUS", city: "penza", year: null, place: null, images: ["/sport/penza-bib.webp"] },
   { id: "tartuKids", country: "EST", city: "tartu", year: null, place: null, images: ["/sport/tartu-kids-bib.webp"] },
   { id: "trismileKids", country: "EST", city: "puhajarve", year: null, place: null, images: ["/sport/trismile-kids-bib.webp"] },
@@ -101,11 +105,12 @@ export const allAchievements: SportAchievement[] = [
  * Most recent first. The Silver Lions' 2013–14 season and HC Piter's 2014–16
  * are in the Saint Petersburg Ice Hockey Federation records (fhspb.ru); the
  * Lions' first year is engraved on their 2011–12 cup, so SKA ended by then; the
- * school's first year is from its 2016 diploma.
+ * school's first year is from its 2016 diploma; SBR88 is the club in the 2018
+ * certificate and the 2019 Pavlovsk–Pushkin race results.
  */
 export const sportTeams: SportTeam[] = [
   { id: "pentathlonSchool", from: 2016, to: 2019, approximate: true },
-  { id: "sbr88", from: 2018, to: 2018, approximate: true },
+  { id: "sbr88", from: 2018, to: 2019, approximate: true },
   { id: "piter", from: 2014, to: 2016 },
   { id: "silverLions", from: 2011, to: 2014 },
   { id: "ska", from: 2011, to: 2011, approximate: true },
