@@ -10,7 +10,7 @@ export type SportAchievement = {
   country: "RUS" | "EST";
   /** From the certificate, the bib or public race records; null when none of them names the city. */
   city: SportCityId | null;
-  /** null when the certificate or the bib has no year on it. */
+  /** From the certificate, the bib or public race records; null when none of them gives the year. */
   year: number | null;
   /** Place taken; null for participation and awards without a place. */
   place: number | null;
@@ -38,11 +38,15 @@ export const mainAchievements: SportAchievement[] = [
 
 /** Everything else, shown only in the "All" view: newest first, undated last. */
 const otherAchievements: SportAchievement[] = [
+  { id: "laStrada", country: "RUS", city: "saintPetersburg", year: 2023, place: null, images: ["/sport/la-strada-bib.webp"] },
   { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
   { id: "grifon2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/grifon-2018-bib.webp"] },
   { id: "springRun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
+  { id: "wrf", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/wrf-bib.webp"] },
   { id: "swimming2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/swimming-2017.webp"] },
+  { id: "ironkids30", country: "EST", city: "puhajarve", year: 2017, place: null, images: ["/sport/ironkids-30-bib.webp"] },
   { id: "victoryDay2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 1, images: ["/sport/victory-day-2016.webp"] },
+  { id: "ironkids59", country: "EST", city: "puhajarve", year: 2016, place: null, images: ["/sport/ironkids-59-bib.webp"] },
   { id: "gatchina2015", country: "RUS", city: "pushkin", year: 2015, place: null, images: ["/sport/gatchina-2015.webp", "/sport/gatchina-2015-bib.webp"] },
   { id: "family2015", country: "RUS", city: "saintPetersburg", year: 2015, place: null, images: ["/sport/family-2015.webp"] },
   { id: "schoolSwimming2014", country: "RUS", city: "saintPetersburg", year: 2014, place: 3, images: ["/sport/school-swimming-2014.webp"] },
@@ -64,12 +68,8 @@ const otherAchievements: SportAchievement[] = [
   { id: "karting", country: "RUS", city: "saintPetersburg", year: null, place: 1, images: ["/sport/karting.webp"] },
   { id: "pavlovsk", country: "RUS", city: "pushkin", year: null, place: null, images: ["/sport/pavlovsk-bib.webp"] },
   { id: "penza", country: "RUS", city: "penza", year: null, place: null, images: ["/sport/penza-bib.webp"] },
-  { id: "ironkids30", country: "EST", city: "puhajarve", year: null, place: null, images: ["/sport/ironkids-30-bib.webp"] },
-  { id: "ironkids59", country: "EST", city: "puhajarve", year: null, place: null, images: ["/sport/ironkids-59-bib.webp"] },
   { id: "tartuKids", country: "EST", city: "tartu", year: null, place: null, images: ["/sport/tartu-kids-bib.webp"] },
   { id: "trismileKids", country: "EST", city: "puhajarve", year: null, place: null, images: ["/sport/trismile-kids-bib.webp"] },
-  { id: "laStrada", country: "RUS", city: "saintPetersburg", year: null, place: null, images: ["/sport/la-strada-bib.webp"] },
-  { id: "wrf", country: "RUS", city: "saintPetersburg", year: null, place: null, images: ["/sport/wrf-bib.webp"] },
 ];
 
 export const allAchievements: SportAchievement[] = [...mainAchievements, ...otherAchievements];

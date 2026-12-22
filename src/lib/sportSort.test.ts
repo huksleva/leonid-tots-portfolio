@@ -16,7 +16,7 @@ test("places go from first to last, rows without a place stay at the end", () =>
 
 test("reversing keeps the empty values at the end", () => {
   const years = sort({ column: "year", descending: true }).map(({ year }) => year);
-  assert.equal(years[0], 2022);
+  assert.equal(years[0], 2023);
   assert.equal(years.at(-1), null);
   assert.equal(sort({ column: "year", descending: false })[0].year, 2009);
   assert.equal(sort({ column: "year", descending: false }).at(-1)?.year, null);
