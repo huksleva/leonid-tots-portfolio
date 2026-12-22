@@ -12,8 +12,10 @@ export type SportAchievement = {
   city: SportCityId | null;
   /** From the certificate, the bib or public race records; null when none of them gives the year. */
   year: number | null;
-  /** Place taken; null for participation and awards without a place. */
+  /** Place taken; null when there is none to show. */
   place: number | null;
+  /** The event had no places at all: a festival or an award, not a race without a prize. */
+  unranked?: true;
   /** Paths from public/: the certificate first, then the bib or a medal photo. */
   images: [string, ...string[]];
 };
@@ -38,7 +40,7 @@ export const mainAchievements: SportAchievement[] = [
 
 /** Everything else, shown only in the "All" view: newest first, undated last. */
 const otherAchievements: SportAchievement[] = [
-  { id: "laStrada", country: "RUS", city: "saintPetersburg", year: 2023, place: null, images: ["/sport/la-strada-bib.webp"] },
+  { id: "laStrada", country: "RUS", city: "saintPetersburg", year: 2023, place: null, unranked: true, images: ["/sport/la-strada-bib.webp"] },
   { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
   { id: "grifon2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/grifon-2018-bib.webp"] },
   { id: "springRun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
@@ -48,11 +50,11 @@ const otherAchievements: SportAchievement[] = [
   { id: "victoryDay2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 1, images: ["/sport/victory-day-2016.webp"] },
   { id: "ironkids59", country: "EST", city: "puhajarve", year: 2016, place: null, images: ["/sport/ironkids-59-bib.webp"] },
   { id: "gatchina2015", country: "RUS", city: "pushkin", year: 2015, place: null, images: ["/sport/gatchina-2015.webp", "/sport/gatchina-2015-bib.webp"] },
-  { id: "family2015", country: "RUS", city: "saintPetersburg", year: 2015, place: null, images: ["/sport/family-2015.webp"] },
+  { id: "family2015", country: "RUS", city: "saintPetersburg", year: 2015, place: null, unranked: true, images: ["/sport/family-2015.webp"] },
   { id: "schoolSwimming2014", country: "RUS", city: "saintPetersburg", year: 2014, place: 3, images: ["/sport/school-swimming-2014.webp"] },
-  { id: "schoolSport2014", country: "RUS", city: "saintPetersburg", year: 2014, place: null, images: ["/sport/school-sport-2014.webp"] },
+  { id: "schoolSport2014", country: "RUS", city: "saintPetersburg", year: 2014, place: null, unranked: true, images: ["/sport/school-sport-2014.webp"] },
   { id: "pullUps2013", country: "RUS", city: "saintPetersburg", year: 2013, place: 2, images: ["/sport/pull-ups-2013.webp"] },
-  { id: "hockey2012", country: "RUS", city: null, year: 2012, place: null, images: ["/sport/hockey-2012.webp"] },
+  { id: "hockey2012", country: "RUS", city: null, year: 2012, place: null, unranked: true, images: ["/sport/hockey-2012.webp"] },
   { id: "tauras2012December", country: "RUS", city: "saintPetersburg", year: 2012, place: 3, images: ["/sport/tauras-2012-december.webp"] },
   { id: "tauras2012May", country: "RUS", city: "saintPetersburg", year: 2012, place: 2, images: ["/sport/tauras-2012-may.webp"] },
   { id: "tauras2011December", country: "RUS", city: "saintPetersburg", year: 2011, place: 1, images: ["/sport/tauras-2011-december.webp"] },

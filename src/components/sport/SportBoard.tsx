@@ -20,7 +20,7 @@ const ROW_STAGGER = 120;
 const CHANGED_ROW_STAGGER = 25;
 // Rows past this one flip together with it: a long board should not take seconds to settle.
 const LAST_STAGGERED_ROW = 10;
-// Shown where the year is unknown.
+// Shown where there is no place to name or the year is unknown.
 const EMPTY = "—";
 
 const MEDALS = new Map([
@@ -85,7 +85,7 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
           const step = Math.min(index, LAST_STAGGERED_ROW);
           const delay = quick ? step * CHANGED_ROW_STAGGER : startDelay + step * ROW_STAGGER;
           const medal = achievement.place === null ? undefined : MEDALS.get(achievement.place);
-          const place = String(achievement.place ?? participation.short);
+          const place = String(achievement.place ?? (achievement.unranked ? participation.short : EMPTY));
           const year = String(achievement.year ?? EMPTY);
           const location = formatLocation(achievement, cities);
           const summary = [location, text.sport, achievement.year].filter((part) => part !== null).join(" · ");
@@ -100,7 +100,7 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
                   aria-label={`${openScan}: ${text.competition}, ${text.detail}`}
                   onClick={() => onSelect(achievement)}
                 />
-                <FlapText text={place} label={achievement.place === null ? participation.full : undefined} delay={delay} />
+                <FlapText text={place} label={achievement.unranked ? participation.full : undefined} delay={delay} />
               </td>
               <td className="sport-tile sport-name">
                 <FlapText text={text.competition.toUpperCase()} delay={delay} />
