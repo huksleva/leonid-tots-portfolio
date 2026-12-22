@@ -31,8 +31,13 @@ export type SportTeam = {
   approximate?: true;
 };
 
-/** Visible right away: prizes outside school and races abroad, prizes first. */
-export const mainAchievements: SportAchievement[] = [
+export type SportRankId = keyof (typeof t)["en"]["sport"]["ranks"]["items"];
+
+/**
+ * Prizes outside school and races abroad come first, prizes on top. Then
+ * everything else: newest first, undated last.
+ */
+export const allAchievements: SportAchievement[] = [
   { id: "borovichi2022", country: "RUS", city: "borovichi", year: 2022, place: 2, images: ["/sport/borovichi-2022.webp", "/sport/borovichi-2022-bib.webp"] },
   { id: "trismile2019", country: "EST", city: "puhajarve", year: 2019, place: 2, images: ["/sport/trismile-2019.webp"] },
   { id: "college2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 1, images: ["/sport/college-2018.webp"] },
@@ -47,10 +52,6 @@ export const mainAchievements: SportAchievement[] = [
   { id: "kresttsyGroup1", country: "RUS", city: "kresttsy", year: null, place: 1, images: ["/sport/kresttsy-group-1.webp"] },
   { id: "tartuMill2017", country: "EST", city: "tartu", year: 2017, place: 30, images: ["/sport/tartu-mill-2017.webp"] },
   { id: "tristar2012", country: "EST", city: "puhajarve", year: 2012, place: 17, images: ["/sport/tristar-2012.webp", "/sport/tristar-2012-bib.webp"] },
-];
-
-/** Everything else, shown only in the "All" view: newest first, undated last. */
-const otherAchievements: SportAchievement[] = [
   { id: "laStrada", country: "RUS", city: "saintPetersburg", year: 2023, place: null, unranked: true, images: ["/sport/la-strada-bib.webp"] },
   { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
   { id: "grifon2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/grifon-2018-bib.webp"] },
@@ -85,8 +86,6 @@ const otherAchievements: SportAchievement[] = [
   { id: "trismileKids", country: "EST", city: "puhajarve", year: null, place: null, images: ["/sport/trismile-kids-bib.webp"] },
 ];
 
-export const allAchievements: SportAchievement[] = [...mainAchievements, ...otherAchievements];
-
 /**
  * Most recent first. The Silver Lions' 2013–14 season and HC Piter's 2014–16
  * are in the Saint Petersburg Ice Hockey Federation records (fhspb.ru); the
@@ -99,3 +98,5 @@ export const sportTeams: SportTeam[] = [
   { id: "silverLions", from: 2012, to: 2014 },
   { id: "ska", from: 2011, to: 2012, approximate: true },
 ];
+
+export const sportRanks: SportRankId[] = ["swimming"];

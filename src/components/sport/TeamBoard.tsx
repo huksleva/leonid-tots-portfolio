@@ -1,48 +1,15 @@
 import { sportTeams } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
 import { formatTeamYears } from "@/lib/teamYears";
-import FlapText from "./FlapText";
-
-const ROW_STAGGER = 25;
+import PlainBoard from "./PlainBoard";
 
 export default function TeamBoard() {
   const { tr } = useLang();
   const { caption, columns, present, items } = tr.sport.teams;
+  const rows = sportTeams.map((team) => {
+    const { name, sport } = items[team.id];
+    return { id: team.id, name, detail: sport, value: formatTeamYears(team, present) };
+  });
 
-  return (
-    <table className="sport-board sport-teams">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{columns.team}</th>
-          <th scope="col" className="sport-wide">
-            {columns.sport}
-          </th>
-          <th scope="col">{columns.years}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {sportTeams.map((team, index) => {
-          const { name, sport } = items[team.id];
-          const delay = index * ROW_STAGGER;
-          return (
-            <tr key={team.id}>
-              <td className="sport-tile sport-name">
-                <FlapText text={name.toUpperCase()} delay={delay} />
-                <span className="sport-narrow">
-                  <FlapText text={sport.toUpperCase()} delay={delay} />
-                </span>
-              </td>
-              <td className="sport-tile sport-wide">
-                <FlapText text={sport.toUpperCase()} delay={delay} />
-              </td>
-              <td className="sport-tile">
-                <FlapText text={formatTeamYears(team, present).toUpperCase()} delay={delay} />
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
+  return <PlainBoard caption={caption} columns={{ name: columns.team, detail: columns.sport, value: columns.years }} rows={rows} />;
 }

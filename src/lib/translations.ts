@@ -179,7 +179,7 @@ export const t = {
       },
       participation: { short: "P", full: "Participation" },
       openScan: "Open certificate",
-      views: { label: "What to show", main: "Main", all: "All", teams: "Teams" },
+      views: { label: "What to show", all: "All", teams: "Teams", ranks: "Ranks" },
       teams: {
         caption: "Sports teams",
         columns: { team: "Team", sport: "Sport", years: "Years" },
@@ -190,6 +190,13 @@ export const t = {
           piter: { name: "HC Piter", sport: "Ice hockey" },
           silverLions: { name: "HC Silver Lions", sport: "Ice hockey" },
           ska: { name: "HC SKA", sport: "Ice hockey" },
+        },
+      },
+      ranks: {
+        caption: "Sports ranks",
+        columns: { sport: "Sport", rank: "Rank" },
+        items: {
+          swimming: { sport: "Swimming", rank: "3rd adult" },
         },
       },
       image: "Image",
@@ -421,7 +428,7 @@ export const t = {
       },
       participation: { short: "У", full: "Участие" },
       openScan: "Открыть грамоту",
-      views: { label: "Что показать", main: "Главные", all: "Все", teams: "Команды" },
+      views: { label: "Что показать", all: "Все", teams: "Команды", ranks: "Разряды" },
       teams: {
         caption: "Спортивные команды",
         columns: { team: "Команда", sport: "Вид", years: "Годы" },
@@ -432,6 +439,13 @@ export const t = {
           piter: { name: "ХК «Питер»", sport: "Хоккей" },
           silverLions: { name: "ХК Серебряные Львы", sport: "Хоккей" },
           ska: { name: "ХК «СКА»", sport: "Хоккей" },
+        },
+      },
+      ranks: {
+        caption: "Спортивные разряды",
+        columns: { sport: "Вид", rank: "Разряд" },
+        items: {
+          swimming: { sport: "Плавание", rank: "3-й взрослый" },
         },
       },
       image: "Изображение",

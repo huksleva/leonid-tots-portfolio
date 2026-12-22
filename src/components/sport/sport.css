@@ -176,7 +176,7 @@
 }
 
 /* Plain headers, as tall as the sortable ones: a short list needs no sorting. */
-.sport-teams th {
+.sport-plain th {
   padding-block: 0.375rem;
   color: var(--sport-muted);
 }

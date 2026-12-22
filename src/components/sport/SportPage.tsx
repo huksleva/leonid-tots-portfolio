@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useState, type MouseEvent } from "react";
-import { allAchievements, mainAchievements, sportTeams, type SportAchievement } from "@/data/sport";
+import { allAchievements, sportRanks, sportTeams, type SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
 import { previousIsHome } from "@/lib/sportNavigation";
+import RankBoard from "./RankBoard";
 import ScanModal from "./ScanModal";
 import SportBoard from "./SportBoard";
 import TeamBoard from "./TeamBoard";
@@ -25,7 +26,7 @@ function previousEntryUrl(): string | undefined {
 // The board starts flipping once the circle has covered the screen.
 const CIRCLE_DELAY = 400;
 
-const VIEWS = { main: mainAchievements, all: allAchievements, teams: sportTeams };
+const VIEWS = { all: allAchievements, teams: sportTeams, ranks: sportRanks };
 type View = keyof typeof VIEWS;
 
 /**
@@ -44,9 +45,9 @@ export default function SportPage() {
   const { title, back, caption, views } = tr.sport;
   const [selected, setSelected] = useState<SportAchievement | null>(null);
   const close = useCallback(() => setSelected(null), []);
-  // null until the visitor picks a view: the main one shows, with the opening animation.
+  // null until the visitor picks a view: all results show, with the opening animation.
   const [picked, setPicked] = useState<View | null>(null);
-  const view = picked ?? "main";
+  const view = picked ?? "all";
 
   return (
     <main id="main-content" className="sport-page">
@@ -59,24 +60,24 @@ export default function SportPage() {
         <div className="sport-heading">
           <h1 className="sport-title">{title}</h1>
           <div role="group" aria-label={views.label} className="sport-views">
-            {(["main", "all", "teams"] as const).map((name) => (
+            {(["all", "teams", "ranks"] as const).map((name) => (
               <button key={name} type="button" className="sport-view" aria-pressed={view === name} onClick={() => setPicked(name)}>
                 {views[name]} <span className="sport-count">{VIEWS[name].length}</span>
               </button>
             ))}
           </div>
         </div>
-        {view === "teams" ? (
-          <TeamBoard />
-        ) : (
+        {view === "all" && (
           <SportBoard
-            achievements={VIEWS[view]}
+            achievements={allAchievements}
             caption={caption}
             startDelay={CIRCLE_DELAY}
             changed={picked !== null}
             onSelect={setSelected}
           />
         )}
+        {view === "teams" && <TeamBoard />}
+        {view === "ranks" && <RankBoard />}
       </div>
       {selected && <ScanModal achievement={selected} onClose={close} />}
     </main>
