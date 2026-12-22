@@ -21,9 +21,11 @@ export default function CupGallery() {
               <h2>
                 <FlapText text={tr.sport.teams.items[team].name.toUpperCase()} delay={delay} />
               </h2>
-              <p>
-                <FlapText text={`${seasonLabel} ${season.from}–${season.to}`.toUpperCase()} delay={delay} />
-              </p>
+              {season && (
+                <p>
+                  <FlapText text={`${seasonLabel} ${season.from}–${season.to}`.toUpperCase()} delay={delay} />
+                </p>
+              )}
               <p className="sport-cup-detail">{detail}</p>
             </div>
           </li>
