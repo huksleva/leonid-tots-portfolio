@@ -27,6 +27,8 @@ export type SportTeam = {
   from: number;
   /** Last year in the team; null while still a member. */
   to: number | null;
+  /** The years are from memory, not fully backed by a document. */
+  approximate?: true;
 };
 
 /** Visible right away: prizes outside school and races abroad, prizes first. */
@@ -91,11 +93,9 @@ export const allAchievements: SportAchievement[] = [...mainAchievements, ...othe
  * school's first year is from its 2016 diploma.
  */
 export const sportTeams: SportTeam[] = [
-  // TODO: confirm the last year, 2019 is an estimate.
-  { id: "pentathlonSchool", from: 2016, to: 2019 },
-  // TODO: confirm the years, only 2018 is on a certificate.
-  { id: "sbr88", from: 2018, to: 2018 },
+  { id: "pentathlonSchool", from: 2016, to: 2019, approximate: true },
+  { id: "sbr88", from: 2018, to: 2018, approximate: true },
   { id: "piter", from: 2014, to: 2016 },
   { id: "silverLions", from: 2012, to: 2014 },
-  { id: "ska", from: 2011, to: 2012 },
+  { id: "ska", from: 2011, to: 2012, approximate: true },
 ];

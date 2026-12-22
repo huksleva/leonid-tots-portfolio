@@ -22,11 +22,11 @@ export default function TeamBoard() {
         </tr>
       </thead>
       <tbody>
-        {sportTeams.map(({ id, from, to }, index) => {
-          const { name, sport } = items[id];
+        {sportTeams.map((team, index) => {
+          const { name, sport } = items[team.id];
           const delay = index * ROW_STAGGER;
           return (
-            <tr key={id}>
+            <tr key={team.id}>
               <td className="sport-tile sport-name">
                 <FlapText text={name.toUpperCase()} delay={delay} />
                 <span className="sport-narrow">
@@ -37,7 +37,7 @@ export default function TeamBoard() {
                 <FlapText text={sport.toUpperCase()} delay={delay} />
               </td>
               <td className="sport-tile">
-                <FlapText text={formatTeamYears(from, to, present).toUpperCase()} delay={delay} />
+                <FlapText text={formatTeamYears(team, present).toUpperCase()} delay={delay} />
               </td>
             </tr>
           );
