@@ -107,7 +107,7 @@ export const allAchievements: SportAchievement[] = [
   { id: "taurasFreestyle41", country: "RUS", city: "saintPetersburg", year: null, place: 2, images: ["/sport/tauras-freestyle-41.webp"] },
   { id: "taurasFreestyle42", country: "RUS", city: "saintPetersburg", year: null, place: 3, images: ["/sport/tauras-freestyle-42.webp"] },
   { id: "karting", country: "RUS", city: "saintPetersburg", year: null, place: 1, images: ["/sport/karting.webp"] },
-  { id: "hockeySpeed", country: "RUS", city: null, year: null, place: 1, images: ["/sport/hockey-speed-medals.webp"] },
+  { id: "hockeySpeed", country: "RUS", city: null, year: null, place: 1, images: ["/sport/hockey-speed-medals.webp", "/sport/hockey-speed-tag.webp", "/sport/hockey-speed-tag-back.webp"] },
   { id: "hockeyFestival", country: "RUS", city: null, year: null, place: null, unranked: true, images: ["/sport/hockey-festival-medal.webp", "/sport/hockey-festival-medal-back.webp"] },
   { id: "penza", country: "RUS", city: "penza", year: null, place: null, images: ["/sport/penza-bib.webp"] },
   { id: "tartuKids", country: "EST", city: "tartu", year: null, place: null, images: ["/sport/tartu-kids-bib.webp"] },
