@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useState, type MouseEvent } from "react";
-import { allAchievements, sportRanks, sportTeams, type SportAchievement } from "@/data/sport";
+import { allAchievements, sportCups, sportRanks, sportTeams, type SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
 import { previousIsHome } from "@/lib/sportNavigation";
+import CupGallery from "./CupGallery";
 import RankBoard from "./RankBoard";
 import ScanModal from "./ScanModal";
 import SportBoard from "./SportBoard";
@@ -26,7 +27,7 @@ function previousEntryUrl(): string | undefined {
 // The board starts flipping once the circle has covered the screen.
 const CIRCLE_DELAY = 400;
 
-const VIEWS = { all: allAchievements, teams: sportTeams, ranks: sportRanks };
+const VIEWS = { all: allAchievements, teams: sportTeams, cups: sportCups, ranks: sportRanks };
 type View = keyof typeof VIEWS;
 
 /**
@@ -60,7 +61,7 @@ export default function SportPage() {
         <div className="sport-heading">
           <h1 className="sport-title">{title}</h1>
           <div role="group" aria-label={views.label} className="sport-views">
-            {(["all", "teams", "ranks"] as const).map((name) => (
+            {(["all", "teams", "cups", "ranks"] as const).map((name) => (
               <button key={name} type="button" className="sport-view" aria-pressed={view === name} onClick={() => setPicked(name)}>
                 {views[name]} <span className="sport-count">{VIEWS[name].length}</span>
               </button>
@@ -77,6 +78,7 @@ export default function SportPage() {
           />
         )}
         {view === "teams" && <TeamBoard />}
+        {view === "cups" && <CupGallery />}
         {view === "ranks" && <RankBoard />}
       </div>
       {selected && <ScanModal achievement={selected} onClose={close} />}

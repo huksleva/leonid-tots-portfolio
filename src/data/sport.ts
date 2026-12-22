@@ -31,6 +31,17 @@ export type SportTeam = {
   approximate?: true;
 };
 
+export type SportCupId = keyof (typeof t)["en"]["sport"]["cups"]["items"];
+
+export type SportCup = {
+  id: SportCupId;
+  team: SportTeamId;
+  /** Season from the engraving: the years it starts and ends in. */
+  season: { from: number; to: number };
+  /** Path from public/. */
+  image: string;
+};
+
 export type SportRankId = keyof (typeof t)["en"]["sport"]["ranks"]["items"];
 
 /**
@@ -89,14 +100,22 @@ export const allAchievements: SportAchievement[] = [
 /**
  * Most recent first. The Silver Lions' 2013–14 season and HC Piter's 2014–16
  * are in the Saint Petersburg Ice Hockey Federation records (fhspb.ru); the
+ * Lions' first year is engraved on their 2011–12 cup, so SKA ended by then; the
  * school's first year is from its 2016 diploma.
  */
 export const sportTeams: SportTeam[] = [
   { id: "pentathlonSchool", from: 2016, to: 2019, approximate: true },
   { id: "sbr88", from: 2018, to: 2018, approximate: true },
   { id: "piter", from: 2014, to: 2016 },
-  { id: "silverLions", from: 2012, to: 2014 },
-  { id: "ska", from: 2011, to: 2012, approximate: true },
+  { id: "silverLions", from: 2011, to: 2014 },
+  { id: "ska", from: 2011, to: 2011, approximate: true },
+];
+
+/** Most recent first. */
+export const sportCups: SportCup[] = [
+  { id: "piter2015", team: "piter", season: { from: 2014, to: 2015 }, image: "/sport/piter-cup-2015.webp" },
+  { id: "silverLions2013", team: "silverLions", season: { from: 2012, to: 2013 }, image: "/sport/silver-lions-cup-2013.webp" },
+  { id: "silverLions2012", team: "silverLions", season: { from: 2011, to: 2012 }, image: "/sport/silver-lions-cup-2012.webp" },
 ];
 
 export const sportRanks: SportRankId[] = ["swimming"];

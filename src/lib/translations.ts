@@ -179,7 +179,7 @@ export const t = {
       },
       participation: { short: "P", full: "Participation" },
       openScan: "Open certificate",
-      views: { label: "What to show", all: "All", teams: "Teams", ranks: "Ranks" },
+      views: { label: "What to show", all: "All", teams: "Teams", cups: "Cups", ranks: "Ranks" },
       teams: {
         caption: "Sports teams",
         columns: { team: "Team", sport: "Sport", years: "Years" },
@@ -190,6 +190,14 @@ export const t = {
           piter: { name: "HC Piter", sport: "Ice hockey" },
           silverLions: { name: "HC Silver Lions", sport: "Ice hockey" },
           ska: { name: "HC SKA", sport: "Ice hockey" },
+        },
+      },
+      cups: {
+        season: "Season",
+        items: {
+          piter2015: { detail: "Players born in 2005", alt: "Golden hockey player figurine on a marble base" },
+          silverLions2013: { detail: "Players born in 2005", alt: "Golden cup with a hockey player on a blue emblem" },
+          silverLions2012: { detail: "“True hockey player” award", alt: "Golden hockey player figurine on a black base" },
         },
       },
       ranks: {
@@ -428,7 +436,7 @@ export const t = {
       },
       participation: { short: "У", full: "Участие" },
       openScan: "Открыть грамоту",
-      views: { label: "Что показать", all: "Все", teams: "Команды", ranks: "Разряды" },
+      views: { label: "Что показать", all: "Все", teams: "Команды", cups: "Кубки", ranks: "Разряды" },
       teams: {
         caption: "Спортивные команды",
         columns: { team: "Команда", sport: "Вид", years: "Годы" },
@@ -439,6 +447,14 @@ export const t = {
           piter: { name: "ХК «Питер»", sport: "Хоккей" },
           silverLions: { name: "ХК Серебряные Львы", sport: "Хоккей" },
           ska: { name: "ХК «СКА»", sport: "Хоккей" },
+        },
+      },
+      cups: {
+        season: "Сезон",
+        items: {
+          piter2015: { detail: "Команда 2005 г. р.", alt: "Золотистая фигурка хоккеиста на мраморной подставке" },
+          silverLions2013: { detail: "Команда 2005 г. р.", alt: "Золотистый кубок с хоккеистом на голубой эмблеме" },
+          silverLions2012: { detail: "Награда «Настоящий хоккеист»", alt: "Золотистая фигурка хоккеиста на чёрной подставке" },
         },
       },
       ranks: {

@@ -136,7 +136,8 @@
 }
 
 .sport-view {
-  padding: 0.5rem 1rem;
+  /* Four views have to fit a 320 px screen. */
+  padding: 0.5rem clamp(0.375rem, 2vw, 1rem);
   color: var(--sport-muted);
   cursor: var(--cursor-hand) 8 1, pointer;
   transition: color 150ms, background-color 150ms;
@@ -273,6 +274,34 @@
 
 .sport-medal[data-medal="bronze"] {
   --metal: var(--bronze);
+}
+
+.sport-cups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.sport-cup {
+  border: 1px solid var(--sport-border);
+  background: var(--sport-tile);
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.sport-cup-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sport-cup-text {
+  padding: 0.875rem 1rem 1rem;
+  line-height: 1.6;
+}
+
+.sport-cup-detail {
+  font-size: 0.875rem;
+  color: var(--sport-muted);
 }
 
 /* Positioned against the row, so it covers all of its cells. */
