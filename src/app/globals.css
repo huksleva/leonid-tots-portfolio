@@ -7,9 +7,11 @@
   --font-mono: var(--font-geist-mono);
   --color-page: var(--page);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-  --color-on-accent: var(--on-accent);
+  --color-accent-button: var(--accent-button);
+  --color-accent-button-hover: var(--accent-button-hover);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
 }
 
 /* Page background. The light one is a shade darker than white, so white cards stand out on it. */
@@ -21,19 +23,25 @@
   --page: #09090b;
 }
 
-/* The only accent colour: the main button, the active menu item, award badges and hovered links. */
+/* The only accent colour, the green of GitHub buttons: the main button, the active menu item and hovered links.
+   Text needs its own shade to stay readable on the page background. */
 :root {
-  --accent: #047857;
-  --accent-hover: #065f46;
-  --accent-soft: #d9f2e8;
-  --on-accent: #ffffff;
+  --accent: #1a7f37;
+  --accent-button: #1f883d;
+  --accent-button-hover: #1a7f37;
 }
 
 :root.dark {
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-soft: #0b3327;
-  --on-accent: #09090b;
+  --accent: #2ea043;
+  --accent-button: #238636;
+  --accent-button-hover: #29903b;
+}
+
+/* Medal colours for prize places, the same in both themes. */
+:root {
+  --gold: #e6bd4f;
+  --silver: #d3d9e0;
+  --bronze: #cf9168;
 }
 
 @keyframes fadeUp {

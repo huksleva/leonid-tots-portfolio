@@ -29,7 +29,7 @@ export default function OlympiadList() {
                 meta={text.meta}
                 desc={text.desc}
                 badge={text.result}
-                highlight={olympiad.prize}
+                place={olympiad.place}
                 tags={olympiad.tags}
                 links={olympiad.links}
                 onSelect={() => setSelected(olympiad)}

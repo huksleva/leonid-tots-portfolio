@@ -1,7 +1,7 @@
-import type { ExternalLink } from "@/data/portfolio";
+import type { ExternalLink, PrizePlace } from "@/data/portfolio";
 import Card from "./Card";
 import ExternalLinks from "./ExternalLinks";
-import FeaturedBadge from "./FeaturedBadge";
+import PlaceBadge from "./PlaceBadge";
 import TagList from "./TagList";
 
 type Props = {
@@ -9,7 +9,7 @@ type Props = {
   meta: string;
   desc: string;
   badge?: string;
-  highlight?: boolean;
+  place?: PrizePlace;
   tags: string[];
   links: ExternalLink[];
   onSelect?: () => void;
@@ -19,7 +19,7 @@ const PLAIN_BADGE =
   "rounded-full border border-zinc-300 px-2.5 py-0.5 text-xs text-zinc-600 dark:border-zinc-700 dark:text-zinc-400";
 
 /** Card for competitions and work experience: title, badge, meta line, text. */
-export default function EntryCard({ name, meta, desc, badge, highlight, tags, links, onSelect }: Props) {
+export default function EntryCard({ name, meta, desc, badge, place, tags, links, onSelect }: Props) {
   return (
     <Card onSelect={onSelect}>
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -27,8 +27,8 @@ export default function EntryCard({ name, meta, desc, badge, highlight, tags, li
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{name}</h3>
             {badge &&
-              (highlight ? (
-                <FeaturedBadge>{badge}</FeaturedBadge>
+              (place ? (
+                <PlaceBadge place={place}>{badge}</PlaceBadge>
               ) : (
                 <span className={PLAIN_BADGE}>{badge}</span>
               ))}

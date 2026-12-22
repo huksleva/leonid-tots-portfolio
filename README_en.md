@@ -113,7 +113,7 @@ src/
 │   │   ├── Card.tsx            # Card shell (glow, shimmer, keyboard)
 │   │   ├── ExternalLinks.tsx   # External link buttons with translated labels
 │   │   ├── TagList.tsx
-│   │   └── FeaturedBadge.tsx
+│   │   └── PlaceBadge.tsx
 │   └── lab/
 │       └── Terminal.tsx        # 6-screen snap-scroll terminal with typing animation
 ├── hooks/

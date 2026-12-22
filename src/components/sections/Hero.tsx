@@ -46,7 +46,7 @@ export default function Hero() {
       >
         <a
           href="#portfolio"
-          className="w-48 rounded-lg bg-accent px-5 py-2.5 text-center text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover sm:w-auto"
+          className="w-48 rounded-lg bg-accent-button px-5 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-accent-button-hover sm:w-auto"
         >
           {tr.hero.cta}
         </a>

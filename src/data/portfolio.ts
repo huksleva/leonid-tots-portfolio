@@ -11,6 +11,9 @@ export type ExternalLink = {
   href: string;
 };
 
+/** Prize places, shown in the colour of the medal. */
+export type PrizePlace = 1 | 2 | 3;
+
 export type ProjectId = keyof PortfolioTexts["projects"];
 
 export type ProjectMedia =
@@ -22,7 +25,7 @@ export type Project = {
   name: string;
   tags: string[];
   links: ExternalLink[];
-  featured?: boolean;
+  place?: PrizePlace;
   media?: ProjectMedia;
 };
 
@@ -32,7 +35,7 @@ export type Olympiad = {
   id: OlympiadId;
   tags: string[];
   links: ExternalLink[];
-  prize?: boolean;
+  place?: PrizePlace;
   /** Fragment of the certificate for the full list, 10:7. */
   preview?: string;
 };
@@ -72,7 +75,7 @@ export const projectCatalog: Project[] = [
     name: "Tramplin — AI Career Platform",
     tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "JWT", "Docker", "nginx", "GitHub Actions"],
     links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
-    featured: true,
+    place: 2,
     media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
   },
   {
@@ -158,14 +161,14 @@ export const olympiadCatalog: Olympiad[] = [
       TRAMPLIN_NEWS,
       github("NerdySnake6/Tramplin-ai-career-platform"),
     ],
-    prize: true,
+    place: 2,
   },
   {
     id: "yandexInformatics2022",
     preview: "/olympiads/yandex-informatics-2022.webp",
     tags: ["Computer Science"],
     links: [{ kind: "certificate", href: "/certificates/yandex-informatics-2022.pdf" }],
-    prize: true,
+    place: 1,
   },
   {
     id: "ctfCup2026",

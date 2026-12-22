@@ -5,9 +5,9 @@ import type { Olympiad } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
 import { buildPortfolioGraph, olympiadNodeId } from "@/lib/graph";
 import ExternalLinks from "./ExternalLinks";
-import FeaturedBadge from "./FeaturedBadge";
 import ForceGraph from "./ForceGraph";
 import Modal from "./Modal";
+import PlaceBadge from "./PlaceBadge";
 import TagList from "./TagList";
 
 type Props = {
@@ -41,8 +41,8 @@ export default function OlympiadModal({ olympiad, onClose }: Props) {
           <h3 id={titleId} className="font-semibold text-zinc-900 dark:text-zinc-100">
             {text.name}
           </h3>
-          {olympiad.prize ? (
-            <FeaturedBadge>{text.result}</FeaturedBadge>
+          {olympiad.place ? (
+            <PlaceBadge place={olympiad.place}>{text.result}</PlaceBadge>
           ) : (
             <span className="text-xs text-zinc-600 dark:text-zinc-400">{text.result}</span>
           )}

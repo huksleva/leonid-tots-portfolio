@@ -72,7 +72,7 @@ export const t = {
         hint: "Drag the nodes",
         legend: { olympiad: "Olympiad", project: "Project", tech: "Technology" },
       },
-      badge: "Hackathon · 2nd place",
+      badge: "Olympiad · 2nd place",
       archive: {
         titles: { projects: "All projects", olympiads: "All competitions", courses: "All courses", experience: "All work experience" },
         back: "Back to portfolio",
@@ -302,7 +302,7 @@ export const t = {
         hint: "Узлы можно перетаскивать",
         legend: { olympiad: "Олимпиада", project: "Проект", tech: "Технология" },
       },
-      badge: "Хакатон · 2-е место",
+      badge: "Олимпиада · 2-е место",
       archive: {
         titles: { projects: "Все проекты", olympiads: "Все олимпиады", courses: "Все курсы", experience: "Весь опыт работы" },
         back: "К портфолио",

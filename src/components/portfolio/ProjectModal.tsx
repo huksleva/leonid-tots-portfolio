@@ -3,8 +3,8 @@
 import type { Project } from "@/data/portfolio";
 import { useLang } from "@/contexts/LanguageContext";
 import ExternalLinks from "./ExternalLinks";
-import FeaturedBadge from "./FeaturedBadge";
 import Modal from "./Modal";
+import PlaceBadge from "./PlaceBadge";
 import ProjectMedia from "./ProjectMedia";
 import TagList from "./TagList";
 
@@ -31,7 +31,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           <h3 id={titleId} translate="no" className="font-semibold text-zinc-900 dark:text-zinc-100">
             {project.name}
           </h3>
-          {project.featured && <FeaturedBadge>{p.badge}</FeaturedBadge>}
+          {project.place && <PlaceBadge place={project.place}>{p.badge}</PlaceBadge>}
         </div>
 
         <p className="mt-3 mb-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-400">

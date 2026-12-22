@@ -258,15 +258,15 @@
 }
 
 .sport-medal[data-medal="gold"] {
-  --metal: #e6bd4f;
+  --metal: var(--gold);
 }
 
 .sport-medal[data-medal="silver"] {
-  --metal: #d3d9e0;
+  --metal: var(--silver);
 }
 
 .sport-medal[data-medal="bronze"] {
-  --metal: #cf9168;
+  --metal: var(--bronze);
 }
 
 /* Positioned against the row, so it covers all of its cells. */

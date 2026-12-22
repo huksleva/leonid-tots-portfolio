@@ -9,7 +9,7 @@ import { projectPreview } from "@/lib/archive";
 import ArchiveLink from "./ArchiveLink";
 import Card from "./Card";
 import ExternalLinks from "./ExternalLinks";
-import FeaturedBadge from "./FeaturedBadge";
+import PlaceBadge from "./PlaceBadge";
 import ProjectModal from "./ProjectModal";
 import TagList from "./TagList";
 
@@ -34,7 +34,7 @@ export default function ProjectList() {
                   <h3 translate="no" className="font-semibold text-zinc-900 dark:text-zinc-100">
                     {project.name}
                   </h3>
-                  {project.featured && <FeaturedBadge>{p.badge}</FeaturedBadge>}
+                  {project.place && <PlaceBadge place={project.place}>{p.badge}</PlaceBadge>}
                 </div>
                 <ExternalLinks links={project.links} className="relative z-10 shrink-0" />
               </div>

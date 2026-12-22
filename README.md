@@ -114,7 +114,7 @@ src/
 │   │   ├── Card.tsx            # Оболочка карточки (glow, shimmer, клавиатура)
 │   │   ├── ExternalLinks.tsx   # Кнопки внешних ссылок с переводом подписей
 │   │   ├── TagList.tsx
-│   │   └── FeaturedBadge.tsx
+│   │   └── PlaceBadge.tsx
 │   └── lab/
 │       └── Terminal.tsx        # Snap-скролл терминал из 6 экранов с анимацией печати
 ├── hooks/
