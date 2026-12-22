@@ -38,7 +38,7 @@ test("a location without a city is the country code alone", () => {
     return formatLocation(row, t.ru.sport.cities);
   };
   assert.equal(location("tartuMill2017"), "EST Тарту");
-  assert.equal(location("ironkids30"), "EST");
+  assert.equal(location("hockey2012"), "RUS");
 });
 
 test("equal rows keep their order and the source list is not changed", () => {
