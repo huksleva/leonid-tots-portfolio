@@ -73,7 +73,7 @@ export const projectCatalog: Project[] = [
   {
     id: "tramplin",
     name: "Tramplin — AI Career Platform",
-    tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "JWT", "Docker", "nginx", "GitHub Actions"],
+    tags: ["JavaScript", "Vite", "Python", "FastAPI", "PostgreSQL", "Docker", "GitHub Actions"],
     links: [TRAMPLIN_NEWS, github("NerdySnake6/Tramplin-ai-career-platform")],
     place: 2,
     media: { type: "video", src: "/projects/tramplin.mp4", poster: "/projects/tramplin.webp" },
@@ -155,7 +155,7 @@ export const olympiadCatalog: Olympiad[] = [
   {
     id: "itPlanet2026",
     preview: "/olympiads/it-planet-2026.webp",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
+    tags: ["JavaScript", "Vite", "Python", "FastAPI", "PostgreSQL", "Docker"],
     links: [
       { kind: "certificate", href: "/certificates/it-planet-2026.pdf" },
       TRAMPLIN_NEWS,
