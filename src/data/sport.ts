@@ -70,7 +70,7 @@ export const allAchievements: SportAchievement[] = [
   { id: "kresttsyGroup1", country: "RUS", city: "kresttsy", year: null, place: 1, images: ["/sport/kresttsy-group-1.webp"] },
   { id: "hockeyDefenderDay", country: "RUS", city: null, year: null, place: 2, images: ["/sport/hockey-defender-medal-back.webp", "/sport/hockey-defender-medal.webp"] },
   { id: "hockeyNewYear", country: "RUS", city: null, year: null, place: 2, images: ["/sport/hockey-new-year-medal-back.webp", "/sport/hockey-new-year-medal.webp"] },
-  { id: "tartuMill2017", country: "EST", city: "tartu", year: 2017, place: 30, images: ["/sport/tartu-mill-2017.webp"] },
+  { id: "tartuMill2017", country: "EST", city: "tartu", year: 2017, place: 30, images: ["/sport/tartu-mill-2017.webp", "/sport/tartu-mill-2017-medal.webp", "/sport/tartu-mill-2017-medal-back.webp"] },
   { id: "sbr88Greece2015", country: "GRE", city: null, year: 2015, place: null, images: ["/sport/sbr88-greece-2015-gold-medal.webp", "/sport/sbr88-greece-2015-medal.webp", "/sport/sbr88-greece-2015-medal-back.webp"] },
   { id: "tartuMill2013", country: "EST", city: "tartu", year: 2013, place: null, images: ["/sport/tartu-mill-2013-medal.webp"] },
   { id: "tristar2012", country: "EST", city: "puhajarve", year: 2012, place: 17, images: ["/sport/tristar-2012.webp", "/sport/tristar-2012-bib.webp"] },
@@ -82,7 +82,7 @@ export const allAchievements: SportAchievement[] = [
   { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp", "/sport/sbr88-2018-medal-back.webp", "/sport/sbr88-2018-medal.webp"] },
   { id: "springRun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
   { id: "swimming2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/swimming-2017.webp"] },
-  { id: "ironkids30", country: "EST", city: "puhajarve", year: 2017, place: null, images: ["/sport/ironkids-30-bib.webp"] },
+  { id: "ironkids30", country: "EST", city: "puhajarve", year: 2017, place: null, images: ["/sport/ironkids-30-bib.webp", "/sport/ironkids-rays-medal.webp"] },
   { id: "a1Kids2016", country: "RUS", city: "saintPetersburg", year: 2016, place: null, images: ["/sport/a1-kids-2016-medal.webp"] },
   { id: "newYearRun2016", country: "RUS", city: "saintPetersburg", year: 2016, place: null, images: ["/sport/new-year-run-2016-medal.webp"] },
   { id: "victoryDay2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 1, images: ["/sport/victory-day-2016.webp"] },
@@ -110,7 +110,8 @@ export const allAchievements: SportAchievement[] = [
   { id: "hockeySpeed", country: "RUS", city: null, year: null, place: 1, images: ["/sport/hockey-speed-medals.webp", "/sport/hockey-speed-tag.webp", "/sport/hockey-speed-tag-back.webp"] },
   { id: "hockeyFestival", country: "RUS", city: null, year: null, place: null, unranked: true, images: ["/sport/hockey-festival-medal.webp", "/sport/hockey-festival-medal-back.webp"] },
   { id: "penza", country: "RUS", city: "penza", year: null, place: null, images: ["/sport/penza-bib.webp"] },
-  { id: "tartuKids", country: "EST", city: "tartu", year: null, place: null, images: ["/sport/tartu-kids-bib.webp"] },
+  { id: "tartuKids", country: "EST", city: "tartu", year: null, place: null, images: ["/sport/tartu-kids-bib.webp", "/sport/tartu-kids-medal.webp", "/sport/tartu-kids-medal-back.webp"] },
+  { id: "ironkidsUndated", country: "EST", city: null, year: null, place: null, images: ["/sport/ironkids-crystal-medal.webp"] },
   { id: "trismileKids", country: "EST", city: "puhajarve", year: null, place: null, images: ["/sport/trismile-kids-bib.webp"] },
 ];
 
