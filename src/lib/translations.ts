@@ -179,7 +179,17 @@ export const t = {
       },
       participation: { short: "P", full: "Participation" },
       openScan: "Open certificate",
-      views: { label: "Which results to show", main: "Main", all: "All" },
+      views: { label: "What to show", main: "Main", all: "All", teams: "Teams" },
+      teams: {
+        caption: "Sports teams",
+        columns: { team: "Team", sport: "Sport", years: "Years" },
+        present: "present",
+        // TODO: replace the placeholders with real teams.
+        items: {
+          team1: { name: "Team name 1", sport: "Sport" },
+          team2: { name: "Team name 2", sport: "Sport" },
+        },
+      },
       image: "Image",
       achievements: {
         borovichi2022: { competition: "Borovichi Triathlon, Novgorod Region Cup stage", sport: "Triathlon", detail: "“People's Start” distance, 0:41:39" },
@@ -409,7 +419,17 @@ export const t = {
       },
       participation: { short: "У", full: "Участие" },
       openScan: "Открыть грамоту",
-      views: { label: "Какие результаты показать", main: "Главные", all: "Все" },
+      views: { label: "Что показать", main: "Главные", all: "Все", teams: "Команды" },
+      teams: {
+        caption: "Спортивные команды",
+        columns: { team: "Команда", sport: "Вид", years: "Годы" },
+        present: "н. в.",
+        // TODO: replace the placeholders with real teams.
+        items: {
+          team1: { name: "Название команды 1", sport: "Вид спорта" },
+          team2: { name: "Название команды 2", sport: "Вид спорта" },
+        },
+      },
       image: "Изображение",
       achievements: {
         borovichi2022: { competition: "Боровичский триатлон, этап Кубка Новгородской области", sport: "Триатлон", detail: "Дистанция «Народный старт», 0:41:39" },

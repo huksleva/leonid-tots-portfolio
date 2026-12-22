@@ -20,6 +20,15 @@ export type SportAchievement = {
   images: [string, ...string[]];
 };
 
+export type SportTeamId = keyof (typeof t)["en"]["sport"]["teams"]["items"];
+
+export type SportTeam = {
+  id: SportTeamId;
+  from: number;
+  /** Last year in the team; null while still a member. */
+  to: number | null;
+};
+
 /** Visible right away: prizes outside school and races abroad, prizes first. */
 export const mainAchievements: SportAchievement[] = [
   { id: "borovichi2022", country: "RUS", city: "borovichi", year: 2022, place: 2, images: ["/sport/borovichi-2022.webp", "/sport/borovichi-2022-bib.webp"] },
@@ -75,3 +84,10 @@ const otherAchievements: SportAchievement[] = [
 ];
 
 export const allAchievements: SportAchievement[] = [...mainAchievements, ...otherAchievements];
+
+/** Current teams first, then the most recent. */
+// TODO: replace the placeholders with real teams.
+export const sportTeams: SportTeam[] = [
+  { id: "team1", from: 2000, to: null },
+  { id: "team2", from: 2000, to: 2001 },
+];

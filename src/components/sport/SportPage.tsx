@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useState, type MouseEvent } from "react";
-import { allAchievements, mainAchievements, type SportAchievement } from "@/data/sport";
+import { allAchievements, mainAchievements, sportTeams, type SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
 import { previousIsHome } from "@/lib/sportNavigation";
 import ScanModal from "./ScanModal";
 import SportBoard from "./SportBoard";
+import TeamBoard from "./TeamBoard";
 import "./sport.css";
 
 // The Navigation API is not in TypeScript's DOM types yet; only what is used here.
@@ -24,7 +25,7 @@ function previousEntryUrl(): string | undefined {
 // The board starts flipping once the circle has covered the screen.
 const CIRCLE_DELAY = 400;
 
-const VIEWS = { main: mainAchievements, all: allAchievements };
+const VIEWS = { main: mainAchievements, all: allAchievements, teams: sportTeams };
 type View = keyof typeof VIEWS;
 
 /**
@@ -58,20 +59,24 @@ export default function SportPage() {
         <div className="sport-heading">
           <h1 className="sport-title">{title}</h1>
           <div role="group" aria-label={views.label} className="sport-views">
-            {(["main", "all"] as const).map((name) => (
+            {(["main", "all", "teams"] as const).map((name) => (
               <button key={name} type="button" className="sport-view" aria-pressed={view === name} onClick={() => setPicked(name)}>
                 {views[name]} <span className="sport-count">{VIEWS[name].length}</span>
               </button>
             ))}
           </div>
         </div>
-        <SportBoard
-          achievements={VIEWS[view]}
-          caption={caption}
-          startDelay={CIRCLE_DELAY}
-          changed={picked !== null}
-          onSelect={setSelected}
-        />
+        {view === "teams" ? (
+          <TeamBoard />
+        ) : (
+          <SportBoard
+            achievements={VIEWS[view]}
+            caption={caption}
+            startDelay={CIRCLE_DELAY}
+            changed={picked !== null}
+            onSelect={setSelected}
+          />
+        )}
       </div>
       {selected && <ScanModal achievement={selected} onClose={close} />}
     </main>

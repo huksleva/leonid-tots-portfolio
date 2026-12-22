@@ -2,12 +2,18 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { t } from "../lib/translations.ts";
-import { allAchievements } from "./sport.ts";
+import { allAchievements, sportTeams } from "./sport.ts";
 
 test("every achievement with a text is on the board exactly once", () => {
   const ids = allAchievements.map(({ id }) => id).sort();
   assert.deepEqual(ids, Object.keys(t.ru.sport.achievements).sort());
   assert.deepEqual(ids, Object.keys(t.en.sport.achievements).sort());
+});
+
+test("every team with a text is on the board exactly once", () => {
+  const ids = sportTeams.map(({ id }) => id).sort();
+  assert.deepEqual(ids, Object.keys(t.ru.sport.teams.items).sort());
+  assert.deepEqual(ids, Object.keys(t.en.sport.teams.items).sort());
 });
 
 test("scans on the page and files in public/sport match", () => {
