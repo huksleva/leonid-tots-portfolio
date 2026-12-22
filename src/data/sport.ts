@@ -7,7 +7,7 @@ export type SportCityId = keyof (typeof t)["en"]["sport"]["cities"];
 export type SportAchievement = {
   id: SportAchievementId;
   /** IOC country code, as on sports scoreboards. */
-  country: "RUS" | "EST";
+  country: "RUS" | "BLR" | "EST" | "ESP" | "GRE";
   /** From the certificate, the bib or public race records; null when none of them names the city. */
   city: SportCityId | null;
   /** From the certificate, the bib or public race records; null when none of them gives the year. */
@@ -54,27 +54,39 @@ export const allAchievements: SportAchievement[] = [
   { id: "college2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 1, images: ["/sport/college-2018.webp"] },
   { id: "wrf", country: "RUS", city: "saintPetersburg", year: 2018, place: 1, images: ["/sport/wrf-bib.webp"] },
   { id: "aquathlon2018", country: "RUS", city: "volosovo", year: 2018, place: 2, images: ["/sport/aquathlon-2018.webp"] },
-  { id: "neptun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 3, images: ["/sport/neptun-2018.webp"] },
+  { id: "neptun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 3, images: ["/sport/neptun-2018.webp", "/sport/neptun-medal.webp"] },
   { id: "grifon2018", country: "RUS", city: "saintPetersburg", year: 2018, place: 3, images: ["/sport/grifon-2018-bib.webp", "/sport/grifon-2018-medal.webp"] },
   { id: "duathlon2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/duathlon-2017.webp"] },
   { id: "pentathlon2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 3, images: ["/sport/pentathlon-2016.webp"] },
   { id: "novgorod2015", country: "RUS", city: "velikyNovgorod", year: 2015, place: 1, images: ["/sport/novgorod-2015.webp"] },
-  { id: "novgorod2015Second", country: "RUS", city: "velikyNovgorod", year: 2015, place: 2, images: ["/sport/novgorod-2015-second.webp"] },
-  { id: "kresttsy2015", country: "RUS", city: "kresttsy", year: 2015, place: 2, images: ["/sport/kresttsy-2015.webp"] },
+  { id: "novgorod2015Second", country: "RUS", city: "velikyNovgorod", year: 2015, place: 2, images: ["/sport/novgorod-2015-second.webp", "/sport/novgorod-2015-second-medal-back.webp", "/sport/novgorod-2015-second-medal.webp"] },
+  { id: "kresttsy2015", country: "RUS", city: "kresttsy", year: 2015, place: 2, images: ["/sport/kresttsy-2015.webp", "/sport/kresttsy-2015-medal-back.webp", "/sport/kresttsy-2015-medal.webp"] },
+  { id: "sbr88Spain2013", country: "ESP", city: null, year: 2013, place: 1, images: ["/sport/sbr88-spain-2013-medal-back.webp", "/sport/sbr88-spain-2013-medal.webp"] },
+  { id: "sbr88Football2013", country: "ESP", city: "calella", year: 2013, place: 2, images: ["/sport/sbr88-football-2013-medal-back.webp", "/sport/sbr88-football-2013-medal.webp"] },
+  { id: "sbr88Spain2012First", country: "ESP", city: null, year: 2012, place: 1, images: ["/sport/sbr88-spain-2012-first-medal-back.webp", "/sport/sbr88-spain-2012-first-medal.webp"] },
+  { id: "greenVillage2012", country: "RUS", city: null, year: 2012, place: 2, images: ["/sport/green-village-2012-medal-back.webp", "/sport/green-village-2012-medal.webp"] },
+  { id: "sbr88Spain2012", country: "ESP", city: null, year: 2012, place: 3, images: ["/sport/sbr88-spain-2012-medal-back.webp", "/sport/sbr88-spain-2012-medal.webp"] },
   { id: "kresttsy2011", country: "RUS", city: "kresttsy", year: 2011, place: 1, images: ["/sport/kresttsy-2011.webp"] },
   { id: "kresttsyGroup1", country: "RUS", city: "kresttsy", year: null, place: 1, images: ["/sport/kresttsy-group-1.webp"] },
+  { id: "hockeyDefenderDay", country: "RUS", city: null, year: null, place: 2, images: ["/sport/hockey-defender-medal-back.webp", "/sport/hockey-defender-medal.webp"] },
+  { id: "hockeyNewYear", country: "RUS", city: null, year: null, place: 2, images: ["/sport/hockey-new-year-medal-back.webp", "/sport/hockey-new-year-medal.webp"] },
   { id: "tartuMill2017", country: "EST", city: "tartu", year: 2017, place: 30, images: ["/sport/tartu-mill-2017.webp"] },
+  { id: "sbr88Greece2015", country: "GRE", city: null, year: 2015, place: null, images: ["/sport/sbr88-greece-2015-gold-medal.webp", "/sport/sbr88-greece-2015-medal.webp", "/sport/sbr88-greece-2015-medal-back.webp"] },
+  { id: "tartuMill2013", country: "EST", city: "tartu", year: 2013, place: null, images: ["/sport/tartu-mill-2013-medal.webp"] },
   { id: "tristar2012", country: "EST", city: "puhajarve", year: 2012, place: 17, images: ["/sport/tristar-2012.webp", "/sport/tristar-2012-bib.webp"] },
+  { id: "juniorChallengeBelarus", country: "BLR", city: null, year: null, place: null, images: ["/sport/junior-challenge-belarus-medal.webp", "/sport/junior-challenge-belarus-medal-back.webp"] },
   { id: "laStrada", country: "RUS", city: "saintPetersburg", year: 2023, place: null, unranked: true, images: ["/sport/la-strada-bib.webp"] },
+  { id: "sbr88Valday2022", country: "RUS", city: "valday", year: 2022, place: null, images: ["/sport/valday-2022-medal-back.webp", "/sport/valday-2022-medal.webp"] },
   { id: "pavlovsk", country: "RUS", city: "pushkin", year: 2019, place: 41, images: ["/sport/pavlovsk-bib.webp"] },
   { id: "pentathlon2019", country: "RUS", city: "saintPetersburg", year: 2019, place: 50, images: ["/sport/pentathlon-2019.webp"] },
-  { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp"] },
+  { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp", "/sport/sbr88-2018-medal-back.webp", "/sport/sbr88-2018-medal.webp"] },
   { id: "springRun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
   { id: "swimming2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/swimming-2017.webp"] },
   { id: "ironkids30", country: "EST", city: "puhajarve", year: 2017, place: null, images: ["/sport/ironkids-30-bib.webp"] },
+  { id: "a1Kids2016", country: "RUS", city: "saintPetersburg", year: 2016, place: null, images: ["/sport/a1-kids-2016-medal.webp"] },
   { id: "newYearRun2016", country: "RUS", city: "saintPetersburg", year: 2016, place: null, images: ["/sport/new-year-run-2016-medal.webp"] },
   { id: "victoryDay2016", country: "RUS", city: "saintPetersburg", year: 2016, place: 1, images: ["/sport/victory-day-2016.webp"] },
-  { id: "ironkids59", country: "EST", city: "puhajarve", year: 2016, place: null, images: ["/sport/ironkids-59-bib.webp"] },
+  { id: "ironkids59", country: "EST", city: "puhajarve", year: 2016, place: null, images: ["/sport/ironkids-59-bib.webp", "/sport/ironkids-2016-medal.webp"] },
   { id: "gatchina2015", country: "RUS", city: "pushkin", year: 2015, place: null, images: ["/sport/gatchina-2015.webp", "/sport/gatchina-2015-bib.webp"] },
   { id: "family2015", country: "RUS", city: "saintPetersburg", year: 2015, place: null, unranked: true, images: ["/sport/family-2015.webp"] },
   { id: "triathlonDacha2014", country: "RUS", city: null, year: 2014, place: null, images: ["/sport/triathlon-dacha-2014-medal.webp", "/sport/triathlon-dacha-2014-medal-back.webp"] },
@@ -95,6 +107,7 @@ export const allAchievements: SportAchievement[] = [
   { id: "taurasFreestyle41", country: "RUS", city: "saintPetersburg", year: null, place: 2, images: ["/sport/tauras-freestyle-41.webp"] },
   { id: "taurasFreestyle42", country: "RUS", city: "saintPetersburg", year: null, place: 3, images: ["/sport/tauras-freestyle-42.webp"] },
   { id: "karting", country: "RUS", city: "saintPetersburg", year: null, place: 1, images: ["/sport/karting.webp"] },
+  { id: "hockeySpeed", country: "RUS", city: null, year: null, place: 1, images: ["/sport/hockey-speed-medals.webp"] },
   { id: "hockeyFestival", country: "RUS", city: null, year: null, place: null, unranked: true, images: ["/sport/hockey-festival-medal.webp", "/sport/hockey-festival-medal-back.webp"] },
   { id: "penza", country: "RUS", city: "penza", year: null, place: null, images: ["/sport/penza-bib.webp"] },
   { id: "tartuKids", country: "EST", city: "tartu", year: null, place: null, images: ["/sport/tartu-kids-bib.webp"] },
@@ -105,12 +118,13 @@ export const allAchievements: SportAchievement[] = [
  * Most recent first. The Silver Lions' 2013–14 season and HC Piter's 2014–16
  * are in the Saint Petersburg Ice Hockey Federation records (fhspb.ru); the
  * Lions' first year is engraved on their 2011–12 cup, so SKA ended by then; the
- * school's first year is from its 2016 diploma; SBR88 is the club in the 2018
- * certificate and the 2019 Pavlovsk–Pushkin race results.
+ * school's first year is from its 2016 diploma; SBR88 is on the club's medals
+ * from 2012 to 2022, in the 2018 certificate and in the 2019 Pavlovsk–Pushkin race
+ * results.
  */
 export const sportTeams: SportTeam[] = [
   { id: "pentathlonSchool", from: 2016, to: 2019, approximate: true },
-  { id: "sbr88", from: 2018, to: 2019, approximate: true },
+  { id: "sbr88", from: 2012, to: 2022, approximate: true },
   { id: "piter", from: 2014, to: 2016 },
   { id: "silverLions", from: 2011, to: 2014 },
   { id: "ska", from: 2011, to: 2011, approximate: true },

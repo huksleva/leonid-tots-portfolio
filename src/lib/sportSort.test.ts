@@ -27,7 +27,7 @@ test("locations are grouped by country, rows without a city stay at the end", ()
     const rows = sort({ column: "location", descending });
     const known = rows.filter(({ city }) => city !== null);
     assert.deepEqual(rows.slice(0, known.length), known);
-    assert.equal(known[0].country, descending ? "RUS" : "EST");
+    assert.equal(known[0].country, descending ? "RUS" : "ESP");
   }
 });
 
