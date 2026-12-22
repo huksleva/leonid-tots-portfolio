@@ -22,7 +22,7 @@ export default function IntroPreview() {
     // start in this same layout effect, so the hero never shows unanimated.
     const pending = root.classList.contains(INTRO_PENDING_CLASS);
     root.classList.remove(INTRO_PENDING_CLASS);
-    if (!preview && (!pending || window.scrollY > 20)) return;
+    if (!preview && !pending) return;
     const hero = document.querySelector<HTMLElement>("#hero");
     const header = document.querySelector("body > header");
     if (!hero || !header) return;
@@ -46,8 +46,10 @@ export default function IntroPreview() {
 
     const play = () => {
       stop();
-      if (document.hidden || motion.matches || window.scrollY > 20) return;
+      if (document.hidden || motion.matches) return;
       const bounds = name.getBoundingClientRect();
+      // The page may open scrolled: play while the name is still visible below the header.
+      if (bounds.top < header.getBoundingClientRect().bottom) return;
       const center = innerHeight / 2 - bounds.top - bounds.height / 2;
       const scale = Math.min(1.6, (innerWidth - 32) / bounds.width);
       const start = `translateY(${center}px) scale(${scale})`;
