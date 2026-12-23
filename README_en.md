@@ -187,3 +187,9 @@ Open [http://localhost:3000](http://localhost:3000).
 **404 page** — `not-found.tsx` is a client component that renders a fake interactive terminal. Supports a set of commands (`help`, `ls`, `pwd`, `whoami`, `git blame`, `man lost`, etc.) with `↑ / ↓` command history. `cd /` and `exit` redirect to the homepage after 700 ms. A CSS glitch animation fires on the "404" heading every ~5 seconds.
 
 **Performance** — `browserslist` in `package.json` targets Chrome/Edge 92+, Firefox 90+, Safari 15.4+. This tells Next.js/SWC not to emit polyfills for `Array.prototype.at`, `.flat`, `.flatMap`, `Object.fromEntries`, saving ~14 KiB of unnecessary JavaScript.
+
+---
+
+## License
+
+The code is available under the [MIT](LICENSE) license. Photos, scans of awards, resumes and texts about the author are not covered by it: © 2026 Leonid Tots, all rights reserved. See [CONTENT-RIGHTS.md](CONTENT-RIGHTS.md) for details.
