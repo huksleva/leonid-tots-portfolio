@@ -167,7 +167,7 @@ export const allAchievements: SportAchievement[] = [
  */
 export const sportTeams: SportTeam[] = [
   { id: "pentathlonSchool", from: 2016, to: 2019, approximate: true },
-  { id: "sbr88", from: 2012, to: 2022, approximate: true, links: [{ kind: "vk", href: "https://vk.ru/im/channels/-240536842" }] },
+  { id: "sbr88", from: 2012, to: 2022, approximate: true, links: [{ kind: "vk", href: "https://vk.ru/sbr88_studio" }] },
   { id: "piter", from: 2014, to: 2016 },
   { id: "silverLions", from: 2011, to: 2014 },
   { id: "ska", from: 2011, to: 2011, approximate: true },
