@@ -12,12 +12,12 @@ export default function RankBoard() {
   const rows = sportRanks.map(({ id, image }) => {
     const { sport, rank } = items[id];
     const open = image ? { label: `${badge}: ${sport}, ${rank}`, onOpen: () => setSelected({ id, image }) } : undefined;
-    return { id, name: sport, value: rank, open };
+    return { name: sport, value: rank, open };
   });
 
   return (
     <>
-      <PlainBoard caption={caption} columns={{ name: columns.sport, value: columns.rank }} rows={rows} />
+      <PlainBoard caption={caption} columns={{ name: { label: columns.sport }, value: { label: columns.rank } }} rows={rows} />
       {selected && (
         <ScanModal
           title={items[selected.id].sport}

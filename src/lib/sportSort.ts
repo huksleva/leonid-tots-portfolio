@@ -1,7 +1,7 @@
 import type { SportAchievement, SportAchievementId, SportCityId } from "@/data/sport";
 
 export type SortColumn = "place" | "competition" | "location" | "sport" | "year";
-export type SortState = { column: SortColumn; descending: boolean };
+export type SortState<Column extends string = SortColumn> = { column: Column; descending: boolean };
 
 type Cities = Record<SportCityId, string>;
 type Texts = {
@@ -14,8 +14,14 @@ export function formatLocation({ country, city }: Pick<SportAchievement, "countr
   return city === null ? country : `${country} ${cities[city]}`;
 }
 
+/** Direction of a column for its header, undefined when the board is not sorted by it. */
+export function sortDirection<Column extends string>(sort: SortState<Column> | null, column: Column) {
+  if (sort?.column !== column) return undefined;
+  return sort.descending ? "descending" : "ascending";
+}
+
 /** A click on a column: the active one flips, a new one starts with best places, A–Z or the latest year. */
-export function nextSort(current: SortState | null, column: SortColumn): SortState {
+export function nextSort<Column extends string>(current: SortState<Column> | null, column: Column): SortState<Column> {
   if (current?.column === column) return { column, descending: !current.descending };
   return { column, descending: column === "year" };
 }

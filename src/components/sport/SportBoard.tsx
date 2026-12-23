@@ -3,8 +3,16 @@
 import { useState } from "react";
 import type { SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
-import { formatLocation, nextSort, sortAchievements, type SortColumn, type SortState } from "@/lib/sportSort";
+import {
+  formatLocation,
+  nextSort,
+  sortAchievements,
+  sortDirection,
+  type SortColumn,
+  type SortState,
+} from "@/lib/sportSort";
 import FlapText from "./FlapText";
+import SortButton from "./SortButton";
 
 type Props = {
   achievements: SportAchievement[];
@@ -36,20 +44,11 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
   const rows = sort ? sortAchievements(achievements, sort, tr.sport, lang) : achievements;
   const quick = changed || sort !== null;
 
-  const ariaSort = (column: SortColumn) => {
-    if (sort?.column !== column) return undefined;
-    return sort.descending ? "descending" : "ascending";
-  };
+  const ariaSort = (column: SortColumn) => sortDirection(sort, column);
 
-  const sortButton = (column: SortColumn) => {
-    const active = sort?.column === column;
-    return (
-      <button type="button" className="sport-sort" data-active={active} onClick={() => setSort(nextSort(sort, column))}>
-        {columns[column]}
-        <span aria-hidden="true">{active ? (sort.descending ? "↓" : "↑") : "↕"}</span>
-      </button>
-    );
-  };
+  const sortButton = (column: SortColumn) => (
+    <SortButton label={columns[column]} direction={ariaSort(column)} onSort={() => setSort(nextSort(sort, column))} />
+  );
 
   return (
     <table className="sport-board">
