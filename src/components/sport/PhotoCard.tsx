@@ -3,7 +3,7 @@ import FlapText from "./FlapText";
 type Props = {
   image: { src: string; alt: string; width: number; height: number };
   title: string;
-  /** Second line on the flaps: a season, a date or a rank. */
+  /** Second line on the flaps: a season or a date. */
   subtitle?: string;
   detail: string;
   /** Milliseconds before the text starts to flip. */

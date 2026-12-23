@@ -4,12 +4,13 @@ type Props = {
   caption: string;
   /** The detail column folds into the name on a narrow screen. */
   columns: { name: string; detail?: string; value: string };
-  rows: { id: string; name: string; detail?: string; value: string }[];
+  /** A row with `open` can be clicked as a whole. */
+  rows: { id: string; name: string; detail?: string; value: string; open?: { label: string; onOpen: () => void } }[];
 };
 
 const ROW_STAGGER = 25;
 
-/** A short board without sorting or scans to open. */
+/** A short board without sorting. */
 export default function PlainBoard({ caption, columns, rows }: Props) {
   return (
     <table className="sport-board sport-plain">
@@ -26,11 +27,12 @@ export default function PlainBoard({ caption, columns, rows }: Props) {
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ id, name, detail, value }, index) => {
+        {rows.map(({ id, name, detail, value, open }, index) => {
           const delay = index * ROW_STAGGER;
           return (
-            <tr key={id}>
+            <tr key={id} className={open && "sport-row"}>
               <td className="sport-tile sport-name">
+                {open && <button type="button" className="sport-row-button" aria-label={open.label} onClick={open.onOpen} />}
                 <FlapText text={name.toUpperCase()} delay={delay} />
                 {detail && (
                   <span className="sport-narrow">

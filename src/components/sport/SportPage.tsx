@@ -4,6 +4,7 @@ import { useCallback, useState, type MouseEvent } from "react";
 import { allAchievements, sportCups, sportRanks, sportTeams, type SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
 import { previousIsHome } from "@/lib/sportNavigation";
+import { formatLocation } from "@/lib/sportSort";
 import CupGallery from "./CupGallery";
 import RankBoard from "./RankBoard";
 import ScanModal from "./ScanModal";
@@ -43,12 +44,20 @@ function returnHome(e: MouseEvent<HTMLAnchorElement>) {
 
 export default function SportPage() {
   const { tr } = useLang();
-  const { title, back, caption, views } = tr.sport;
+  const { title, back, caption, views, achievements, cities } = tr.sport;
   const [selected, setSelected] = useState<SportAchievement | null>(null);
   const close = useCallback(() => setSelected(null), []);
   // null until the visitor picks a view: all results show, with the opening animation.
   const [picked, setPicked] = useState<View | null>(null);
   const view = picked ?? "all";
+
+  const scanTexts = ({ id, year, ...location }: SportAchievement) => {
+    const { competition, detail } = achievements[id];
+    return {
+      title: year === null ? competition : `${competition} · ${year}`,
+      subtitle: [formatLocation(location, cities), detail].filter((part) => part !== null).join(" · "),
+    };
+  };
 
   return (
     <main id="main-content" className="sport-page">
@@ -81,7 +90,7 @@ export default function SportPage() {
         {view === "cups" && <CupGallery />}
         {view === "ranks" && <RankBoard />}
       </div>
-      {selected && <ScanModal achievement={selected} onClose={close} />}
+      {selected && <ScanModal {...scanTexts(selected)} images={selected.images} onClose={close} />}
     </main>
   );
 }

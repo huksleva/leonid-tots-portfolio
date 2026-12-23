@@ -1,25 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Modal from "@/components/portfolio/Modal";
-import type { SportAchievement } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
-import { formatLocation } from "@/lib/sportSort";
 
 type Props = {
-  achievement: SportAchievement;
+  title: string;
+  subtitle: string;
+  /** Paths from public/. */
+  images: readonly [string, ...string[]];
   onClose: () => void;
 };
 
-/** Scans of one achievement: the certificate and, when there is one, the bib. */
-export default function ScanModal({ achievement, onClose }: Props) {
+/** Scans of one award: a certificate, a bib, medals or a badge. */
+export default function ScanModal({ title, subtitle, images, onClose }: Props) {
   const { tr } = useLang();
   const [current, setCurrent] = useState(0);
-  const { id, year, images } = achievement;
-  const text = tr.sport.achievements[id];
-  const title = year === null ? text.competition : `${text.competition} · ${year}`;
-  const subtitle = [formatLocation(achievement, tr.sport.cities), text.detail].filter((part) => part !== null).join(" · ");
-  const titleId = `scan-modal-${id}`;
+  const titleId = useId();
   const imageLabel = (index: number) => `${tr.sport.image} ${index + 1} / ${images.length}`;
 
   return (

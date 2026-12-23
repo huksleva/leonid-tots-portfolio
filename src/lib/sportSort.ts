@@ -10,7 +10,7 @@ type Texts = {
 };
 
 /** "EST Tartu", the country alone when the city is unknown, or null when both are. */
-export function formatLocation({ country, city }: SportAchievement, cities: Cities): string | null {
+export function formatLocation({ country, city }: Pick<SportAchievement, "country" | "city">, cities: Cities): string | null {
   return city === null ? country : `${country} ${cities[city]}`;
 }
 

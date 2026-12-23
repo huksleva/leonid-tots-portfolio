@@ -1,31 +1,31 @@
-import { sportRanks } from "@/data/sport";
+import { useCallback, useState } from "react";
+import { sportRanks, type SportRankId } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
-import PhotoCard from "./PhotoCard";
 import PlainBoard from "./PlainBoard";
+import ScanModal from "./ScanModal";
 
 export default function RankBoard() {
   const { tr } = useLang();
   const { caption, columns, badge, items } = tr.sport.ranks;
-  const rows = sportRanks.map(({ id }) => ({ id, name: items[id].sport, value: items[id].rank }));
+  const [selected, setSelected] = useState<{ id: SportRankId; image: string } | null>(null);
+  const close = useCallback(() => setSelected(null), []);
+  const rows = sportRanks.map(({ id, image }) => {
+    const { sport, rank } = items[id];
+    const open = image ? { label: `${badge}: ${sport}, ${rank}`, onOpen: () => setSelected({ id, image }) } : undefined;
+    return { id, name: sport, value: rank, open };
+  });
 
   return (
     <>
       <PlainBoard caption={caption} columns={{ name: columns.sport, value: columns.rank }} rows={rows} />
-      <ul className="sport-badges">
-        {sportRanks.map(({ id, image }) => {
-          if (!image) return null;
-          const { sport, rank } = items[id];
-          return (
-            <PhotoCard
-              key={id}
-              image={{ src: image, alt: `${badge}: ${rank}`, width: 800, height: 800 }}
-              title={rank}
-              detail={sport}
-              delay={0}
-            />
-          );
-        })}
-      </ul>
+      {selected && (
+        <ScanModal
+          title={items[selected.id].sport}
+          subtitle={`${badge}: ${items[selected.id].rank}`}
+          images={[selected.image]}
+          onClose={close}
+        />
+      )}
     </>
   );
 }
