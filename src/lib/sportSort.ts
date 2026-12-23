@@ -21,8 +21,9 @@ export function nextSort(current: SortState | null, column: SortColumn): SortSta
 }
 
 /**
- * Sorted copy of the list. Rows without a place, a city or a year stay last in
- * both directions, and equal rows keep the order they had.
+ * Sorted copy of the list. Rows without a place, a country or a year stay last
+ * in both directions, rows without a city are last in their country, and equal
+ * rows keep the order they had.
  */
 export function sortAchievements(
   achievements: SportAchievement[],
@@ -38,8 +39,10 @@ export function sortAchievements(
       return direction * collator.compare(texts[a.id][column], texts[b.id][column]);
     }
     if (column === "location") {
+      if (a.country === null || b.country === null) return Number(a.country === null) - Number(b.country === null);
+      if (a.country !== b.country) return direction * collator.compare(a.country, b.country);
       if (a.city === null || b.city === null) return Number(a.city === null) - Number(b.city === null);
-      return direction * collator.compare(formatLocation(a, cities) ?? "", formatLocation(b, cities) ?? "");
+      return direction * collator.compare(cities[a.city], cities[b.city]);
     }
     const x = a[column];
     const y = b[column];

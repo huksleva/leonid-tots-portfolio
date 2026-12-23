@@ -22,12 +22,22 @@ test("reversing keeps the empty values at the end", () => {
   assert.equal(sort({ column: "year", descending: false }).at(-1)?.year, null);
 });
 
-test("locations are grouped by country, rows without a city stay at the end", () => {
+test("each country is one group in alphabetical order, rows without a country stay at the end", () => {
   for (const descending of [false, true]) {
-    const rows = sort({ column: "location", descending });
-    const known = rows.filter(({ city }) => city !== null);
-    assert.deepEqual(rows.slice(0, known.length), known);
-    assert.equal(known[0].country, descending ? "RUS" : "ESP");
+    const countries = sort({ column: "location", descending }).map(({ country }) => country);
+    const groups = countries.filter((country, index) => country !== countries[index - 1]);
+    const known = ["BLR", "ESP", "EST", "GRE", "RUS"];
+    assert.deepEqual(groups, [...(descending ? known.reverse() : known), null]);
+  }
+});
+
+test("cities are in alphabetical order within a country, rows without a city are last in it", () => {
+  for (const descending of [false, true]) {
+    const russian = sort({ column: "location", descending }).filter(({ country }) => country === "RUS");
+    const names = russian.flatMap(({ city }) => (city ? t.ru.sport.cities[city] : []));
+    const expected = [...names].sort((a, b) => (descending ? -1 : 1) * a.localeCompare(b, "ru"));
+    assert.deepEqual(names, expected);
+    assert.ok(russian.slice(names.length).every(({ city }) => city === null));
   }
 });
 
