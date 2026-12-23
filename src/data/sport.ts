@@ -100,6 +100,7 @@ export const allAchievements: SportAchievement[] = [
   { id: "pentathlon2019", country: "RUS", city: "saintPetersburg", year: 2019, place: 50, images: ["/sport/pentathlon-2019.webp"] },
   { id: "sbr882018", country: "RUS", city: "saintPetersburg", year: 2018, place: 2, images: ["/sport/sbr88-2018.webp", "/sport/sbr88-2018-medal-back.webp", "/sport/sbr88-2018-medal.webp"] },
   { id: "springRun2018", country: "RUS", city: "saintPetersburg", year: 2018, place: null, images: ["/sport/spring-run-2018-bib.webp"] },
+  { id: "duathlon2017July", country: "RUS", city: "saintPetersburg", year: 2017, place: 4, images: ["/sport/duathlon-2017-july-medal.webp"] },
   { id: "swimming2017", country: "RUS", city: "saintPetersburg", year: 2017, place: 1, images: ["/sport/swimming-2017.webp"] },
   { id: "ironkids30", country: "EST", city: "puhajarve", year: 2017, place: null, images: ["/sport/ironkids-30-bib.webp", "/sport/ironkids-rays-medal.webp"] },
   { id: "a1Kids2016", country: "RUS", city: "saintPetersburg", year: 2016, place: null, images: ["/sport/a1-kids-2016-medal.webp"] },
