@@ -490,7 +490,7 @@ export const t = {
           pentathlonSchool: { name: "СДЮШОР по современному пятиборью", sport: "Пятиборье" },
           sbr88: { name: "SBR88 (ныне «Триатлон 1988»)", sport: "Триатлон" },
           piter: { name: "ХК «Питер»", sport: "Хоккей" },
-          silverLions: { name: "ХК Серебряные Львы", sport: "Хоккей" },
+          silverLions: { name: "ХК «Серебряные Львы»", sport: "Хоккей" },
           ska: { name: "ХК «СКА»", sport: "Хоккей" },
         },
       },
