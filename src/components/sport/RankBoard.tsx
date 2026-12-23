@@ -18,7 +18,7 @@ export default function RankBoard() {
           return (
             <PhotoCard
               key={id}
-              image={{ src: image, alt: `${badge}: ${rank}`, width: 320, height: 320 }}
+              image={{ src: image, alt: `${badge}: ${rank}`, width: 800, height: 800 }}
               title={rank}
               detail={sport}
               delay={0}
