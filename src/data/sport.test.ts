@@ -23,13 +23,17 @@ test("every cup with a text is in the gallery exactly once", () => {
 });
 
 test("every rank with a text is on the board exactly once", () => {
-  const ids = [...sportRanks].sort();
+  const ids = sportRanks.map(({ id }) => id).sort();
   assert.deepEqual(ids, Object.keys(t.ru.sport.ranks.items).sort());
   assert.deepEqual(ids, Object.keys(t.en.sport.ranks.items).sort());
 });
 
 test("images on the page and files in public/sport match", () => {
-  const images = [...allAchievements.flatMap(({ images }) => images), ...sportCups.map(({ image }) => image)];
+  const images = [
+    ...allAchievements.flatMap(({ images }) => images),
+    ...sportCups.map(({ image }) => image),
+    ...sportRanks.flatMap(({ image }) => image ?? []),
+  ];
   for (const image of images) assert.ok(existsSync(`public${image}`), `${image} is missing`);
   assert.deepEqual([...images].sort(), readdirSync("public/sport").map((file) => `/sport/${file}`).sort());
 });

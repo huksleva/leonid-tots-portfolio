@@ -1,34 +1,34 @@
-import { sportCups } from "@/data/sport";
+import { sportCups, type SportCup } from "@/data/sport";
 import { useLang } from "@/contexts/LanguageContext";
-import FlapText from "./FlapText";
+import PhotoCard from "./PhotoCard";
 
 const CARD_STAGGER = 100;
 
 export default function CupGallery() {
   const { tr } = useLang();
-  const { season: seasonLabel, items } = tr.sport.cups;
+  const { season: seasonLabel, events, items } = tr.sport.cups;
+
+  const heading = (cup: SportCup): { title: string; subtitle?: string } => {
+    if ("event" in cup) {
+      const { name, date } = events[cup.event];
+      return { title: name, subtitle: date };
+    }
+    const title = tr.sport.teams.items[cup.team].name;
+    return cup.season ? { title, subtitle: `${seasonLabel} ${cup.season.from}–${cup.season.to}` } : { title };
+  };
 
   return (
     <ul className="sport-cups">
-      {sportCups.map(({ id, team, season, image }, index) => {
-        const { detail, alt } = items[id];
-        const delay = index * CARD_STAGGER;
+      {sportCups.map((cup, index) => {
+        const { detail, alt } = items[cup.id];
         return (
-          <li key={id} className="sport-cup">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export serves photos as they are. */}
-            <img src={image} alt={alt} width={1200} height={1500} className="sport-cup-photo" />
-            <div className="sport-cup-text">
-              <h2>
-                <FlapText text={tr.sport.teams.items[team].name.toUpperCase()} delay={delay} />
-              </h2>
-              {season && (
-                <p>
-                  <FlapText text={`${seasonLabel} ${season.from}–${season.to}`.toUpperCase()} delay={delay} />
-                </p>
-              )}
-              <p className="sport-cup-detail">{detail}</p>
-            </div>
-          </li>
+          <PhotoCard
+            key={cup.id}
+            image={{ src: cup.image, alt, width: 1200, height: 1500 }}
+            {...heading(cup)}
+            detail={detail}
+            delay={index * CARD_STAGGER}
+          />
         );
       })}
     </ul>

@@ -196,7 +196,11 @@ export const t = {
       },
       cups: {
         season: "Season",
+        events: {
+          taurasSpring2014: { name: "Tauras-Fitness Aqua Centre", date: "Spring 2014" },
+        },
         items: {
+          tauras2014: { detail: "Swimming competition", alt: "Golden cup on a white marble base" },
           piter2015: { detail: "Players born in 2005", alt: "Golden hockey player figurine on a marble base" },
           silverLions2013: { detail: "Players born in 2005", alt: "Golden cup with a hockey player on a blue emblem" },
           silverLions2012: { detail: "“True hockey player” award", alt: "Golden hockey player figurine on a black base" },
@@ -207,8 +211,10 @@ export const t = {
       ranks: {
         caption: "Sports ranks",
         columns: { sport: "Sport", rank: "Rank" },
+        badge: "Rank badge",
         items: {
           swimming: { sport: "Swimming", rank: "3rd adult" },
+          swimmingYouth: { sport: "Swimming", rank: "1st youth" },
         },
       },
       image: "Image",
@@ -483,7 +489,11 @@ export const t = {
       },
       cups: {
         season: "Сезон",
+        events: {
+          taurasSpring2014: { name: "Аква-центр Tauras-Fitness", date: "Весна 2014" },
+        },
         items: {
+          tauras2014: { detail: "Соревнования по плаванию", alt: "Золотистый кубок на белой мраморной подставке" },
           piter2015: { detail: "Команда 2005 г. р.", alt: "Золотистая фигурка хоккеиста на мраморной подставке" },
           silverLions2013: { detail: "Команда 2005 г. р.", alt: "Золотистый кубок с хоккеистом на голубой эмблеме" },
           silverLions2012: { detail: "Награда «Настоящий хоккеист»", alt: "Золотистая фигурка хоккеиста на чёрной подставке" },
@@ -494,8 +504,10 @@ export const t = {
       ranks: {
         caption: "Спортивные разряды",
         columns: { sport: "Вид", rank: "Разряд" },
+        badge: "Значок разряда",
         items: {
           swimming: { sport: "Плавание", rank: "3-й взрослый" },
+          swimmingYouth: { sport: "Плавание", rank: "1-й юношеский" },
         },
       },
       image: "Изображение",

@@ -33,16 +33,29 @@ export type SportTeam = {
 
 export type SportCupId = keyof (typeof t)["en"]["sport"]["cups"]["items"];
 
+export type SportCupEventId = keyof (typeof t)["en"]["sport"]["cups"]["events"];
+
 export type SportCup = {
   id: SportCupId;
-  team: SportTeamId;
-  /** Season from the engraving: the years it starts and ends in; null for a pennant without one. */
-  season: { from: number; to: number } | null;
   /** Path from public/. */
   image: string;
-};
+} & (
+  | {
+      team: SportTeamId;
+      /** Season from the engraving: the years it starts and ends in; null for a pennant without one. */
+      season: { from: number; to: number } | null;
+    }
+  /** Won at a single competition rather than with a team. */
+  | { event: SportCupEventId }
+);
 
 export type SportRankId = keyof (typeof t)["en"]["sport"]["ranks"]["items"];
+
+export type SportRank = {
+  id: SportRankId;
+  /** Photo of the badge, a path from public/; null when there is none. */
+  image: string | null;
+};
 
 /**
  * Prizes outside school and races abroad come first, prizes on top. Then
@@ -142,10 +155,15 @@ export const sportTeams: SportTeam[] = [
 /** Cups, most recent first, then club pennants. */
 export const sportCups: SportCup[] = [
   { id: "piter2015", team: "piter", season: { from: 2014, to: 2015 }, image: "/sport/piter-cup-2015.webp" },
+  { id: "tauras2014", event: "taurasSpring2014", image: "/sport/tauras-cup-2014.webp" },
   { id: "silverLions2013", team: "silverLions", season: { from: 2012, to: 2013 }, image: "/sport/silver-lions-cup-2013.webp" },
   { id: "silverLions2012", team: "silverLions", season: { from: 2011, to: 2012 }, image: "/sport/silver-lions-cup-2012.webp" },
   { id: "piterPennant", team: "piter", season: null, image: "/sport/piter-pennant.webp" },
   { id: "silverLionsPennant", team: "silverLions", season: null, image: "/sport/silver-lions-pennant.webp" },
 ];
 
-export const sportRanks: SportRankId[] = ["swimming"];
+/** Highest first. */
+export const sportRanks: SportRank[] = [
+  { id: "swimming", image: null },
+  { id: "swimmingYouth", image: "/sport/swimming-youth-badge.webp" },
+];
