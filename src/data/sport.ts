@@ -1,3 +1,4 @@
+import type { ExternalLink } from "@/data/portfolio";
 import type { t } from "@/lib/translations";
 
 export type SportAchievementId = keyof (typeof t)["en"]["sport"]["achievements"];
@@ -29,6 +30,8 @@ export type SportTeam = {
   to: number | null;
   /** The years are from memory, not fully backed by a document. */
   approximate?: true;
+  /** Pages of the team; a row with them opens a card. */
+  links?: ExternalLink[];
 };
 
 export type SportCupId = keyof (typeof t)["en"]["sport"]["cups"]["items"];
@@ -164,7 +167,7 @@ export const allAchievements: SportAchievement[] = [
  */
 export const sportTeams: SportTeam[] = [
   { id: "pentathlonSchool", from: 2016, to: 2019, approximate: true },
-  { id: "sbr88", from: 2012, to: 2022, approximate: true },
+  { id: "sbr88", from: 2012, to: 2022, approximate: true, links: [{ kind: "vk", href: "https://vk.ru/im/channels/-240536842" }] },
   { id: "piter", from: 2014, to: 2016 },
   { id: "silverLions", from: 2011, to: 2014 },
   { id: "ska", from: 2011, to: 2011, approximate: true },

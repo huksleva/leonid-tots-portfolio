@@ -65,6 +65,7 @@ export const t = {
         site: "Website",
         news: "In the news",
         certificate: "Certificate",
+        vk: "VK",
       },
       close: "Close",
       graph: {
@@ -186,6 +187,7 @@ export const t = {
         caption: "Sports teams",
         columns: { team: "Team", sport: "Sport", years: "Years" },
         present: "present",
+        openCard: "Open team card",
         items: {
           pentathlonSchool: { name: "Olympic Reserve School for Modern Pentathlon", sport: "Pentathlon" },
           sbr88: { name: "SBR88 (now Triathlon 1988)", sport: "Triathlon" },
@@ -374,6 +376,7 @@ export const t = {
         site: "Сайт",
         news: "В СМИ",
         certificate: "Сертификат",
+        vk: "ВКонтакте",
       },
       close: "Закрыть",
       graph: {
@@ -495,6 +498,7 @@ export const t = {
         caption: "Спортивные команды",
         columns: { team: "Команда", sport: "Вид", years: "Годы" },
         present: "н. в.",
+        openCard: "Открыть карточку команды",
         items: {
           pentathlonSchool: { name: "СДЮШОР по современному пятиборью", sport: "Пятиборье" },
           sbr88: { name: "SBR88 (ныне «Триатлон 1988»)", sport: "Триатлон" },
