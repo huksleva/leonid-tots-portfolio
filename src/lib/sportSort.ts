@@ -9,8 +9,8 @@ type Texts = {
   cities: Cities;
 };
 
-/** "EST Tartu", or the country alone when the city is unknown. */
-export function formatLocation({ country, city }: SportAchievement, cities: Cities): string {
+/** "EST Tartu", the country alone when the city is unknown, or null when both are. */
+export function formatLocation({ country, city }: SportAchievement, cities: Cities): string | null {
   return city === null ? country : `${country} ${cities[city]}`;
 }
 
@@ -39,7 +39,7 @@ export function sortAchievements(
     }
     if (column === "location") {
       if (a.city === null || b.city === null) return Number(a.city === null) - Number(b.city === null);
-      return direction * collator.compare(formatLocation(a, cities), formatLocation(b, cities));
+      return direction * collator.compare(formatLocation(a, cities) ?? "", formatLocation(b, cities) ?? "");
     }
     const x = a[column];
     const y = b[column];

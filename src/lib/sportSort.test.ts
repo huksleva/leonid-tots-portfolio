@@ -31,7 +31,7 @@ test("locations are grouped by country, rows without a city stay at the end", ()
   }
 });
 
-test("a location without a city is the country code alone", () => {
+test("a location without a city is the country code alone, without a country it is empty", () => {
   const location = (id: string) => {
     const row = allAchievements.find((achievement) => achievement.id === id);
     assert.ok(row);
@@ -39,6 +39,7 @@ test("a location without a city is the country code alone", () => {
   };
   assert.equal(location("tartuMill2017"), "EST Тарту");
   assert.equal(location("hockey2012"), "RUS");
+  assert.equal(location("unnamedGold"), null);
 });
 
 test("equal rows keep their order and the source list is not changed", () => {

@@ -18,6 +18,7 @@ export default function ScanModal({ achievement, onClose }: Props) {
   const { id, year, images } = achievement;
   const text = tr.sport.achievements[id];
   const title = year === null ? text.competition : `${text.competition} · ${year}`;
+  const subtitle = [formatLocation(achievement, tr.sport.cities), text.detail].filter((part) => part !== null).join(" · ");
   const titleId = `scan-modal-${id}`;
   const imageLabel = (index: number) => `${tr.sport.image} ${index + 1} / ${images.length}`;
 
@@ -27,7 +28,7 @@ export default function ScanModal({ achievement, onClose }: Props) {
         <h2 id={titleId} className="text-zinc-900 dark:text-zinc-100">
           {title}
         </h2>
-        <p className="mt-1 text-zinc-600 dark:text-zinc-400">{formatLocation(achievement, tr.sport.cities)} · {text.detail}</p>
+        <p className="mt-1 text-zinc-600 dark:text-zinc-400">{subtitle}</p>
       </div>
       <div className="min-h-0 flex-1 bg-zinc-100 p-3 dark:bg-zinc-950">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export serves scans as they are. */}

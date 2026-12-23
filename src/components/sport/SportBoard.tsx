@@ -20,7 +20,7 @@ const ROW_STAGGER = 120;
 const CHANGED_ROW_STAGGER = 25;
 // Rows past this one flip together with it: a long board should not take seconds to settle.
 const LAST_STAGGERED_ROW = 10;
-// Shown where there is no place to name or the year is unknown.
+// Shown where there is no place to name or the location or year is unknown.
 const EMPTY = "—";
 
 const MEDALS = new Map([
@@ -109,7 +109,7 @@ export default function SportBoard({ achievements, caption, startDelay, changed,
                 </span>
               </td>
               <td className="sport-tile sport-wide">
-                <FlapText text={location.toUpperCase()} delay={delay} />
+                <FlapText text={(location ?? EMPTY).toUpperCase()} delay={delay} />
               </td>
               <td className="sport-tile sport-wide">
                 <FlapText text={text.sport.toUpperCase()} delay={delay} />
