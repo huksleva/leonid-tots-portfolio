@@ -49,7 +49,7 @@ test("a location without a city is the country code alone, without a country it 
   };
   assert.equal(location("tartuMill2017"), "EST Тарту");
   assert.equal(location("hockey2012"), "RUS");
-  assert.equal(location("unnamedGold"), null);
+  assert.equal(location("unnamedGoldPlain"), null);
 });
 
 test("equal rows keep their order and the source list is not changed", () => {
